@@ -149,10 +149,11 @@
           ],
           "status": "verified",
           "verifiedAt": "2026-12-06",
-          "summary": "8×MTT S4000（mp_22）大模型推理与系统基础设施：含微架构画像、vLLM-MUSA 36.2× 性能修复、5 个原生 mp_22 融合算子、PCIe Gen5 KV 卸载、VMM 休眠、IPC 偏移防护与诊断 CLI。",
+          "summary": "8×MTT S4000（mp_22）大模型推理与系统全栈 infra：含微架构画像、vLLM 36.2× 修复、5.46× 自研 P2P AllReduce、6 套原生融合算子、PCIe Gen5 KV 卸载、VMM 休眠、IPC 防护与诊断 CLI。",
           "scope": [
             "推理加速",
             "微基准画像",
+            "集合通信",
             "融合算子",
             "KV Cache",
             "RL",
@@ -165,15 +166,19 @@
             "MCCL"
           ],
           "highlights": [
-            "8×S4000（TP=8）实测 Qwen3-1.7B BF16 稳定 2,252.9 out / 5,420.9 total tok/s（BS=64）；修复 vLLM 默认 block_size=16 陷阱使 BS=8 吞吐恢复 36.2×（11.1→401.9 tok/s），预算 MUSA Graph 使 BS=1 再提速 +16%",
-            "mp_22 硬件画像：24 MB L2（780.5 GB/s）、GDDR6 699.9 GB/s（91.1%）、8192³ BF16 77.35 TFLOPS、Eager→Graph 启动加速 3.96×，证实 PCIe DMA 重叠 99.4%–100% 而 MCCL+计算仅 0.5%–3.6%",
-            "手写 5 个 -fno-fast-math 原生 mp_22 融合核：Add+RMSNorm 3.06×（残差逐比特一致）、Add+RMSNorm+INT8 动态量化 4.52×、掩码安全 TopK-Softmax 1.60×（-inf/NaN 0 重复 ID）、SwiGLU 反向训练核 4.58×",
-            "PCIe Gen5 KV 卸载引擎 musa_kvcacheio：16 KB 页 D2H 25.47× / H2D 25.67×（1.57→39.94 GB/s），5 卡全双工并发 100/100 零字节差异",
+            "真机 vLLM-MUSA：修复 block_size=16 陷阱恢复 36.2×（11.1→401.9 tok/s）；36 层 Qwen3-8B BF16 TP=4 达 1,148.3 out / 2,763.0 total tok/s（+84.3% vs TP=1）；Qwen3-1.7B TP=8 达 2,252.9 out / 5,420.9 total tok/s",
+            "自研 mp_22 P2P AllReduce（max_err=0）碾压 MCCL：2 卡 5.46×（38.0 GB/s）、4 卡 MPB 4.65×（23.5 µs / 24.7 GB/s）、8 卡 3.83×（38.8 µs / 8.5 GB/s）",
+            "mp_22 硬件画像：24 MB L2（780.5 GB/s）、GDDR6 699.9 GB/s（91.1%）、BF16 77.35 TFLOPS、3.96× 启动悬崖；证实 PCIe DMA 重叠 99.4%–100% 而 MCCL+计算仅 0.5%–3.6%",
+            "6 套 -fno-fast-math 原生 mp_22 融合核：零除法 3D Vision RoPE 5.28×、SwiGLU-Bwd 4.58×、Add+RMSNorm+INT8 4.52×、Add+RMSNorm 3.06×（残差逐比特一致）、掩码安全 TopK-Softmax 1.60×",
+            "PCIe Gen5 KV 卸载引擎 musa_kvcacheio：16K 前缀召回较 vLLM 冷预填充 TTFT 加速 65.52×（2,856.7→43.6 ms），48 层 64K 提速 21.3×（41.5 GB/s），5 卡全双工 100/100 零字节差异",
             "原生 MUSA VMM sleep_mode：单卡 16 GiB 7.41 ms 休眠释放 15.90 GiB、28.99 ms 唤醒异步清零、0 计算图重捕获",
-            "真机复现并修复 MUSA 5.2 跨进程 IPC 子切片丢失偏移陷阱（muMemGetAddressRange_v2 基址+偏移，GPU4→GPU5 零字节差异）",
-            "s4000-opt doctor / profile 一键 8 卡硬件/56 对 P2P/VMM 体检与 PrivateUse1 MUPTI 核剖面，配套一键 verify_all.sh"
+            "真机复现并修复 MUSA 5.2 IPC 子切片丢失偏移陷阱（muMemGetAddressRange_v2 零字节差异），并沉淀 10 条实测排障手册与一键 11 阶段 verify_all.sh"
           ],
           "links": [
+            {
+              "label": "技术长文：解剖摩尔线程 MTT S4000",
+              "url": "https://github.com/lx6800/s4000-infra/blob/main/docs/DISSECTING_MTT_S4000.md"
+            },
             {
               "label": "8×S4000 排障与架构边界手册",
               "url": "https://github.com/lx6800/s4000-infra/blob/main/docs/TROUBLESHOOTING.md"
