@@ -147,21 +147,37 @@
           "maintainers": [
             "lx6800"
           ],
-          "status": "wip",
-          "summary": "8×MTT S4000（mp_22）大模型推理与底层生态全栈适配：涵盖微架构画像、vLLM 图预算与融合修复、mp_22 融合算子、PCIe KV 卸载与诊断工具。",
+          "status": "verified",
+          "verifiedAt": "2026-12-06",
+          "summary": "8×MTT S4000（mp_22）大模型推理与系统基础设施：含微架构画像、vLLM-MUSA 36.2× 性能修复、5 个原生 mp_22 融合算子、PCIe Gen5 KV 卸载、VMM 休眠、IPC 偏移防护与诊断 CLI。",
           "scope": [
             "推理加速",
             "微基准画像",
             "融合算子",
             "KV Cache",
-            "专家并行",
+            "RL",
+            "训练算子",
             "诊断工具"
           ],
           "frameworks": [
             "vLLM",
-            "SGLang",
-            "Mooncake",
-            "MT-DeepEP"
+            "PyTorch",
+            "MCCL"
+          ],
+          "highlights": [
+            "8×S4000（TP=8）实测 Qwen3-1.7B BF16 稳定 2,252.9 out / 5,420.9 total tok/s（BS=64）；修复 vLLM 默认 block_size=16 陷阱使 BS=8 吞吐恢复 36.2×（11.1→401.9 tok/s），预算 MUSA Graph 使 BS=1 再提速 +16%",
+            "mp_22 硬件画像：24 MB L2（780.5 GB/s）、GDDR6 699.9 GB/s（91.1%）、8192³ BF16 77.35 TFLOPS、Eager→Graph 启动加速 3.96×，证实 PCIe DMA 重叠 99.4%–100% 而 MCCL+计算仅 0.5%–3.6%",
+            "手写 5 个 -fno-fast-math 原生 mp_22 融合核：Add+RMSNorm 3.06×（残差逐比特一致）、Add+RMSNorm+INT8 动态量化 4.52×、掩码安全 TopK-Softmax 1.60×（-inf/NaN 0 重复 ID）、SwiGLU 反向训练核 4.58×",
+            "PCIe Gen5 KV 卸载引擎 musa_kvcacheio：16 KB 页 D2H 25.47× / H2D 25.67×（1.57→39.94 GB/s），5 卡全双工并发 100/100 零字节差异",
+            "原生 MUSA VMM sleep_mode：单卡 16 GiB 7.41 ms 休眠释放 15.90 GiB、28.99 ms 唤醒异步清零、0 计算图重捕获",
+            "真机复现并修复 MUSA 5.2 跨进程 IPC 子切片丢失偏移陷阱（muMemGetAddressRange_v2 基址+偏移，GPU4→GPU5 零字节差异）",
+            "s4000-opt doctor / profile 一键 8 卡硬件/56 对 P2P/VMM 体检与 PrivateUse1 MUPTI 核剖面，配套一键 verify_all.sh"
+          ],
+          "links": [
+            {
+              "label": "8×S4000 排障与架构边界手册",
+              "url": "https://github.com/lx6800/s4000-infra/blob/main/docs/TROUBLESHOOTING.md"
+            }
           ]
         }
       ],
