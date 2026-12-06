@@ -134,7 +134,96 @@
         }
       ]
     },
-    { "id": "mtt-s4000", "vendor": "摩尔线程", "vendorEn": "Moore Threads", "model": "MTT S4000", "arch": "MUSA · 48 GB", "projects": []},
+    {
+      "id": "mtt-s4000",
+      "vendor": "摩尔线程",
+      "vendorEn": "Moore Threads",
+      "model": "MTT S4000",
+      "arch": "MUSA · mp_22 · 48 GB",
+      "projects": [
+        {
+          "name": "s4000-infra",
+          "repo": "https://github.com/lx6800/s4000-infra",
+          "maintainers": [
+            "lx6800"
+          ],
+          "status": "wip",
+          "summary": "8×MTT S4000（mp_22）大模型推理与底层生态全栈适配：涵盖微架构画像、vLLM 图预算与融合修复、mp_22 融合算子、PCIe KV 卸载与诊断工具。",
+          "scope": [
+            "推理加速",
+            "微基准画像",
+            "融合算子",
+            "KV Cache",
+            "专家并行",
+            "诊断工具"
+          ],
+          "frameworks": [
+            "vLLM",
+            "SGLang",
+            "Mooncake",
+            "MT-DeepEP"
+          ]
+        }
+      ],
+      "upstream": [
+        {
+          "name": "torch_musa",
+          "repo": "https://github.com/MooreThreads/torch_musa",
+          "summary": "PyTorch 的 MUSA 后端，摩尔线程 GPU 上几乎所有上层框架都建在它之上。",
+          "scope": [
+            "PyTorch 后端"
+          ]
+        },
+        {
+          "name": "torchada",
+          "repo": "https://github.com/MooreThreads/torchada",
+          "summary": "torch_musa 的 CUDA 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 GPU 上。",
+          "scope": [
+            "CUDA 兼容"
+          ]
+        },
+        {
+          "name": "vllm-musa",
+          "repo": "https://github.com/MooreThreads/vllm-musa",
+          "summary": "vLLM 的官方 MUSA 版本，附新模型镜像和部署配方。",
+          "scope": [
+            "推理服务"
+          ]
+        },
+        {
+          "name": "mutlass",
+          "repo": "https://github.com/MooreThreads/mutlass",
+          "summary": "MUSA 版 CUTLASS：线性代数模板库，写自定义 GEMM 类算子的基础。",
+          "scope": [
+            "算子模板"
+          ]
+        },
+        {
+          "name": "tilelang_musa",
+          "repo": "https://github.com/MooreThreads/tilelang_musa",
+          "summary": "TileLang 的 MUSA 深度适配版，改了编译流水线以面向 MUSA 工具链，用来写高性能内核。",
+          "scope": [
+            "内核 DSL"
+          ]
+        },
+        {
+          "name": "MT-DeepEP",
+          "repo": "https://github.com/MooreThreads/MT-DeepEP",
+          "summary": "DeepEP 的 MUSA 版本：MoE 专家并行的高效通信库。",
+          "scope": [
+            "专家并行"
+          ]
+        },
+        {
+          "name": "mccl",
+          "repo": "https://github.com/MooreThreads/mccl",
+          "summary": "MUSA 多卡集合通信库（对应 NCCL）：all-reduce、all-gather、reduce-scatter 等。",
+          "scope": [
+            "集合通信"
+          ]
+        }
+      ]
+    },
     { "id": "mtt-s80", "vendor": "摩尔线程", "vendorEn": "Moore Threads", "model": "MTT S80", "arch": "MUSA · 消费级", "projects": []},
     {
       "id": "ascend-910b",
