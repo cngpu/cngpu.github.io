@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>摩尔线程 MTT S4000 开源 Infra（vLLM / PyTorch / MCCL） | CNGPU Infra</title>
+  <meta name="description" content="摩尔线程 MTT S4000（MUSA · mp_22 · 48 GB）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（s4000-infra），覆盖 vLLM / PyTorch / MCCL。" />
+  <meta name="author" content="CNGPU" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cngpu.org/cards/mtt-s4000/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <meta name="theme-color" content="#07080d" />
+  <link rel="alternate" type="text/markdown" title="摩尔线程 MTT S4000 Markdown" href="https://cngpu.org/cards/mtt-s4000/index.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://cngpu.org/llms.txt" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CNGPU Infra" />
+  <meta property="og:title" content="摩尔线程 MTT S4000 开源 Infra | CNGPU Infra" />
+  <meta property="og:description" content="摩尔线程 MTT S4000（MUSA · mp_22 · 48 GB）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（s4000-infra），覆盖 vLLM / PyTorch / MCCL。" />
+  <meta property="og:url" content="https://cngpu.org/cards/mtt-s4000/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://cngpu.org/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="摩尔线程 MTT S4000 — CNGPU Infra" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="摩尔线程 MTT S4000 开源 Infra | CNGPU Infra" />
+  <meta name="twitter:description" content="摩尔线程 MTT S4000（MUSA · mp_22 · 48 GB）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（s4000-infra），覆盖 vLLM / PyTorch / MCCL。" />
+  <meta name="twitter:image" content="https://cngpu.org/og-cover.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://cngpu.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "国产卡星图",
+          "item": "https://cngpu.org/#cards"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "摩尔线程 MTT S4000",
+          "item": "https://cngpu.org/cards/mtt-s4000/"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "摩尔线程 MTT S4000 开源 Infra",
+      "url": "https://cngpu.org/cards/mtt-s4000/",
+      "description": "摩尔线程 MTT S4000（MUSA · mp_22 · 48 GB）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（s4000-infra），覆盖 vLLM / PyTorch / MCCL。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-06",
+      "isPartOf": {
+        "@id": "https://cngpu.org/#website"
+      },
+      "about": {
+        "@type": "Product",
+        "name": "摩尔线程 MTT S4000",
+        "brand": {
+          "@type": "Brand",
+          "name": "摩尔线程 (Moore Threads)"
+        },
+        "category": "GPU / AI Accelerator",
+        "description": "MUSA · mp_22 · 48 GB"
+      },
+      "mainEntity": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "s4000-infra",
+          "codeRepository": "https://github.com/lx6800/s4000-infra",
+          "description": "8×MTT S4000（mp_22）大模型推理与系统全栈 infra：含微架构画像、vLLM 36.2× 修复、5.46× 自研 P2P AllReduce、6 套原生融合算子、PCIe Gen5 KV 卸载、VMM 休眠、IPC 防护与诊断 CLI。",
+          "keywords": "推理加速, 微基准画像, 集合通信, 融合算子, KV Cache, RL, 训练算子, 诊断工具, vLLM, PyTorch, MCCL",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "lx6800",
+              "url": "https://github.com/lx6800"
+            }
+          ],
+          "dateModified": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="/" aria-label="CNGPU Infra 首页">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
+      <span>CNGPU<b>Infra</b></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="/#cards">国产卡星图</a>
+      <a href="/#vision">理念</a>
+      <a href="/#join">参与共建</a>
+      <a class="nav-keep" href="/contributors.html">贡献者</a>
+      <a class="nav-gh" href="https://github.com/cngpu/cngpu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="card-page">
+    <section class="card-hero">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#cards">国产卡星图</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">摩尔线程 MTT S4000</span>
+      </nav>
+      <p class="eyebrow">Moore Threads · MUSA · mp_22 · 48 GB</p>
+      <h1>摩尔线程 MTT S4000 <span class="m-st ready">已点亮</span></h1>
+      <p class="lead">摩尔线程 MTT S4000（MUSA · mp_22 · 48 GB）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（s4000-infra），覆盖 vLLM / PyTorch / MCCL。</p>
+      <div class="card-meta-bar">
+        <a class="btn ghost sm" href="/#mtt-s4000">在星图中查看</a>
+        <a class="btn ghost sm" href="https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">为这张卡提交项目 ↗</a>
+        
+        <a class="btn ghost sm" href="/cards/mtt-s4000/index.md">Markdown (AI Agent)</a>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <h2>社区开源 Infra 项目</h2>
+      <p class="m-sub">共收录 1 个社区开源 Infra 项目，均支持按方向组合使用。</p><article class="proj"><div class="proj-head"><h3>s4000-infra</h3><span class="badge ok">✓ 已审核 · 2026-12-06</span></div><p class="proj-sum">8×MTT S4000（mp_22）大模型推理与系统全栈 infra：含微架构画像、vLLM 36.2× 修复、5.46× 自研 P2P AllReduce、6 套原生融合算子、PCIe Gen5 KV 卸载、VMM 休眠、IPC 防护与诊断 CLI。</p><div class="tags"><span class="tl">负责</span><span class="t scope">推理加速</span><span class="t scope">微基准画像</span><span class="t scope">集合通信</span><span class="t scope">融合算子</span><span class="t scope">KV Cache</span><span class="t scope">RL</span><span class="t scope">训练算子</span><span class="t scope">诊断工具</span></div><div class="tags"><span class="tl">框架</span><span class="t">vLLM</span><span class="t">PyTorch</span><span class="t">MCCL</span></div><ul class="hl-list"><li>真机 vLLM-MUSA：修复 block_size=16 陷阱恢复 36.2×（11.1→401.9 tok/s）；36 层 Qwen3-8B BF16 TP=4 达 1,148.3 out / 2,763.0 total tok/s（+84.3% vs TP=1）；Qwen3-1.7B TP=8 达 2,252.9 out / 5,420.9 total tok/s</li><li>自研 mp_22 P2P AllReduce（max_err=0）碾压 MCCL：2 卡 5.46×（38.0 GB/s）、4 卡 MPB 4.65×（23.5 µs / 24.7 GB/s）、8 卡 3.83×（38.8 µs / 8.5 GB/s）</li><li>mp_22 硬件画像：24 MB L2（780.5 GB/s）、GDDR6 699.9 GB/s（91.1%）、BF16 77.35 TFLOPS、3.96× 启动悬崖；证实 PCIe DMA 重叠 99.4%–100% 而 MCCL+计算仅 0.5%–3.6%</li><li>6 套 -fno-fast-math 原生 mp_22 融合核：零除法 3D Vision RoPE 5.28×、SwiGLU-Bwd 4.58×、Add+RMSNorm+INT8 4.52×、Add+RMSNorm 3.06×（残差逐比特一致）、掩码安全 TopK-Softmax 1.60×</li><li>PCIe Gen5 KV 卸载引擎 musa_kvcacheio：16K 前缀召回较 vLLM 冷预填充 TTFT 加速 65.52×（2,856.7→43.6 ms），48 层 64K 提速 21.3×（41.5 GB/s），5 卡全双工 100/100 零字节差异</li><li>原生 MUSA VMM sleep_mode：单卡 16 GiB 7.41 ms 休眠释放 15.90 GiB、28.99 ms 唤醒异步清零、0 计算图重捕获</li><li>真机复现并修复 MUSA 5.2 IPC 子切片丢失偏移陷阱（muMemGetAddressRange_v2 零字节差异），并沉淀 10 条实测排障手册与一键 11 阶段 verify_all.sh</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/lx6800" target="_blank" rel="noopener"><img src="https://github.com/lx6800.png?size=48" alt="" width="22" height="22" loading="lazy" />@lx6800</a></div><div class="plinks"><a class="btn ghost sm" href="https://github.com/lx6800/s4000-infra/blob/main/docs/DISSECTING_MTT_S4000.md" target="_blank" rel="noopener">技术长文：解剖摩尔线程 MTT S4000 ↗</a><a class="btn ghost sm" href="https://github.com/lx6800/s4000-infra/blob/main/docs/TROUBLESHOOTING.md" target="_blank" rel="noopener">8×S4000 排障与架构边界手册 ↗</a><a class="btn primary sm" href="https://github.com/lx6800/s4000-infra" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article>
+    </section>
+
+    <section class="card-sec"><div class="ups"><h2>官方 / 上游参考项目 <span class="ups-note">厂商或上游维护 · 仅作参考，不参与点亮</span></h2><div class="ups-grid"><a class="up" href="https://github.com/MooreThreads/torch_musa" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">torch_musa</span><span class="up-owner">MooreThreads ↗</span></span><span class="up-sum">PyTorch 的 MUSA 后端，摩尔线程 GPU 上几乎所有上层框架都建在它之上。</span><span class="up-tags"><span class="t">PyTorch 后端</span></span></a><a class="up" href="https://github.com/MooreThreads/torchada" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">torchada</span><span class="up-owner">MooreThreads ↗</span></span><span class="up-sum">torch_musa 的 CUDA 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 GPU 上。</span><span class="up-tags"><span class="t">CUDA 兼容</span></span></a><a class="up" href="https://github.com/MooreThreads/vllm-musa" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">vllm-musa</span><span class="up-owner">MooreThreads ↗</span></span><span class="up-sum">vLLM 的官方 MUSA 版本，附新模型镜像和部署配方。</span><span class="up-tags"><span class="t">推理服务</span></span></a><a class="up" href="https://github.com/MooreThreads/mutlass" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">mutlass</span><span class="up-owner">MooreThreads ↗</span></span><span class="up-sum">MUSA 版 CUTLASS：线性代数模板库，写自定义 GEMM 类算子的基础。</span><span class="up-tags"><span class="t">算子模板</span></span></a><a class="up" href="https://github.com/MooreThreads/tilelang_musa" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">tilelang_musa</span><span class="up-owner">MooreThreads ↗</span></span><span class="up-sum">TileLang 的 MUSA 深度适配版，改了编译流水线以面向 MUSA 工具链，用来写高性能内核。</span><span class="up-tags"><span class="t">内核 DSL</span></span></a><a class="up" href="https://github.com/MooreThreads/MT-DeepEP" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">MT-DeepEP</span><span class="up-owner">MooreThreads ↗</span></span><span class="up-sum">DeepEP 的 MUSA 版本：MoE 专家并行的高效通信库。</span><span class="up-tags"><span class="t">专家并行</span></span></a><a class="up" href="https://github.com/MooreThreads/mccl" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">mccl</span><span class="up-owner">MooreThreads ↗</span></span><span class="up-sum">MUSA 多卡集合通信库（对应 NCCL）：all-reduce、all-gather、reduce-scatter 等。</span><span class="up-tags"><span class="t">集合通信</span></span></a></div></div></section>
+    <section class="card-sec"><h2>摩尔线程 其它国产卡型号</h2><div class="related-grid"><a class="related-card" href="/cards/mtt-s5000/"><strong>摩尔线程 MTT S5000</strong><span>已点亮 · MUSA · mp_31 · 80 GB</span></a><a class="related-card" href="/cards/mtt-s80/"><strong>摩尔线程 MTT S80</strong><span>待点亮 · MUSA · 消费级</span></a></div></section>
+  </main>
+
+  <footer>
+    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/">国产卡星图</a> · <a href="/contributors.html">贡献者</a> · <a href="/llms.txt">llms.txt</a> · <a href="/cards/mtt-s4000/index.md">本页 Markdown</a></p>
+    <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
+  </footer>
+</body>
+</html>

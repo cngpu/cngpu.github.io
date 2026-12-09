@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>平头哥 真武 810E 开源 Infra（LMCache / VeOmni / Wan2.2） | CNGPU Infra</title>
+  <meta name="description" content="平头哥 真武 810E（SAIL · ppu_10 · 98 GB）开源 Infra 适配指南：已点亮 2 个真机验证社区项目（zw810e-infra、vllm-sail），覆盖 LMCache / VeOmni / Wan2.2 / vLLM / Mooncake / PyTorch。" />
+  <meta name="author" content="CNGPU" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cngpu.org/cards/thead-zhenwu-810e/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <meta name="theme-color" content="#07080d" />
+  <link rel="alternate" type="text/markdown" title="平头哥 真武 810E Markdown" href="https://cngpu.org/cards/thead-zhenwu-810e/index.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://cngpu.org/llms.txt" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CNGPU Infra" />
+  <meta property="og:title" content="平头哥 真武 810E 开源 Infra | CNGPU Infra" />
+  <meta property="og:description" content="平头哥 真武 810E（SAIL · ppu_10 · 98 GB）开源 Infra 适配指南：已点亮 2 个真机验证社区项目（zw810e-infra、vllm-sail），覆盖 LMCache / VeOmni / Wan2.2 / vLLM / Mooncake / PyTorch。" />
+  <meta property="og:url" content="https://cngpu.org/cards/thead-zhenwu-810e/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://cngpu.org/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="平头哥 真武 810E — CNGPU Infra" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="平头哥 真武 810E 开源 Infra | CNGPU Infra" />
+  <meta name="twitter:description" content="平头哥 真武 810E（SAIL · ppu_10 · 98 GB）开源 Infra 适配指南：已点亮 2 个真机验证社区项目（zw810e-infra、vllm-sail），覆盖 LMCache / VeOmni / Wan2.2 / vLLM / Mooncake / PyTorch。" />
+  <meta name="twitter:image" content="https://cngpu.org/og-cover.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://cngpu.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "国产卡星图",
+          "item": "https://cngpu.org/#cards"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "平头哥 真武 810E",
+          "item": "https://cngpu.org/cards/thead-zhenwu-810e/"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "平头哥 真武 810E 开源 Infra",
+      "url": "https://cngpu.org/cards/thead-zhenwu-810e/",
+      "description": "平头哥 真武 810E（SAIL · ppu_10 · 98 GB）开源 Infra 适配指南：已点亮 2 个真机验证社区项目（zw810e-infra、vllm-sail），覆盖 LMCache / VeOmni / Wan2.2 / vLLM / Mooncake / PyTorch。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-08",
+      "isPartOf": {
+        "@id": "https://cngpu.org/#website"
+      },
+      "about": {
+        "@type": "Product",
+        "name": "平头哥 真武 810E",
+        "brand": {
+          "@type": "Brand",
+          "name": "平头哥 (T-Head)"
+        },
+        "category": "GPU / AI Accelerator",
+        "description": "SAIL · ppu_10 · 98 GB"
+      },
+      "mainEntity": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "zw810e-infra",
+          "codeRepository": "https://github.com/cngpu/zw810e-infra",
+          "description": "面向真武 810E（ppu_10）补齐官方生态之外的七大能力：LMCache KV 卸载、VeOmni/Wan2.2 多模态训练核、W4A16/确定性、Mooncake TENT Barex、Multi-LoRA、profile/audit 与 DiT W8A8 INT8 推理。",
+          "keywords": "KV Cache, 训练算子, 量化, 通信, Multi-LoRA, 诊断工具, 视频推理, LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "spyzss",
+              "url": "https://github.com/spyzss"
+            }
+          ],
+          "dateModified": "2026-12-08"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "vllm-sail",
+          "codeRepository": "https://github.com/vllm-project/vllm-sail",
+          "description": "vLLM 社区维护的真武 PPU 硬件插件，已收进 vLLM 官方组织，装上即可用 vLLM 标准接口部署。",
+          "keywords": "推理服务, 量化, vLLM",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "vllm-project",
+              "url": "https://github.com/vllm-project"
+            }
+          ],
+          "dateModified": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="/" aria-label="CNGPU Infra 首页">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
+      <span>CNGPU<b>Infra</b></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="/#cards">国产卡星图</a>
+      <a href="/#vision">理念</a>
+      <a href="/#join">参与共建</a>
+      <a class="nav-keep" href="/contributors.html">贡献者</a>
+      <a class="nav-gh" href="https://github.com/cngpu/cngpu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="card-page">
+    <section class="card-hero">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#cards">国产卡星图</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">平头哥 真武 810E</span>
+      </nav>
+      <p class="eyebrow">T-Head · SAIL · ppu_10 · 98 GB</p>
+      <h1>平头哥 真武 810E <span class="m-st ready">已点亮</span></h1>
+      <p class="lead">平头哥 真武 810E（SAIL · ppu_10 · 98 GB）开源 Infra 适配指南：已点亮 2 个真机验证社区项目（zw810e-infra、vllm-sail），覆盖 LMCache / VeOmni / Wan2.2 / vLLM / Mooncake / PyTorch。</p>
+      <div class="card-meta-bar">
+        <a class="btn ghost sm" href="/#thead-zhenwu-810e">在星图中查看</a>
+        <a class="btn ghost sm" href="https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">为这张卡提交项目 ↗</a>
+        
+        <a class="btn ghost sm" href="/cards/thead-zhenwu-810e/index.md">Markdown (AI Agent)</a>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <h2>社区开源 Infra 项目</h2>
+      <p class="m-sub">共收录 2 个社区开源 Infra 项目，均支持按方向组合使用。</p><article class="proj"><div class="proj-head"><h3>zw810e-infra</h3><span class="badge ok">✓ 已审核 · 2026-12-08</span></div><p class="proj-sum">面向真武 810E（ppu_10）补齐官方生态之外的七大能力：LMCache KV 卸载、VeOmni/Wan2.2 多模态训练核、W4A16/确定性、Mooncake TENT Barex、Multi-LoRA、profile/audit 与 DiT W8A8 INT8 推理。</p><div class="tags"><span class="tl">负责</span><span class="t scope">KV Cache</span><span class="t scope">训练算子</span><span class="t scope">量化</span><span class="t scope">通信</span><span class="t scope">Multi-LoRA</span><span class="t scope">诊断工具</span><span class="t scope">视频推理</span></div><div class="tags"><span class="tl">框架</span><span class="t">LMCache</span><span class="t">VeOmni</span><span class="t">Wan2.2</span><span class="t">vLLM</span><span class="t">Mooncake</span><span class="t">PyTorch</span></div><ul class="hl-list"><li>LMCache 32 层 Paged KV 卸载达 24.2–26.1 GB/s（8 KB 快 20.2×–20.6×），Mode C 16K–64K 异步预取重叠 95.8%–96.8%</li><li>VeOmni / WAM / VLA 原生 fwd+bwd 核加速 2.31×–7.96×，真实 5.0B Wan2.2-TI2V-5B 训练 1.18×–1.22× 且峰值显存省 8.51 GiB (-26.55%)</li><li>ppu_int8_dit（HGCC + NVCC 双编译）释放 810E 260.7 TOPs INT8 算力，真实 5.0B Wan2.2-TI2V-5B 推理加速 1.74×、峰值显存省 47.5%（cos=0.9990–0.9993）</li><li>Mooncake 上游 barex_port 修复 + 新一代 TENT BarexTransport（172/172 上游 C++ 单测 + tebench），PAI-DLC 2 节点 vsolar_0 128 MiB 跨机 Write 28.30 GB/s / Read 24.34 GB/s</li><li>810E W4A16 decode 1.79×–2.64×、batch_invariant_mode() 漂移清零 0.0、ppu-punica vLLM QKV decode 1.63×–1.69×；ppu-opt 诊断工具及全仓 761/761 实机通过</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/spyzss" target="_blank" rel="noopener"><img src="https://github.com/spyzss.png?size=48" alt="" width="22" height="22" loading="lazy" />@spyzss</a></div><div class="plinks"><a class="btn ghost sm" href="https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-zhenwu-810e" target="_blank" rel="noopener">技术长文 ↗</a><a class="btn primary sm" href="https://github.com/cngpu/zw810e-infra" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article><article class="proj"><div class="proj-head"><h3>vllm-sail</h3><span class="badge ok">✓ 已审核 · 2026-12-06</span></div><p class="proj-sum">vLLM 社区维护的真武 PPU 硬件插件，已收进 vLLM 官方组织，装上即可用 vLLM 标准接口部署。</p><div class="tags"><span class="tl">负责</span><span class="t scope">推理服务</span><span class="t scope">量化</span></div><div class="tags"><span class="tl">框架</span><span class="t">vLLM</span></div><ul class="hl-list"><li>支持真武 810E（ppu_10）与 M890（ppu_15）</li><li>稀疏 FlashMLA，含 FP8 稠密 decode 与可选的 fused norm-rope</li><li>加载时在线量化：fp8-to-int8、bf16-to-int8、fp8-to-bf16</li><li>覆盖 BF16/FP16、INT8、FP8、MXFP8 模拟、MXFP4 与部分 INT4 路径</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/vllm-project" target="_blank" rel="noopener"><img src="https://github.com/vllm-project.png?size=48" alt="" width="22" height="22" loading="lazy" />@vllm-project</a></div><div class="plinks"><a class="btn primary sm" href="https://github.com/vllm-project/vllm-sail" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article>
+    </section>
+
+    <section class="card-sec"><div class="ups"><h2>官方 / 上游参考项目 <span class="ups-note">厂商或上游维护 · 仅作参考，不参与点亮</span></h2><div class="ups-grid"><a class="up" href="https://github.com/t-head/pytorch-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">pytorch-for-sail</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">真武 PPU 版 PyTorch。设备接口仍放在 torch.cuda 命名空间下，用 Sailify 转换设备代码再由 hgcc 编译。</span><span class="up-tags"><span class="t">PyTorch 后端</span></span></a><a class="up" href="https://github.com/t-head/sglang-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">sglang-for-sail</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">SGLang 的真武 PPU 分支，带 PPU 专用算子和调好参数的 MoE 路径。</span><span class="up-tags"><span class="t">推理服务</span></span></a><a class="up" href="https://github.com/t-head/triton-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">triton-for-sail</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">Triton 语言与编译器的 PPU 后端，tl.dot 编译到 PPU 的 MMA 指令，支持 FP16 / FP8。</span><span class="up-tags"><span class="t">内核 DSL</span></span></a><a class="up" href="https://github.com/t-head/tilelang-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">tilelang-for-sail</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">TileLang 的 PPU 版本，用 Python 写高性能 PPU 内核。</span><span class="up-tags"><span class="t">内核 DSL</span></span></a><a class="up" href="https://github.com/t-head/sailify" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">sailify</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">把 CUDA 源码自动翻译成 PPU 的 HGGC 代码，一条命令转换整个项目，是 SAIL 做 CUDA 兼容的关键工具。</span><span class="up-tags"><span class="t">CUDA 兼容</span></span></a><a class="up" href="https://github.com/t-head/actlize" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">actlize</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">NVIDIA CUTLASS 3.6.0 的 PPU 重制版，覆盖 810E 与 M890 两种架构，支持 FP16 / BF16 / TF32 / INT8 张量运算。</span><span class="up-tags"><span class="t">算子模板</span><span class="t">GEMM</span></span></a><a class="up" href="https://github.com/t-head/DeepGEMM-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">DeepGEMM-for-sail</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">DeepSeek DeepGEMM 的 PPU 移植版，矩阵乘算子库。</span><span class="up-tags"><span class="t">GEMM</span></span></a><a class="up" href="https://github.com/t-head/FlashMLA-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">FlashMLA-for-sail</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">DeepSeek FlashMLA 的 PPU 移植版，多头潜在注意力算子。</span><span class="up-tags"><span class="t">Attention</span></span></a><a class="up" href="https://github.com/t-head/flash-attention-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">flash-attention-for-sail</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">FlashAttention 的 PPU 移植版。</span><span class="up-tags"><span class="t">Attention</span></span></a><a class="up" href="https://github.com/t-head/pccl" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">pccl</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">PPU 集合通信库（对应 NCCL），支持 PCIe、ICNLink、ICNSwitch 互联和 RDMA / TCP 网络。</span><span class="up-tags"><span class="t">集合通信</span></span></a><a class="up" href="https://github.com/t-head/MoonEP-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">MoonEP-for-sail</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">MoonEP 的 PPU 版：用动态冗余专家把 MoE 各 rank 的 token 负载做到完全均衡，集成 PCCL。</span><span class="up-tags"><span class="t">专家并行</span></span></a><a class="up" href="https://github.com/t-head/QLean-for-SAIL" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">QLean-for-SAIL</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">模型权重量化与格式转换工具，BF16 / FP8 / MXFP4 / INT4 可互转，目标格式含 INT8 W8A8、FP8 和 MXFP4。</span><span class="up-tags"><span class="t">量化</span></span></a><a class="up" href="https://github.com/t-head/sailbandwidth" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">sailbandwidth</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">真武 PPU 的带宽测量工具。</span><span class="up-tags"><span class="t">诊断工具</span></span></a><a class="up" href="https://github.com/t-head/hggc-samples" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">hggc-samples</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">PPU 的 HGGC 编程示例，上手写自定义算子从这里开始。</span><span class="up-tags"><span class="t">上手示例</span></span></a><a class="up" href="https://github.com/kvcache-ai/Mooncake" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">Mooncake (USE_BAREX)</span><span class="up-owner">kvcache-ai ↗</span></span><span class="up-sum">上游已合入 accl-barex 传输后端（#1045），阿里云文档与 flitai-io/gpuworks 均已公开 810E Mooncake + BAREX PD 分离方案。</span><span class="up-tags"><span class="t">KV Cache</span><span class="t">PD 分离</span></span></a><a class="up" href="https://github.com/alibaba/ROLL" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">ROLL</span><span class="up-owner">alibaba ↗</span></span><span class="up-sum">阿里开源 RL 框架，已合入 PPU HGGC 运行时与 SDK 2.2.0 适配（#172/#489/#518）；另有 flytiger-eco 公开 verl/slime/Miles 的 SAIL 适配。</span><span class="up-tags"><span class="t">RL</span></span></a></div></div></section>
+    <section class="card-sec"><h2>平头哥 其它国产卡型号</h2><div class="related-grid"><a class="related-card" href="/cards/thead-zhenwu-m890/"><strong>平头哥 真武 M890</strong><span>已点亮 · SAIL · ppu_15</span></a><a class="related-card" href="/cards/thead-hanguang800/"><strong>平头哥 含光 800</strong><span>待点亮 · NPU · 推理</span></a></div></section>
+  </main>
+
+  <footer>
+    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/">国产卡星图</a> · <a href="/contributors.html">贡献者</a> · <a href="/llms.txt">llms.txt</a> · <a href="/cards/thead-zhenwu-810e/index.md">本页 Markdown</a></p>
+    <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
+  </footer>
+</body>
+</html>
