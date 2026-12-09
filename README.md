@@ -4,6 +4,7 @@
 > Chinese GPUs have the compute. What's missing is software that just works — we fix that, one card at a time.
 
 🌐 **网站 / Website：https://cngpu.org/**
+🤖 **AI Agent 入口**：[`llms.txt`](https://cngpu.org/llms.txt) · [`llms-full.txt`](https://cngpu.org/llms-full.txt) · [`data/cards.json`](https://cngpu.org/data/cards.json)
 
 国产卡不缺算力，缺的是开箱就能用的软件生态。这个社区一张卡一张卡地补算子、修框架、写工具、做真机实测，
 把踩过的坑变成任何人都能 `pip install` 的开源代码。
@@ -34,8 +35,9 @@
 纯静态页面，无需构建：
 
 ```bash
-python3 -m http.server 8000   # 打开 http://localhost:8000
+python3 -m http.server 8000         # 打开 http://localhost:8000
 python3 scripts/validate_cards.py   # 校验 data/cards.json
+python3 scripts/build_site.py       # 同步预渲染页面、26 张卡独立页、sitemap.xml 与 llms.txt
 ```
 
 ---

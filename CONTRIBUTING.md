@@ -82,10 +82,11 @@ python3 scripts/validate_cards.py
 { "id": "vendor-model", "vendor": "厂商", "vendorEn": "Vendor", "model": "型号", "arch": "软件栈 · 备注", "projects": [] }
 ```
 
-`id` 只用小写字母、数字和连字符，它也是卡片的分享链接：`https://cngpu.org/#vendor-model`。
+`id` 只用小写字母、数字和连字符，它会同时对应卡片的独立详情页 `https://cngpu.org/cards/vendor-model/`、Markdown 镜像 `https://cngpu.org/cards/vendor-model/index.md` 以及星图锚点 `https://cngpu.org/#vendor-model`。合入 `main` 后，GitHub Actions 会自动同步静态详情页、`sitemap.xml` 与 `llms.txt`。
 
 ## 本地预览
 
 ```bash
 python3 -m http.server 8000   # 打开 http://localhost:8000
+python3 scripts/build_site.py # 可选：本地重新生成静态页、sitemap 与 llms.txt
 ```
