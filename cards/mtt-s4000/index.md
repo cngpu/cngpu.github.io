@@ -8,25 +8,26 @@
 - **Architecture / Stack**: MUSA · mp_22 · 48 GB
 - **Community Status**: 已点亮 (Lit (Verified))
 - **Canonical Page**: https://cngpu.org/cards/mtt-s4000/
-- **Last Updated**: 2026-12-06
+- **Last Updated**: 2026-12-08
 
 ## Verified / Community Infra Projects
 
-### s4000-infra [verified (2026-12-06)]
+### s4000-infra [verified (2026-12-08)]
 
 - **Repository**: https://github.com/lx6800/s4000-infra
 - **Maintainers**: [@lx6800](https://github.com/lx6800)
-- **Scope**: 推理加速, 微基准画像, 集合通信, 融合算子, KV Cache, RL, 训练算子, 诊断工具
+- **Scope**: 推理加速, 量化算子, 集合通信, 融合算子, KV Cache, 视频 DiT, 光线追踪, RL, 微基准画像, 诊断工具
 - **Frameworks**: vLLM, PyTorch, MCCL
-- **Summary**: 8×MTT S4000（mp_22）大模型推理与系统全栈 infra：含微架构画像、vLLM 36.2× 修复、5.46× 自研 P2P AllReduce、6 套原生融合算子、PCIe Gen5 KV 卸载、VMM 休眠、IPC 防护与诊断 CLI。
+- **Summary**: 摩尔线程 MTT S4000（mp_22）全栈开源 infra：含 vLLM 36.2× 修复、W4A16/W8A16 解码、128K INT8 KV、投机解码验证、Wan2.2 INT8 DiT、无 RT 核多卡路径追踪、多进程加固 IPC 通信、KV 卸载与 VMM 休眠。
 - **Verified Benchmarks & Highlights**:
-  - 真机 vLLM-MUSA：修复 block_size=16 陷阱恢复 36.2×（11.1→401.9 tok/s）；36 层 Qwen3-8B BF16 TP=4 达 1,148.3 out / 2,763.0 total tok/s（+84.3% vs TP=1）；Qwen3-1.7B TP=8 达 2,252.9 out / 5,420.9 total tok/s
-  - 自研 mp_22 P2P AllReduce（max_err=0）碾压 MCCL：2 卡 5.46×（38.0 GB/s）、4 卡 MPB 4.65×（23.5 µs / 24.7 GB/s）、8 卡 3.83×（38.8 µs / 8.5 GB/s）
-  - mp_22 硬件画像：24 MB L2（780.5 GB/s）、GDDR6 699.9 GB/s（91.1%）、BF16 77.35 TFLOPS、3.96× 启动悬崖；证实 PCIe DMA 重叠 99.4%–100% 而 MCCL+计算仅 0.5%–3.6%
-  - 6 套 -fno-fast-math 原生 mp_22 融合核：零除法 3D Vision RoPE 5.28×、SwiGLU-Bwd 4.58×、Add+RMSNorm+INT8 4.52×、Add+RMSNorm 3.06×（残差逐比特一致）、掩码安全 TopK-Softmax 1.60×
+  - 真机 vLLM-MUSA：修复 block_size=16 陷阱恢复 36.2×（11.1→401.9 tok/s）；Qwen3-8B BF16 TP=4 达 1,148.3 out / 2,763.0 total tok/s（+84.3% vs TP=1）；Qwen3-1.7B TP=8 达 2,252.9 out / 5,420.9 total tok/s
+  - 自研 mp_22 量化解码与 128K INT8 KV：W4A16 (g128) 2.49×（3.76× 压缩，Cos 0.995）、W8A16 1.87×（481.6 GB/s，Cos 0.99996）；GQA-Fused 128K Paged INT8 KV 1.94× 压缩（Cos 0.999955，128K 500 步 0 NaN）
+  - 非 FP8 卡原生 INT8 Video-DiT 引擎（Wan2.2 风格）：Fused AdaLN+INT8 10.28×（Cos 1.0）、GateRes+AdaLN+INT8 11.47×（残差 0 误差）、零除法 3D DiT RoPE 68.16×，30 层 720p 单去噪步省 2.09 秒（非 GEMM 综合 30.66×）
+  - 无硬件光追核原生 mp_22 蒙特卡洛路径追踪（1080p 8 弹跳 PBR）：交错扫描线异步多卡扩展达 3×S4000 3,550.4 MRays/s（2.91× 线性扩展，64 SPP 10.44 FPS）；256 SPP 13.6 亿光线仅 380.4 ms（3,574.4 MRays/s）
+  - 多进程生产加固通信 s4000_commx：内置 8 项内存/对齐/归属/越界守卫（8/8 通过）与 MUSA 5.2 子切片偏移修复（+4096 B 实测 0 误差）；跨进程 2 卡 4.02× vs MCCL（32.3 GB/s），单进程 2/4/8 卡最高 5.46×/4.65×/3.83×
+  - 12 套 -fno-fast-math 原生 mp_22 融合核：除 DiT/量化外，含 Qwen3 V=151,936 零同步投机解码验证核（Greedy 2.31× / 拒绝采样 1.89× 逐 token 精确）、3D Vision RoPE 5.28×、SwiGLU-Bwd 4.58×、Add+RMSNorm+INT8 4.52×
   - PCIe Gen5 KV 卸载引擎 musa_kvcacheio：16K 前缀召回较 vLLM 冷预填充 TTFT 加速 65.52×（2,856.7→43.6 ms），48 层 64K 提速 21.3×（41.5 GB/s），5 卡全双工 100/100 零字节差异
-  - 原生 MUSA VMM sleep_mode：单卡 16 GiB 7.41 ms 休眠释放 15.90 GiB、28.99 ms 唤醒异步清零、0 计算图重捕获
-  - 真机复现并修复 MUSA 5.2 IPC 子切片丢失偏移陷阱（muMemGetAddressRange_v2 零字节差异），并沉淀 10 条实测排障手册与一键 11 阶段 verify_all.sh
+  - 原生 MUSA VMM sleep_mode（16 GiB 7.41 ms 休眠释放 15.90 GiB、28.99 ms 唤醒、0 图重捕获）+ mp_22 Roofline 画像（24 MB L2 780.5 GB/s、GDDR6 699.9 GB/s、BF16 77.35 TFLOPS、PCIe DMA 100% 重叠 vs MCCL 0.5%–3.6%）
 - **Further Reading**: [技术长文：解剖摩尔线程 MTT S4000](https://github.com/lx6800/s4000-infra/blob/main/docs/DISSECTING_MTT_S4000.md), [8×S4000 排障与架构边界手册](https://github.com/lx6800/s4000-infra/blob/main/docs/TROUBLESHOOTING.md)
 
 ## Official / Upstream Reference Repositories (Informational)

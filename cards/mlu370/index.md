@@ -8,7 +8,7 @@
 - **Architecture / Stack**: Neuware · MLUarch03
 - **Community Status**: 待点亮 (Unlit (Open to Claim))
 - **Canonical Page**: https://cngpu.org/cards/mlu370/
-- **Last Updated**: 2026-12-08
+- **Last Updated**: 2026-12-09
 
 ## Verified / Community Infra Projects
 

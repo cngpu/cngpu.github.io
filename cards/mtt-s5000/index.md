@@ -8,7 +8,7 @@
 - **Architecture / Stack**: MUSA · mp_31 · 80 GB
 - **Community Status**: 已点亮 (Lit (Verified))
 - **Canonical Page**: https://cngpu.org/cards/mtt-s5000/
-- **Last Updated**: 2026-12-08
+- **Last Updated**: 2026-12-09
 
 ## Verified / Community Infra Projects
 
@@ -80,6 +80,40 @@
   - 生产级 12-Gate 准入（全卡 MTLink、MUSA >=5.2、mt_peermem/mt_peer_mem 安全检序）与 GIL-free C++ pthread 看门狗：16 卡 8 s 故障注入 16/16 rank 落盘 fsync 快照并确定性 rc=124 退出（0 残留容器、HWR=0）
   - S5000 实机加固 MUSA 驱动级指针护栏与 50 符号 ABI：commx_validate_device_ptr（muPointerGetAttribute + muMemGetAddressRange）拦截主机/跨卡/偏移/越界缓冲，预置 MU_CTX_SYNC_MEMOPS，配 60 MP 修正、负向单测与 CI
 - **Further Reading**: [基准实测数据](https://github.com/Hsch22/commx_musa/tree/main/benchmarks)
+
+### deepinfer_musa [verified (2026-12-09)]
+
+- **Repository**: https://github.com/Hsch22/deepinfer_musa
+- **Maintainers**: [@Hsch22](https://github.com/Hsch22)
+- **Scope**: 推理加速, MXFP4 / FP8, MoE 算子, PD 分离, 前缀缓存, 投机采样, 基准评测
+- **Frameworks**: SGLang, MATE, Mooncake, PyTorch (torch_musa)
+- **Summary**: MTT S5000（mp_31，60 MPs，80 GiB）通用 MXFP4 TCE MoE 与 Mooncake PD 分离推理框架：无损 E8M0 因子分解、MP31 FP4×FP8 MUBIN、MUSA_USERQ=auto 死锁护栏与冻结评测，旗舰实测 DeepSeek-V4.1-Flash。
+- **Verified Benchmarks & Highlights**:
+  - 通用无损 E8M0 行因子分解（factor_e8m0_scales）：将任意 OCP MXFP4 权重 scale 零重排无损映射进 MP31 TCE [122, 133] 硬件窗口（cos=0.999018、MUSA Graph 0.0 误差），配 440/448 激活夹紧防 FP8 0x7F NaN
+  - MP31 原生 TCE FP4×FP8 MUBIN MoE 引擎（兼容 SiLU 门控与 ReLU² 非门控）：Decode MUSA Graph 较 musa_fused_moe_gemv 提速 2.91×–29.51×（T=6..96），Prefill Ragged 较 BF16 反量化提速 1.64×–2.24×（T=2K..8K）
+  - DeepSeek-V4.1-Flash（476 GB）单并发 S1 实测：TTFT P50 9,907.6→494.1 ms（20.05× vs B0），Decode 17.71→81.82 tok/s（4.62×，1P:2D 非思考峰值 102.62 tok/s），12/12 文本 + 3/3 视觉全过
+  - S2 c=8 混合并发与 Mooncake 8×400G RoCE PD 分离：最差卡顿 ITL max 32.5 s→105.0 ms（310×），聚合吞吐 19.08→170.14 tok/s（1P:1D，8.92×）/ 187.30 tok/s（1P:2D，9.82×），RoCE 295.5 GB/s（Δack_to=0）
+  - S3 >64K 多轮 SSD 前缀复现与 S4 16K×4 长上下文：>64K R2 TTFT 40.5 s→331.9–339.7 ms（119×–122× vs B0）；S4 Wall 310.0→5.38 s（57.6×），Agg TPS 1.65→95.20 tok/s（57.7×），Cold ITL max 降 2,090×
+  - 可迁移的 MP31 根因治理与负向对照：role-aware MUSA_USERQ=auto（P=0 根治多流 mudnnNonzero 死锁、D=1 保解码），P0 消除 25.1% MHC FP32 回退，实证 O1c（chunked-2K + LPM）倒退 15%–22%
+  - 防作弊冻结评测器（FrozenJudge，SHA-256 锁定）与开箱复用 API：提供 12 项离线单测、真机 E8M0 零误差校验与 GitHub Actions CI，直接复用于任意 MXFP4 MoE 模型
+- **Further Reading**: [基准实测数据](https://github.com/Hsch22/deepinfer_musa/tree/main/benchmarks), [MP31 推理工程经验](https://github.com/Hsch22/deepinfer_musa/blob/main/docs/mp31_inference_lessons.md)
+
+### specserve_musa [verified (2026-12-09)]
+
+- **Repository**: https://github.com/Hsch22/specserve_musa
+- **Maintainers**: [@Hsch22](https://github.com/Hsch22)
+- **Scope**: 推理加速, 集合通信, 融合算子, 投机采样, KV Cache, NVMe 卸载, 混合注意力
+- **Frameworks**: SGLang, MATE, MCCL, PyTorch (torch_musa)
+- **Summary**: MTT S5000（mp_31，60 MPs，80 GiB）多机万亿 MoE 与投机采样加速库：自适应 16 卡 TP-AR、MP31 原生 C++ WMMA 路由/FP64 RoPE 融合核、FA3 隔离护栏与 O_DIRECT 三池 NVMe 缓存，实测 Ergo 1.1T。
+- **Verified Benchmarks & Highlights**:
+  - 16 卡按包长自适应分级 AllReduce（CommX v2.1，csrc/hier_ar.mu）：T<=16 走零栅栏 MT2 Pull + RING_LL（96.7 μs，1.90× vs v2），T>16 走 G=48 Push-WRITE + 1-RTT P2P（5.85× vs Ring）；Dual AR+ResNorm 5.64×、FP32 Embed AR 26.7×，替代存在 SLC NaN 缺陷的 AOT AR
+  - MP31 原生 C++ 融合核（csrc/infer_kernels.mu，22 符号 ABI 真机通过）：TCE WMMA Split-K FP32 累加路由（Top-8 100% 精确一致、2.30×–2.43×；实证纯 BF16 路由掉至 97.2%），融合 QK-Norm+FP64 RoPE 提速 48.8×（消除 1M 上下文 6.83% 相位漂移），4 组 MoE C++ 辅助核 3.57×（-126 核/步）
+  - 4 KiB O_DIRECT 预分配三池 NVMe 前缀缓存（BlockNVMeStorage，Full+SWA TRAILING_PAGES+Draft）：16 线程免 GIL pread/pwrite 直通锁页 DRAM，32K 读达 7,268 MB/s（较 HiCacheFile 5.23×）、写 1,336 MB/s（1.40×），32K 清空/重启回捞 TTFT 8,471→316–319 ms（26.5×–26.8×）
+  - Amazon-FMR/Ergo 1.1T MXFP4 + DSpark（16× MTT S5000，1M 上下文）端到端提速：单流 n=1 解码 13.85（PP2）→21.41（B0）→39.43 tok/s（O4_v21，2.85× vs PP2 / 1.84× vs B0），TTFT 降 43%（170.9–174.5 ms），ITL P50 降 46%（78.0 ms）
+  - 高并发与 64 请求混合压测零错误：n=16 聚合 54.5→453.5 tok/s（8.32× vs PP2、2.49× vs B0），n=32 达 645.8 tok/s（2.86× vs B0、40.4 tok/s/GPU）；64/64 持续压测 0 NaN、GPU 利用率 97.0%、RoCE Δack_to=0
+  - 根治 Hybrid-SWA + 投机采样底层故障：FA3MetadataCache 隔离修复 MUSA FA3 全局 _CURRENT_BACKEND 劫持导致的 #cached>0 100% NaN/非法访存，预热静态工作区消除 630→63 次 MUSA Graph KernelFill 泄漏（40×）
+  - 完整可复用工程资产：含 10 条 MP31 万亿模型第一性原理排障实录、真机算子/Linux O_DIRECT 压测脚本、6 项离线单测与 GitHub Actions CI
+- **Further Reading**: [基准实测数据](https://github.com/Hsch22/specserve_musa/tree/main/benchmarks), [MP31 万亿 MoE 排障实录](https://github.com/Hsch22/specserve_musa/blob/main/docs/mp31_trillion_moe_lessons.md)
 
 ## Official / Upstream Reference Repositories (Informational)
 

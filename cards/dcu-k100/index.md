@@ -8,7 +8,7 @@
 - **Architecture / Stack**: DTK · 类 ROCm
 - **Community Status**: 待点亮 (Unlit (Open to Claim))
 - **Canonical Page**: https://cngpu.org/cards/dcu-k100/
-- **Last Updated**: 2026-12-08
+- **Last Updated**: 2026-12-09
 
 ## Verified / Community Infra Projects
 
