@@ -52,6 +52,7 @@ Snapshot (2026-12-08): **10 lit cards** out of **26 tracked cards** across **10 
 - [Contributing & Lighting Criteria](https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md): All 5 entry types (cards, projects, upstream, contributors, site), lighting bar, and PR submission workflow
 - [Agent Guide (AGENTS.md)](https://github.com/cngpu/cngpu.github.io/blob/main/AGENTS.md): Source-of-truth boundaries, conventions, and verification commands for AI coding agents
 - [Agent Contribution Skill](https://github.com/cngpu/cngpu.github.io/blob/main/.agents/skills/cngpu-contribute/SKILL.md): Step-by-step skill and JSON schemas (`ENTRY-SCHEMAS.md`) for adding cards, projects, upstream repos, or contributors via PR
+- [Agent PR Review & Lighting Audit Skill](https://github.com/cngpu/cngpu.github.io/blob/main/.agents/skills/cngpu-review/SKILL.md): Maintainer review workflow and `verified` lighting rubric (`LIGHTING-RUBRIC.md`) for auditing PRs
 - [Claim a Card](https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml): Open an issue to claim an unlit GPU/NPU
 - [Propose a New Card](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml): Request adding a domestic accelerator model to the constellation
 

@@ -782,6 +782,7 @@ def render_llms_txt(cards: list[dict], contrib: dict, stats: dict, site_date: st
         f"- [Contributing & Lighting Criteria]({SUBMIT_URL}): All 5 entry types (cards, projects, upstream, contributors, site), lighting bar, and PR submission workflow",
         f"- [Agent Guide (AGENTS.md)]({REPO_URL}/blob/main/AGENTS.md): Source-of-truth boundaries, conventions, and verification commands for AI coding agents",
         f"- [Agent Contribution Skill]({REPO_URL}/blob/main/.agents/skills/cngpu-contribute/SKILL.md): Step-by-step skill and JSON schemas (`ENTRY-SCHEMAS.md`) for adding cards, projects, upstream repos, or contributors via PR",
+        f"- [Agent PR Review & Lighting Audit Skill]({REPO_URL}/blob/main/.agents/skills/cngpu-review/SKILL.md): Maintainer review workflow and `verified` lighting rubric (`LIGHTING-RUBRIC.md`) for auditing PRs",
         f"- [Claim a Card]({CLAIM_URL}): Open an issue to claim an unlit GPU/NPU",
         f"- [Propose a New Card]({ADD_CARD_URL}): Request adding a domestic accelerator model to the constellation",
         "",

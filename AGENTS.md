@@ -5,6 +5,7 @@ Zero-dependency static site for **CNGPU Infra** (国产卡开源 Infra 社区, C
 ## Context pointers
 
 - **Adding or updating entries / submitting a contribution PR** (new card, new or `wip → verified` community project, upstream reference repo, organizer/organization/contributor/sponsor): read [`.agents/skills/cngpu-contribute/SKILL.md`](.agents/skills/cngpu-contribute/SKILL.md) first.
+- **Reviewing a PR or auditing a card lighting request** (entry review, `verified` evidence audit, merge readiness): read [`.agents/skills/cngpu-review/SKILL.md`](.agents/skills/cngpu-review/SKILL.md) first.
 - **Lighting review standards & human PR checklist**: read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`.github/pull_request_template.md`](.github/pull_request_template.md).
 - **Schema rules**: [`scripts/validate_cards.py`](scripts/validate_cards.py) is the authoritative validator for `data/cards.json`.
 
