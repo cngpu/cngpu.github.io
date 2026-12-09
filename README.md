@@ -28,7 +28,7 @@
 3. **提交 PR**：在 `data/cards.json` 里为这张卡加上你的项目（简介、负责方向、框架、维护者），CI 自动校验格式。
 4. **审核点亮**：维护者审核通过后合入，星图上这张卡就会亮起来。
 
-字段说明和点亮标准见 [CONTRIBUTING.md](CONTRIBUTING.md)。星图上没有你的卡？[提议新增](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml)。
+字段说明、五类条目加入方式与点亮标准见 [CONTRIBUTING.md](CONTRIBUTING.md)；AI Coding Agent 协作请读 [AGENTS.md](AGENTS.md) 与 [`.agents/skills/cngpu-contribute/SKILL.md`](.agents/skills/cngpu-contribute/SKILL.md)。星图上没有你的卡？[提议新增](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml)。
 
 ## 本地预览
 

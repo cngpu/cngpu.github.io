@@ -49,7 +49,9 @@ Snapshot (2026-12-08): **10 lit cards** out of **26 tracked cards** across **10 
 
 - [Homepage & Constellation](https://cngpu.org/): Interactive domestic GPU constellation with search and status filters
 - [Organizers & Contributors](https://cngpu.org/contributors.html): Organizers (spyzss, Yijie Xu), ecosystem organizations (DeepSeek, vLLM, Triton, TileLang, LMCache, 摩尔线程 Moore Threads, 华为昇腾 Ascend, 平头哥 T-Head), individual contributors, and sponsors
-- [Contributing & Lighting Criteria](https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md): Open-source license, reproducible instructions, real-hardware benchmarks, PR validation via `data/cards.json`
+- [Contributing & Lighting Criteria](https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md): All 5 entry types (cards, projects, upstream, contributors, site), lighting bar, and PR submission workflow
+- [Agent Guide (AGENTS.md)](https://github.com/cngpu/cngpu.github.io/blob/main/AGENTS.md): Source-of-truth boundaries, conventions, and verification commands for AI coding agents
+- [Agent Contribution Skill](https://github.com/cngpu/cngpu.github.io/blob/main/.agents/skills/cngpu-contribute/SKILL.md): Step-by-step skill and JSON schemas (`ENTRY-SCHEMAS.md`) for adding cards, projects, upstream repos, or contributors via PR
 - [Claim a Card](https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml): Open an issue to claim an unlit GPU/NPU
 - [Propose a New Card](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml): Request adding a domestic accelerator model to the constellation
 
