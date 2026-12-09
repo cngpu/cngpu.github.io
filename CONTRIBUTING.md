@@ -1,32 +1,36 @@
 # 参与 CNGPU Infra / Contributing
 
-星图上每张卡的亮灭，都由 [`data/cards.json`](data/cards.json) 决定。所有改动走 Pull Request，**由维护者审核通过后才会合入**；合入后网站自动更新。
+CNGPU Infra 是一个面向国产 GPU / AI 加速卡的独立开源 Infra 社区。站点内容由 [`data/cards.json`](data/cards.json) 和 [`data/contributors.json`](data/contributors.json) 驱动，所有改动通过 Pull Request 提交，**经维护者审核合入 `main` 后自动更新站点、卡片独立页、`sitemap.xml` 与 `llms.txt`**。
 
-## 一张卡，多个项目
+> 使用 AI Coding Agent（Claude Code / Codex / Antigravity / Cursor 等）协助提交时，直接指向仓库根目录的 [`AGENTS.md`](AGENTS.md) 与 [`.agents/skills/cngpu-contribute/SKILL.md`](.agents/skills/cngpu-contribute/SKILL.md) 即可自动按规范完成修改与校验。
 
-同一张卡可以挂多个 infra 项目，每个项目写清自己**负责什么**。比如 MTT S5000 上，`s5000-infra` 负责推理加速、融合算子、KV Cache、RL 和诊断工具；如果你做的是另一个方向（比如训练框架适配、某个模型的部署方案），直接在同一张卡下加一个项目就行，不用和已有项目合并。
+## 五类常见贡献速查
 
-卡的状态由它的项目自动算出：
+| 贡献类型 | 修改文件 | 触发条件 / 效果 |
+|---|---|---|
+| **1. 新增或点亮社区 Infra 项目** | `data/cards.json` → `cards[].projects[]` | `wip` 显示「适配中」；`verified` 经审核后点亮该卡 |
+| **2. 新增一张国产卡型号** | `data/cards.json` → `cards[]` | 星图新增节点，自动生成 `/cards/<id>/` 与 `.md` 页 |
+| **3. 补充官方 / 上游参考仓库** | `data/cards.json` → `cards[].upstream[]` | 展示在卡片「官方 / 上游」区，仅作参考，不参与点亮 |
+| **4. 加入贡献者 / 生态组织 / 赞助商** | `data/contributors.json` | 展示在 `/contributors.html` 对应分区 |
+| **5. 网站功能、样式与构建脚本改进** | `index.html` / `style.css` / `main.js` / `scripts/` | 改善体验、SEO 与 Agent 可发现性 |
 
-| 卡的状态 | 条件 |
+---
+
+## 一、加入新条目的方式
+
+### 1. 新增或点亮社区 Infra 项目（`cards[].projects[]`）
+
+同一张卡可以挂多个项目，每个项目写清**负责什么方向**（例如推理加速、算子、KV Cache、多卡通信、仿真、诊断工具），与已有项目互补即可，无需合并。
+
+卡的状态由其 `projects` 自动决定：
+
+| 卡的状态 | 判定条件 |
 |---|---|
-| 🔥 已点亮 | 至少一个项目是 `verified`（审核通过） |
-| 🛠 适配中 | 没有 `verified`，但有 `wip` 项目 |
-| 🌑 待点亮 | 还没有项目 |
+| 🔥 已点亮（`ready`） | 至少 1 个项目为 `status: "verified"` |
+| 🛠 适配中（`wip`） | 无 `verified`，但至少 1 个项目为 `status: "wip"` |
+| 🌑 待点亮（`dark`） | `projects` 为空列表 `[]` |
 
-### 官方 / 上游项目
-
-卡片里还可以有一个 `upstream` 列表，放厂商官方或上游维护的项目（比如摩尔线程的 `torch_musa`、`vllm-musa`），方便新人找到底座。它们只作参考：**不参与点亮，也不走社区审核标准**。格式：
-
-```json
-"upstream": [
-  { "name": "torch_musa", "repo": "https://github.com/MooreThreads/torch_musa", "summary": "一两句话说明它是什么。", "scope": ["PyTorch 后端"] }
-]
-```
-
-## 提交一个项目
-
-1. Fork 本仓库，在 `data/cards.json` 里找到你的卡（没有就先[新增一张卡](#新增一张卡)），在它的 `projects` 里加一项：
+在 `data/cards.json` 中找到目标卡（若不存在先按「2. 新增一张国产卡」添加），向 `projects` 追加一项：
 
 ```json
 {
@@ -34,59 +38,128 @@
   "repo": "https://github.com/you/your-infra",
   "maintainers": ["you"],
   "status": "wip",
-  "summary": "一两句话：这个项目在这张卡上解决什么问题。",
+  "summary": "一两句话：这个项目在这张卡上解决什么问题（10–160 字）。",
   "scope": ["推理加速", "融合算子"],
   "frameworks": ["vLLM"],
-  "highlights": ["一条关键实测数据，带上条件（模型、卡数、精度）"],
+  "highlights": ["关键真机实测数据，附模型、卡数、精度与吞吐/加速比"],
   "links": [{ "label": "技术文档", "url": "https://..." }]
 }
 ```
 
-| 字段 | 必填 | 说明 |
+| 字段 | 必填 | 约束（由 `scripts/validate_cards.py` 强制校验） |
 |---|---|---|
-| `name` | ✓ | 项目名 |
-| `repo` | ✓ | 公开仓库地址（GitHub / Gitee / GitCode） |
-| `maintainers` | ✓ | 维护者的 GitHub 用户名，不带 `@` |
+| `name` | ✓ | 项目名称 |
+| `repo` | ✓ | `https://github.com/<owner>/<repo>`（也接受 `gitee.com` / `gitcode.com`），同卡不可重复 |
+| `maintainers` | ✓ | 非空列表，填合法 GitHub 用户名（不要带 `@`） |
 | `status` | ✓ | `wip`（适配中）或 `verified`（申请点亮） |
-| `verifiedAt` | `verified` 时必填 | 审核日期 `YYYY-MM-DD` |
-| `summary` | ✓ | 10–160 字，说清负责什么 |
-| `scope` | ✓ | 负责的方向，1–10 个标签 |
-| `frameworks` |  | 支持的框架 |
-| `highlights` |  | 关键实测数据，最多 8 条 |
-| `links` |  | 文档、博客等额外链接 |
+| `verifiedAt` | `verified` 时必填 | `YYYY-MM-DD`，不能是未来日期；`wip` 项目不可填写 |
+| `summary` | ✓ | 10–160 字，说清解决什么问题 |
+| `scope` | ✓ | 1–10 个负责方向标签 |
+| `frameworks` | 可选 | 最多 12 个支持的框架/工具链 |
+| `highlights` | 可选 | 最多 8 条真机实测结果（注明测试条件） |
+| `links` | 可选 | 额外文档/博客/基准链接，每项仅含 `label` 与 `https://` `url` |
 
-2. 本地校验：
+**点亮审核标准（`status: "verified"`）**：
 
-```bash
-python3 scripts/validate_cards.py
-```
+1. **开源可访问**：公开仓库且包含明确开源许可证（LICENSE）。
+2. **真卡可复现**：README 写明硬件型号、卡数、驱动 / SDK 与框架版本，以及完整安装运行步骤。
+3. **真实基准数据**：至少提供 1 项真机实测数据，并附复现命令、脚本或基准报告链接。
+4. **定位清晰**：`summary` 与 `scope` 准确反映范围；若同卡已有项目，在 PR 中说明互补或替代关系。
 
-3. 提 PR，按模板填好自查清单。CI 会再跑一遍校验，维护者审核后合入。
+> 还在开发中的项目可先提交 `status: "wip"` 占坑并吸引协作；完成实测后再提 PR 升级为 `verified` 并补上 `verifiedAt`。
 
-还在做的项目可以先以 `wip` 提交，星图上这张卡会显示「适配中」；做完再提一个 PR 把它改成 `verified`。
+---
 
-## 点亮的标准
+### 2. 新增一张国产卡（`cards[]`）
 
-把项目改成 `verified` 时，维护者会看这几点：
-
-1. **开源**：仓库公开，带开源许可证。
-2. **能跑**：README 写清环境（卡型号、卡数、驱动 / SDK、框架版本）和上手步骤，照着做能在真卡上跑起来。
-3. **有实测**：至少一项真机实测数据，附复现命令或脚本。
-4. **定位清楚**：`summary` 和 `scope` 说清负责什么；同一张卡已经有别的项目时，说明是互补还是替代。
-
-## 新增一张卡
-
-星图上没有你的卡？在 `cards` 里加一项（`projects` 先写 `[]`），或者先开一个[「提议新增」issue](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml)：
+星图上还没有你要适配的国产 GPU / NPU / AI 加速卡时，可直接提 PR 在 `data/cards.json` 的 `cards` 数组中按厂商分组新增一项，或先开一个 [「提议新增一张卡」Issue](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml)：
 
 ```json
-{ "id": "vendor-model", "vendor": "厂商", "vendorEn": "Vendor", "model": "型号", "arch": "软件栈 · 备注", "projects": [] }
+{
+  "id": "vendor-model",
+  "vendor": "厂商中文名",
+  "vendorEn": "Vendor English Name",
+  "model": "型号",
+  "arch": "软件栈 · 架构/显存等备注",
+  "projects": []
+}
 ```
 
-`id` 只用小写字母、数字和连字符，它会同时对应卡片的独立详情页 `https://cngpu.org/cards/vendor-model/`、Markdown 镜像 `https://cngpu.org/cards/vendor-model/index.md` 以及星图锚点 `https://cngpu.org/#vendor-model`。合入 `main` 后，GitHub Actions 会自动同步静态详情页、`sitemap.xml` 与 `llms.txt`。
+- `id` 仅允许小写字母、数字和连字符（匹配 `^[a-z0-9]+(-[a-z0-9]+)*$`），全表唯一。
+- `id` 合入后将自动对应：
+  - 独立详情页：`https://cngpu.org/cards/<id>/`
+  - AI Agent Markdown 镜像：`https://cngpu.org/cards/<id>/index.md`
+  - 星图弹窗锚点：`https://cngpu.org/#<id>`
 
-## 本地预览
+---
+
+### 3. 补充官方 / 上游参考项目（`cards[].upstream[]`）
+
+用于收录厂商官方或上游维护的底座仓库（如 `torch_musa`、`torch_npu`、`pytorch-for-sail`、`vllm-musa`），帮助开发者快速定位基础软件栈。**`upstream` 仅作参考，不参与卡片点亮，也不走社区审核标准。** 每张卡最多 16 项：
+
+```json
+{
+  "name": "torch_musa",
+  "repo": "https://github.com/MooreThreads/torch_musa",
+  "summary": "10–160 字说明该上游仓库的作用。",
+  "scope": ["PyTorch 后端"]
+}
+```
+
+---
+
+### 4. 加入贡献者 / 生态组织 / 赞助商（`data/contributors.json`）
+
+当你向星图合入首个社区项目（或持续维护生态仓库）时，可以在同一 PR 或单独 PR 中更新 `data/contributors.json`：
+
+- `individuals[]`（个人贡献者）：
+
+```json
+{
+  "name": "your-handle",
+  "role": "卡型号 · 项目名",
+  "url": "https://github.com/your-handle",
+  "linkLabel": "GitHub",
+  "avatar": "https://github.com/your-handle.png?size=128"
+}
+```
+
+- `organizations[]`（开源组织与生态项目）：包含 `name`、`kind`、`summary`、`url`、`avatar`、`tags`。
+- `sponsors[]`（算力与社区赞助商）：包含 `name`、`tagline`、`summary`、`url`、`avatar`、`linkLabel`（需维护者确认）。
+- **链接规范**：所有 `url` 与 `avatar` 必须使用 `https://`，保持干净永久链接，去除一次性追踪或时效参数（如 `xsec_token`、`apptime`、`share_id` 等）。
+
+---
+
+## 二、提交贡献的完整流程
+
+### 方式 A：先认领再适配（推荐给准备点亮暗卡的开发者）
+
+1. **开认领 Issue**：前往 [「认领适配一张卡」](https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml) 说明目标卡、硬件/软件环境和计划方向，避免重复造轮子。
+2. **开发与实测**：参考 [s5000-infra](https://github.com/cngpu/s5000-infra) 的结构推进（环境体检 → 补缺失算子 → 框架补丁 → 真机基准），公开代码与复现脚本。
+3. **提交 PR 登记**：按下方「方式 B」修改 `data/cards.json`（可选同步加入 `data/contributors.json`）并提交 PR。
+
+### 方式 B：直接提交 Pull Request（登记项目 / 新增卡 / 补上游 / 更新贡献者）
+
+1. **Fork 并创建分支**：从 `main` 切出语义化分支（如 `feat/add-mlu590-vllm`、`feat/add-card-xxx`）。
+2. **仅修改数据源文件**：编辑 `data/cards.json` 和/或 `data/contributors.json`。
+   - **无需手动编辑** `cards/`、`sitemap.xml`、`llms.txt`、`llms-full.txt` 或 `index.html` / `contributors.html` 中的自动生成区块——合入 `main` 后 `sync-seo.yml` 工作流会自动重新生成并同步。
+3. **本地校验（提交前必跑）**：
 
 ```bash
-python3 -m http.server 8000   # 打开 http://localhost:8000
-python3 scripts/build_site.py # 可选：本地重新生成静态页、sitemap 与 llms.txt
+python3 scripts/validate_cards.py data/cards.json   # 校验 cards.json 全部规则
+python3 -m json.tool data/contributors.json >/dev/null  # 校验 contributors.json 语法
+python3 scripts/build_site.py --check-build         # 试构建静态卡片页、sitemap 与 llms.txt
+```
+
+4. **发起 PR 并填写模板**：按 `.github/pull_request_template.md` 填清卡型号、项目定位、自查清单与真机复现数据。
+5. **CI 校验与维护者审核**：PR 会自动运行 `.github/workflows/validate.yml`；维护者（`@spyzss`）核对开源协议、上手文档与实测数据后合入 `main`，站点和静态 SEO/Agent 产物随即自动更新。
+
+---
+
+## 三、本地预览与静态产物调试
+
+```bash
+python3 -m http.server 8000     # 本地预览 http://localhost:8000
+python3 scripts/build_site.py   # 可选：在本地预览新生成的 /cards/<id>/、sitemap.xml 与 llms.txt
+python3 scripts/build_site.py --check  # 检查静态产物是否与 data/*.json 完全同步
 ```
