@@ -8,8 +8,12 @@
   <meta name="author" content="CNGPU" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cngpu.org/contributors.html" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <meta name="theme-color" content="#07080d" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://cngpu.org/llms.txt" />
+  <link rel="alternate" type="application/json" title="CNGPU Contributors JSON" href="https://cngpu.org/data/contributors.json" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CNGPU Infra" />
@@ -17,6 +21,18 @@
   <meta property="og:description" content="一起点亮国产卡开源 Infra 生态的组织者、个人贡献者与开源组织。" />
   <meta property="og:url" content="https://cngpu.org/contributors.html" />
   <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://cngpu.org/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CNGPU Infra — 组织者与贡献者" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="组织者与贡献者 | CNGPU Infra" />
+  <meta name="twitter:description" content="一起点亮国产卡开源 Infra 生态的组织者、个人贡献者与开源组织。" />
+  <meta name="twitter:image" content="https://cngpu.org/og-cover.png" />
+  <meta name="twitter:image:alt" content="CNGPU Infra — 组织者与贡献者" />
+
+  <!-- SEO:LD:START -->
+  <!-- SEO:LD:END -->
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -25,15 +41,15 @@
   <div class="bg-glow" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="brand" href="index.html" aria-label="CNGPU Infra 首页">
-      <img src="favicon.svg" alt="" width="26" height="26" />
+    <a class="brand" href="/" aria-label="CNGPU Infra 首页">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
       <span>CNGPU<b>Infra</b></span>
     </a>
-    <nav>
-      <a href="index.html#cards">国产卡星图</a>
-      <a href="index.html#vision">理念</a>
-      <a href="index.html#join">参与共建</a>
-      <a class="nav-keep active" href="contributors.html" aria-current="page">贡献者</a>
+    <nav aria-label="主导航">
+      <a href="/#cards">国产卡星图</a>
+      <a href="/#vision">理念</a>
+      <a href="/#join">参与共建</a>
+      <a class="nav-keep active" href="/contributors.html" aria-current="page">贡献者</a>
       <a class="nav-gh" href="https://github.com/cngpu/cngpu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
@@ -53,7 +69,7 @@
         <p class="eyebrow">Organizers</p>
         <h2>组织者</h2>
       </div>
-      <div class="orgz-grid" id="orgz-grid"></div>
+      <div class="orgz-grid" id="orgz-grid"><!-- SEO:ORGZ:START --><!-- SEO:ORGZ:END --></div>
     </section>
 
     <section class="contrib-sec" id="contributors">
@@ -64,10 +80,10 @@
       </div>
 
       <h3 class="contrib-sub">开源组织与生态项目</h3>
-      <div class="orgs-grid" id="orgs-grid"></div>
+      <div class="orgs-grid" id="orgs-grid"><!-- SEO:ORGS:START --><!-- SEO:ORGS:END --></div>
 
       <h3 class="contrib-sub">个人贡献者</h3>
-      <div class="ind-grid" id="ind-grid"></div>
+      <div class="ind-grid" id="ind-grid"><!-- SEO:IND:START --><!-- SEO:IND:END --></div>
     </section>
 
     <section class="contrib-sec" id="sponsors">
@@ -76,20 +92,20 @@
         <h2>赞助商</h2>
         <p class="sub">感谢提供算力与资源支持、陪伴国产卡开源生态成长的伙伴。</p>
       </div>
-      <div class="sponsor-grid" id="sponsor-grid"></div>
+      <div class="sponsor-grid" id="sponsor-grid"><!-- SEO:SPONSORS:START --><!-- SEO:SPONSORS:END --></div>
 
       <div class="cta center" style="margin-top: 44px;">
         <a class="btn primary" href="https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">参与贡献，加入名单 ↗</a>
-        <a class="btn ghost" href="index.html#cards">返回国产卡星图</a>
+        <a class="btn ghost" href="/#cards">返回国产卡星图</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a></p>
+    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/">国产卡星图</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
     <p class="fine">各厂商与开源组织名称、徽标仅用于标识与致谢，权利归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
   </footer>
 
-  <script src="contributors.js"></script>
+  <script src="contributors.js" defer></script>
 </body>
 </html>

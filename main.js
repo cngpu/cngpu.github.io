@@ -23,12 +23,15 @@
     return "dark";
   };
 
-  fetch("data/cards.json", { cache: "no-cache" })
+  fetch("data/cards.json")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) { init(data.cards || []); })
     .catch(function (e) {
-      document.getElementById("field").innerHTML =
-        '<p class="empty">星图数据加载失败（' + esc(e.message) + '），请刷新重试。</p>';
+      var field = document.getElementById("field");
+      if (!field.children.length) {
+        field.innerHTML =
+          '<p class="empty">星图数据加载失败（' + esc(e.message) + '），请刷新重试。</p>';
+      }
     });
 
   function init(cards) {
@@ -58,13 +61,15 @@
 
     var field = document.getElementById("field");
     var tip = document.getElementById("tooltip");
+    var hadPrerender = field.children.length > 0;
+    field.innerHTML = "";
 
     arranged.forEach(function (c, i) {
       var st = c._status;
       var nVerified = (c.projects || []).filter(function (p) { return p.status === "verified"; }).length;
-      var el = document.createElement("button");
-      el.type = "button";
-      el.className = "bubble " + st;
+      var el = document.createElement("a");
+      el.href = "/cards/" + encodeURIComponent(c.id) + "/";
+      el.className = "bubble " + st + (hadPrerender ? " in" : " pre-in");
       el.setAttribute("aria-label", c.vendor + " " + c.model + "：" + STATUS_TEXT[st] + "，查看详情");
       var r = rand(i + 1);
       if (st !== "ready") el.style.setProperty("--size", Math.round(112 + r * 46) + "px");
@@ -100,7 +105,12 @@
         tip.style.top = Math.max(12, e.clientY - h - 14) + "px";
       });
       el.addEventListener("mouseleave", function () { tip.hidden = true; });
-      el.addEventListener("click", function () { tip.hidden = true; location.hash = c.id; });
+      el.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        tip.hidden = true;
+        location.hash = c.id;
+      });
       field.appendChild(el);
     });
 
@@ -156,6 +166,7 @@
           : '<div class="m-empty"><p>🌑 这张卡还没有被点亮。</p><p>手上有这张卡？认领它，做出第一个开源、真机实测的 infra 项目，经审核后它就会在星图上亮起来。</p></div>') +
         upstreamHtml(c.upstream || []) +
         '<div class="m-foot">' +
+        '<a class="btn ghost sm" href="/cards/' + encodeURIComponent(c.id) + '/">独立详情页 →</a>' +
         '<a class="btn ghost sm" href="' + SUBMIT_URL + '" target="_blank" rel="noopener">为这张卡提交 infra 项目 ↗</a>' +
         (ps.length ? "" : '<a class="btn primary sm" href="' + CLAIM_URL + '" target="_blank" rel="noopener">认领这张卡 ↗</a>') +
         "</div>";
@@ -163,13 +174,13 @@
       modal.hidden = false;
       document.body.classList.add("no-scroll");
       requestAnimationFrame(function () { modal.classList.add("show"); modal.querySelector(".m-close").focus(); });
-      document.title = c.vendor + " " + c.model + " 开源 Infra | CNGPU";
+      document.title = c.vendor + " " + c.model + " 开源 Infra | CNGPU Infra";
     };
     var close = function () {
       modal.classList.remove("show");
       document.body.classList.remove("no-scroll");
       setTimeout(function () { modal.hidden = true; }, 200);
-      document.title = "国产卡开源 Infra 社区 | CNGPU — 国产 GPU 适配、算子与推理加速";
+      document.title = "国产卡开源 Infra 社区 | CNGPU Infra — 国产 GPU 适配、算子与推理加速";
       if (lastFocus) lastFocus.focus();
     };
     var route = function () {
@@ -190,7 +201,7 @@
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        if (en.target === field) bubbles.forEach(function (b, i) { setTimeout(function () { b.classList.add("in"); }, 60 * i); });
+        if (en.target === field) bubbles.forEach(function (b, i) { setTimeout(function () { b.classList.remove("pre-in"); b.classList.add("in"); }, 60 * i); });
         else en.target.classList.add("in");
         io.unobserve(en.target);
       });
@@ -199,7 +210,7 @@
       n.classList.add("reveal");
       if (io) io.observe(n); else n.classList.add("in");
     });
-    if (io) io.observe(field); else bubbles.forEach(function (b) { b.classList.add("in"); });
+    if (!hadPrerender && io) io.observe(field); else bubbles.forEach(function (b) { b.classList.remove("pre-in"); b.classList.add("in"); });
 
     // ---------- 搜索 + 筛选 ----------
     var search = document.getElementById("search");

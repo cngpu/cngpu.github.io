@@ -4,24 +4,42 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>国产卡开源 Infra 社区 | CNGPU Infra — 国产 GPU 适配、算子与推理加速</title>
+  <!-- SEO:META_DESC:START -->
   <meta name="description" content="CNGPU Infra 是一个面向国产 GPU / AI 加速卡的开源 Infra 社区：一张一张地把摩尔线程、昇腾、寒武纪、海光、沐曦、壁仞、天数智芯、燧原、昆仑芯等国产卡的推理、训练与算子生态补齐。首张已点亮：摩尔线程 MTT S5000。" />
+  <!-- SEO:META_DESC:END -->
   <meta name="keywords" content="国产GPU,国产卡,国产AI芯片,开源infra,摩尔线程,MTT S5000,MUSA,昇腾,寒武纪,海光DCU,沐曦,壁仞,天数智芯,燧原,昆仑芯,vLLM,SGLang,大模型推理,算子适配,Domestic GPU,Chinese GPU" />
   <meta name="author" content="CNGPU" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cngpu.org/" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <meta name="theme-color" content="#07080d" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://cngpu.org/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs Full Documentation" href="https://cngpu.org/llms-full.txt" />
+  <link rel="alternate" type="application/json" title="CNGPU Cards JSON" href="https://cngpu.org/data/cards.json" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CNGPU Infra" />
   <meta property="og:title" content="国产卡开源 Infra 社区 | CNGPU Infra" />
+  <!-- SEO:OG_DESC:START -->
   <meta property="og:description" content="让每一张国产卡，都有好用的开源 Infra。首张已点亮：摩尔线程 MTT S5000。" />
+  <!-- SEO:OG_DESC:END -->
   <meta property="og:url" content="https://cngpu.org/" />
   <meta property="og:locale" content="zh_CN" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://cngpu.org/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CNGPU Infra — 国产卡开源 Infra 社区星图" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="国产卡开源 Infra 社区 | CNGPU Infra" />
+  <!-- SEO:TW_DESC:START -->
   <meta name="twitter:description" content="让每一张国产卡，都有好用的开源 Infra。" />
+  <!-- SEO:TW_DESC:END -->
+  <meta name="twitter:image" content="https://cngpu.org/og-cover.png" />
+  <meta name="twitter:image:alt" content="CNGPU Infra — 国产卡开源 Infra 社区星图" />
 
+  <!-- SEO:LD:START -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,6 +52,7 @@
     "publisher": { "@type": "Organization", "name": "CNGPU", "url": "https://github.com/cngpu" }
   }
   </script>
+  <!-- SEO:LD:END -->
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -46,11 +65,11 @@
       <img src="favicon.svg" alt="" width="26" height="26" />
       <span>CNGPU<b>Infra</b></span>
     </a>
-    <nav>
+    <nav aria-label="主导航">
       <a href="#cards">国产卡星图</a>
       <a href="#vision">理念</a>
       <a href="#join">参与共建</a>
-      <a class="nav-keep" href="contributors.html">贡献者</a>
+      <a class="nav-keep" href="/contributors.html">贡献者</a>
       <a class="nav-gh" href="https://github.com/cngpu/cngpu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
@@ -70,7 +89,7 @@
         <a class="btn primary" href="#cards">看看哪些卡已点亮 ↓</a>
         <a class="btn ghost" href="#join">认领一张卡</a>
       </div>
-      <div class="stats" id="stats" aria-live="polite"></div>
+      <div class="stats" id="stats" aria-live="polite"><!-- SEO:STATS:START --><!-- SEO:STATS:END --></div>
       <a class="scroll-hint" href="#cards" aria-label="向下滚动"><span></span></a>
     </section>
 
@@ -92,7 +111,7 @@
         </div>
       </div>
 
-      <div class="field" id="field" role="group" aria-label="国产卡星图"></div>
+      <div class="field" id="field" role="group" aria-label="国产卡星图"><!-- SEO:FIELD:START --><!-- SEO:FIELD:END --></div>
       <p class="empty" id="empty" hidden>没找到这张卡，<a href="#join">欢迎提议把它加进来</a>。</p>
       <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
     </section>
@@ -102,10 +121,11 @@
       <div class="feat-card">
         <div class="feat-left">
           <p class="eyebrow ready-text">● 已点亮 · Lit</p>
-          <h3>摩尔线程 MTT S5000</h3>
+          <h2>摩尔线程 MTT S5000</h2>
           <p>第一张被点亮的卡。8 卡 S5000 上从驱动坑、缺失算子，一路做到 vLLM / SGLang / Mooncake 适配和 RL 训练支持。</p>
           <div class="feat-links">
-            <a class="btn primary" href="https://github.com/cngpu/s5000-infra" target="_blank" rel="noopener">s5000-infra 仓库 ↗</a>
+            <a class="btn primary" href="/cards/mtt-s5000/">查看 MTT S5000 全部项目 →</a>
+            <a class="btn ghost" href="https://github.com/cngpu/s5000-infra" target="_blank" rel="noopener">s5000-infra 仓库 ↗</a>
             <a class="btn ghost" href="https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-mtt-s5000" target="_blank" rel="noopener">技术长文 ↗</a>
           </div>
         </div>
@@ -165,7 +185,7 @@
   </main>
 
   <footer>
-    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a></p>
+    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/contributors.html">贡献者</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
     <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
   </footer>
 
@@ -176,6 +196,6 @@
     </div>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js" defer></script>
 </body>
 </html>

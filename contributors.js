@@ -16,12 +16,15 @@
     return '<span class="c-av c-av-init ' + sizeClass + '" aria-hidden="true">' + txt + "</span>";
   };
 
-  fetch("data/contributors.json", { cache: "no-cache" })
+  fetch("data/contributors.json")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
     .catch(function (e) {
-      document.getElementById("orgz-grid").innerHTML =
-        '<p class="empty">贡献者列表加载失败（' + esc(e.message) + "），请刷新重试。</p>";
+      var el = document.getElementById("orgz-grid");
+      if (!el.children.length) {
+        el.innerHTML =
+          '<p class="empty">贡献者列表加载失败（' + esc(e.message) + "），请刷新重试。</p>";
+      }
     });
 
   function render(data) {
