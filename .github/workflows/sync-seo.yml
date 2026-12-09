@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: sync-seo-${{ github.ref }}
@@ -29,14 +30,26 @@ jobs:
           python3 scripts/validate_cards.py data/cards.json
           python3 scripts/build_site.py
           python3 scripts/build_site.py --check
-      - name: 提交更新（如有变更）
+      - name: 推送同步分支并创建 PR（兼容 main 分支保护）
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
-            echo "No changes to commit."
+            echo "No changes to sync."
             exit 0
           fi
+          BRANCH="chore/sync-seo"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
           git add index.html contributors.html sitemap.xml llms.txt llms-full.txt cards/
           git commit -m "chore(seo): sync static card pages, sitemap and llms.txt"
-          git push
+          git push --force origin "HEAD:$BRANCH"
+          if ! gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q .; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(seo): sync static card pages, sitemap and llms.txt" \
+              --body "Auto-generated static SEO pages, \`sitemap.xml\`, and \`llms*.txt\` synced from \`main\`." \
+              || echo "Branch $BRANCH pushed. Open PR manually: https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1"
+          fi
