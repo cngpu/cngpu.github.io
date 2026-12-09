@@ -261,6 +261,48 @@
               "url": "https://github.com/Hsch22/specserve_musa/blob/main/docs/mp31_trillion_moe_lessons.md"
             }
           ]
+        },
+        {
+          "name": "cngpu-kit",
+          "repo": "https://github.com/cngpu/cngpu-kit",
+          "maintainers": [
+            "spyzss"
+          ],
+          "status": "verified",
+          "verifiedAt": "2026-12-09",
+          "summary": "面向 AI Coding Agent 的国产 GPU 基础设施统一 CLI + SKILL.md 工具箱（零外部依赖纯 Python）：聚合 MTT S5000 全生态 6 个已验证仓库的体检、安全租卡执行、性能剖析、.mubin ELF ABI 透视、交替 A/B 基准与 21 条结构化踩坑知识库。",
+          "scope": [
+            "Agent 工具链",
+            "诊断工具",
+            "性能剖析",
+            "ELF 审计",
+            "基准评测",
+            "知识库"
+          ],
+          "frameworks": [
+            "MUSA",
+            "PyTorch (torch_musa)",
+            "vLLM",
+            "SGLang",
+            "Warp",
+            "Blender Cycles",
+            "MCCL"
+          ],
+          "highlights": [
+            "全命令统一 --json 结构化契约与语义退出码（0 正常 / 2 环境缺口 / 4 关键 ABI 风险 / 124 超时强杀），开箱配套 SKILL.md + AGENTS.md，零第三方依赖（Python >= 3.10 标准库）",
+            "cngpu doctor：一键探测 8× MTT S5000 空闲卡、VMM / DMA-BUF / GPUDirect RDMA、mt_peermem、RoCE 网卡、无头 EGL 与 ABI 冲突",
+            "cngpu run：基于 flock 的多 Agent 互斥租卡、独立进程组 SIGTERM→SIGKILL 兜底回收（含孤儿孙进程防挂死）、WARP_CACHE_PATH 隔离、主机 RSS 泄漏斜率与跑后显存归零核验",
+            "cngpu profile：封装 torch.profiler（PrivateUse1 / MUSA）并隔离原生 FD 1 标准输出，自动输出 Top-K GPU 核表并诊断 Eager 发射断崖、未融合 SwiGLU/RMSNorm+FP8、串行 P2P 拷贝",
+            "cngpu inspect-elf：纯标准库解析 MTGPU ELF .note MessagePack 与 __CLANG_OFFLOAD_BUNDLE__ 胖二进制（兼容 libmtrtc 与 mcc 5.2.0），配 llvm-nm 自动拦截 reg=240+spill（Error 700）与非内联 bool/指针 ABI 隐患",
+            "cngpu bench-ab：同卡 flock 锁卡的暖缓存交替（A/B/B/A）基准评测，输出中位数/P95/标准差与加速比，实测 S5000 GPU 7 FP32 vs BF16 2048 GEMM 13.17×",
+            "cngpu kb & catalog：内置整合自 s5000-infra / s5000-sim-lab / cycles_musa / commx_musa / deepinfer_musa / specserve_musa 六大仓的 21 条真机验证踩坑与修复配方，支持按报错日志自动检索"
+          ],
+          "links": [
+            {
+              "label": "Agent Skill (SKILL.md)",
+              "url": "https://github.com/cngpu/cngpu-kit/blob/main/SKILL.md"
+            }
+          ]
         }
       ],
       "upstream": [
