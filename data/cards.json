@@ -308,7 +308,7 @@
             "lx6800"
           ],
           "status": "verified",
-          "verifiedAt": "2026-12-06",
+          "verifiedAt": "2026-12-08",
           "summary": "摩尔线程 MTT S4000（mp_22）全栈开源 infra：含 vLLM 36.2× 修复、W4A16/W8A16 解码、128K INT8 KV、投机解码验证、Wan2.2 INT8 DiT、无 RT 核多卡路径追踪、多进程加固 IPC 通信、KV 卸载与 VMM 休眠。",
           "scope": [
             "推理加速",
