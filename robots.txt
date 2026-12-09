@@ -1,4 +1,46 @@
+# CNGPU Infra (https://cngpu.org/)
+# Machine-readable AI agent index: https://cngpu.org/llms.txt
+# Complete Markdown knowledge base: https://cngpu.org/llms-full.txt
+# Canonical JSON dataset: https://cngpu.org/data/cards.json
+
 User-agent: *
+Allow: /
+
+# Search engines & AI search / retrieval agents explicitly welcomed
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://cngpu.org/sitemap.xml

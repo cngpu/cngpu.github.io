@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>平头哥 真武 M890 开源 Infra（vLLM） | CNGPU Infra</title>
+  <meta name="description" content="平头哥 真武 M890（SAIL · ppu_15）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（vllm-sail），覆盖 vLLM。" />
+  <meta name="author" content="CNGPU" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cngpu.org/cards/thead-zhenwu-m890/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <meta name="theme-color" content="#07080d" />
+  <link rel="alternate" type="text/markdown" title="平头哥 真武 M890 Markdown" href="https://cngpu.org/cards/thead-zhenwu-m890/index.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://cngpu.org/llms.txt" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CNGPU Infra" />
+  <meta property="og:title" content="平头哥 真武 M890 开源 Infra | CNGPU Infra" />
+  <meta property="og:description" content="平头哥 真武 M890（SAIL · ppu_15）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（vllm-sail），覆盖 vLLM。" />
+  <meta property="og:url" content="https://cngpu.org/cards/thead-zhenwu-m890/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://cngpu.org/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="平头哥 真武 M890 — CNGPU Infra" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="平头哥 真武 M890 开源 Infra | CNGPU Infra" />
+  <meta name="twitter:description" content="平头哥 真武 M890（SAIL · ppu_15）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（vllm-sail），覆盖 vLLM。" />
+  <meta name="twitter:image" content="https://cngpu.org/og-cover.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://cngpu.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "国产卡星图",
+          "item": "https://cngpu.org/#cards"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "平头哥 真武 M890",
+          "item": "https://cngpu.org/cards/thead-zhenwu-m890/"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "平头哥 真武 M890 开源 Infra",
+      "url": "https://cngpu.org/cards/thead-zhenwu-m890/",
+      "description": "平头哥 真武 M890（SAIL · ppu_15）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（vllm-sail），覆盖 vLLM。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-06",
+      "isPartOf": {
+        "@id": "https://cngpu.org/#website"
+      },
+      "about": {
+        "@type": "Product",
+        "name": "平头哥 真武 M890",
+        "brand": {
+          "@type": "Brand",
+          "name": "平头哥 (T-Head)"
+        },
+        "category": "GPU / AI Accelerator",
+        "description": "SAIL · ppu_15"
+      },
+      "mainEntity": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "vllm-sail",
+          "codeRepository": "https://github.com/vllm-project/vllm-sail",
+          "description": "vLLM 社区维护的真武 PPU 硬件插件，已收进 vLLM 官方组织，装上即可用 vLLM 标准接口部署。",
+          "keywords": "推理服务, 量化, vLLM",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "vllm-project",
+              "url": "https://github.com/vllm-project"
+            }
+          ],
+          "dateModified": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="/" aria-label="CNGPU Infra 首页">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
+      <span>CNGPU<b>Infra</b></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="/#cards">国产卡星图</a>
+      <a href="/#vision">理念</a>
+      <a href="/#join">参与共建</a>
+      <a class="nav-keep" href="/contributors.html">贡献者</a>
+      <a class="nav-gh" href="https://github.com/cngpu/cngpu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="card-page">
+    <section class="card-hero">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#cards">国产卡星图</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">平头哥 真武 M890</span>
+      </nav>
+      <p class="eyebrow">T-Head · SAIL · ppu_15</p>
+      <h1>平头哥 真武 M890 <span class="m-st ready">已点亮</span></h1>
+      <p class="lead">平头哥 真武 M890（SAIL · ppu_15）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（vllm-sail），覆盖 vLLM。</p>
+      <div class="card-meta-bar">
+        <a class="btn ghost sm" href="/#thead-zhenwu-m890">在星图中查看</a>
+        <a class="btn ghost sm" href="https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">为这张卡提交项目 ↗</a>
+        
+        <a class="btn ghost sm" href="/cards/thead-zhenwu-m890/index.md">Markdown (AI Agent)</a>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <h2>社区开源 Infra 项目</h2>
+      <p class="m-sub">共收录 1 个社区开源 Infra 项目，均支持按方向组合使用。</p><article class="proj"><div class="proj-head"><h3>vllm-sail</h3><span class="badge ok">✓ 已审核 · 2026-12-06</span></div><p class="proj-sum">vLLM 社区维护的真武 PPU 硬件插件，已收进 vLLM 官方组织，装上即可用 vLLM 标准接口部署。</p><div class="tags"><span class="tl">负责</span><span class="t scope">推理服务</span><span class="t scope">量化</span></div><div class="tags"><span class="tl">框架</span><span class="t">vLLM</span></div><ul class="hl-list"><li>支持真武 810E（ppu_10）与 M890（ppu_15）</li><li>稀疏 FlashMLA，含 FP8 稠密 decode 与可选的 fused norm-rope</li><li>加载时在线量化：fp8-to-int8、bf16-to-int8、fp8-to-bf16</li><li>覆盖 BF16/FP16、INT8、FP8、MXFP8 模拟、MXFP4 与部分 INT4 路径</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/vllm-project" target="_blank" rel="noopener"><img src="https://github.com/vllm-project.png?size=48" alt="" width="22" height="22" loading="lazy" />@vllm-project</a></div><div class="plinks"><a class="btn primary sm" href="https://github.com/vllm-project/vllm-sail" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article>
+    </section>
+
+    <section class="card-sec"><div class="ups"><h2>官方 / 上游参考项目 <span class="ups-note">厂商或上游维护 · 仅作参考，不参与点亮</span></h2><div class="ups-grid"><a class="up" href="https://github.com/t-head/actlize" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">actlize</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">CUTLASS 3.6.0 的 PPU 重制版，M890（ppu_15）与 810E 共用这套 GEMM 模板。</span><span class="up-tags"><span class="t">算子模板</span><span class="t">GEMM</span></span></a><a class="up" href="https://github.com/t-head/pytorch-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">pytorch-for-sail</span><span class="up-owner">t-head ↗</span></span><span class="up-sum">真武 PPU 版 PyTorch，与 810E 共用同一套 SAIL 软件栈。</span><span class="up-tags"><span class="t">PyTorch 后端</span></span></a><a class="up" href="https://github.com/flytiger-eco/sail-train-recipes" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">sail-train-recipes (verl / slime)</span><span class="up-owner">flytiger-eco ↗</span></span><span class="up-sum">FlyTiger 生态公开的 8× M890 共置 Megatron 训练 + SGLang rollout GRPO 配方（verl #29 / slime #22）。</span><span class="up-tags"><span class="t">RL</span><span class="t">训练</span></span></a><a class="up" href="https://github.com/flytiger-eco/miles-for-sail" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">miles-for-sail</span><span class="up-owner">flytiger-eco ↗</span></span><span class="up-sum">Miles 强化学习框架的真武 SAIL 适配分支与上游 PR #4992。</span><span class="up-tags"><span class="t">RL</span></span></a><a class="up" href="https://github.com/alibaba/ROLL" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">ROLL</span><span class="up-owner">alibaba ↗</span></span><span class="up-sum">阿里开源 RL 框架，支持真武 PPU HGGC 运行时与 SDK 2.2.0 适配。</span><span class="up-tags"><span class="t">RL</span></span></a><a class="up" href="https://github.com/kvcache-ai/Mooncake" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">Mooncake (USE_BAREX)</span><span class="up-owner">kvcache-ai ↗</span></span><span class="up-sum">上游已合入 accl-barex 传输后端（#1045），配合 vllm-sail / sglang-for-sail 支撑跨节点 PD 分离。</span><span class="up-tags"><span class="t">KV Cache</span><span class="t">PD 分离</span></span></a><a class="up" href="https://github.com/flitai-io/gpuworks" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">gpuworks (PPU PD)</span><span class="up-owner">flitai-io ↗</span></span><span class="up-sum">开源多卡/跨节点 PD 分离部署配方，包含 vLLM/SGLang 在 PPU 上的 Mooncake RoCE 与同机 IPC 集成。</span><span class="up-tags"><span class="t">PD 分离</span><span class="t">推理服务</span></span></a></div></div></section>
+    <section class="card-sec"><h2>平头哥 其它国产卡型号</h2><div class="related-grid"><a class="related-card" href="/cards/thead-zhenwu-810e/"><strong>平头哥 真武 810E</strong><span>已点亮 · SAIL · ppu_10 · 98 GB</span></a><a class="related-card" href="/cards/thead-hanguang800/"><strong>平头哥 含光 800</strong><span>待点亮 · NPU · 推理</span></a></div></section>
+  </main>
+
+  <footer>
+    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/">国产卡星图</a> · <a href="/contributors.html">贡献者</a> · <a href="/llms.txt">llms.txt</a> · <a href="/cards/thead-zhenwu-m890/index.md">本页 Markdown</a></p>
+    <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
+  </footer>
+</body>
+</html>

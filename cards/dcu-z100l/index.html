@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>海光 DCU Z100L 开源 Infra（vLLM / PyTorch） | CNGPU Infra</title>
+  <meta name="description" content="海光 DCU Z100L（DTK · 类 ROCm）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（z100-vllm），覆盖 vLLM / PyTorch。" />
+  <meta name="author" content="CNGPU" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cngpu.org/cards/dcu-z100l/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <meta name="theme-color" content="#07080d" />
+  <link rel="alternate" type="text/markdown" title="海光 DCU Z100L Markdown" href="https://cngpu.org/cards/dcu-z100l/index.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://cngpu.org/llms.txt" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CNGPU Infra" />
+  <meta property="og:title" content="海光 DCU Z100L 开源 Infra | CNGPU Infra" />
+  <meta property="og:description" content="海光 DCU Z100L（DTK · 类 ROCm）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（z100-vllm），覆盖 vLLM / PyTorch。" />
+  <meta property="og:url" content="https://cngpu.org/cards/dcu-z100l/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://cngpu.org/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="海光 DCU Z100L — CNGPU Infra" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="海光 DCU Z100L 开源 Infra | CNGPU Infra" />
+  <meta name="twitter:description" content="海光 DCU Z100L（DTK · 类 ROCm）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（z100-vllm），覆盖 vLLM / PyTorch。" />
+  <meta name="twitter:image" content="https://cngpu.org/og-cover.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://cngpu.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "国产卡星图",
+          "item": "https://cngpu.org/#cards"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "海光 DCU Z100L",
+          "item": "https://cngpu.org/cards/dcu-z100l/"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "海光 DCU Z100L 开源 Infra",
+      "url": "https://cngpu.org/cards/dcu-z100l/",
+      "description": "海光 DCU Z100L（DTK · 类 ROCm）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（z100-vllm），覆盖 vLLM / PyTorch。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-08",
+      "isPartOf": {
+        "@id": "https://cngpu.org/#website"
+      },
+      "about": {
+        "@type": "Product",
+        "name": "海光 DCU Z100L",
+        "brand": {
+          "@type": "Brand",
+          "name": "海光 (Hygon)"
+        },
+        "category": "GPU / AI Accelerator",
+        "description": "DTK · 类 ROCm"
+      },
+      "mainEntity": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "z100-vllm",
+          "codeRepository": "https://github.com/sibadaaa/z100-vllm",
+          "description": "专为海光 DCU Z100/Z100L（gfx906）优化的 LLM 推理引擎：MTP 投机解码、FULL decode 图捕获、int8 KV 与前缀缓存。",
+          "keywords": "推理加速, 融合算子, 投机解码, KV Cache, vLLM, PyTorch",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "sibadaaa",
+              "url": "https://github.com/sibadaaa"
+            }
+          ],
+          "dateModified": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="/" aria-label="CNGPU Infra 首页">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
+      <span>CNGPU<b>Infra</b></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="/#cards">国产卡星图</a>
+      <a href="/#vision">理念</a>
+      <a href="/#join">参与共建</a>
+      <a class="nav-keep" href="/contributors.html">贡献者</a>
+      <a class="nav-gh" href="https://github.com/cngpu/cngpu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="card-page">
+    <section class="card-hero">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#cards">国产卡星图</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">海光 DCU Z100L</span>
+      </nav>
+      <p class="eyebrow">Hygon · DTK · 类 ROCm</p>
+      <h1>海光 DCU Z100L <span class="m-st ready">已点亮</span></h1>
+      <p class="lead">海光 DCU Z100L（DTK · 类 ROCm）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（z100-vllm），覆盖 vLLM / PyTorch。</p>
+      <div class="card-meta-bar">
+        <a class="btn ghost sm" href="/#dcu-z100l">在星图中查看</a>
+        <a class="btn ghost sm" href="https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">为这张卡提交项目 ↗</a>
+        
+        <a class="btn ghost sm" href="/cards/dcu-z100l/index.md">Markdown (AI Agent)</a>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <h2>社区开源 Infra 项目</h2>
+      <p class="m-sub">共收录 1 个社区开源 Infra 项目，均支持按方向组合使用。</p><article class="proj"><div class="proj-head"><h3>z100-vllm</h3><span class="badge ok">✓ 已审核 · 2026-12-08</span></div><p class="proj-sum">专为海光 DCU Z100/Z100L（gfx906）优化的 LLM 推理引擎：MTP 投机解码、FULL decode 图捕获、int8 KV 与前缀缓存。</p><div class="tags"><span class="tl">负责</span><span class="t scope">推理加速</span><span class="t scope">融合算子</span><span class="t scope">投机解码</span><span class="t scope">KV Cache</span></div><div class="tags"><span class="tl">框架</span><span class="t">vLLM</span><span class="t">PyTorch</span></div><ul class="hl-list"><li>Qwen3.8-27B-FP8，4×gfx906，TP=4，MTP k=2；DTK 26.04 + torch 2.11.0+das + 自编 Triton 3.6</li><li>7.5k 单流 ≈51–52 t/s（MTP k=2，引擎生成段）；128k ≈50 t/s（131k 实测 50.65）；131k 冷 TTFT 203 s</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/sibadaaa" target="_blank" rel="noopener"><img src="https://github.com/sibadaaa.png?size=48" alt="" width="22" height="22" loading="lazy" />@sibadaaa</a></div><div class="plinks"><a class="btn ghost sm" href="https://github.com/sibadaaa/z100-vllm" target="_blank" rel="noopener">项目地址 ↗</a><a class="btn ghost sm" href="https://github.com/sibadaaa/z100-vllm/blob/gfx906/main/DEPLOY.md" target="_blank" rel="noopener">部署手册 ↗</a><a class="btn primary sm" href="https://github.com/sibadaaa/z100-vllm" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article>
+    </section>
+
+    
+    <section class="card-sec"><h2>海光 其它国产卡型号</h2><div class="related-grid"><a class="related-card" href="/cards/dcu-bw1000/"><strong>海光 DCU BW1000</strong><span>待点亮 · DTK · 类 ROCm</span></a><a class="related-card" href="/cards/dcu-k100/"><strong>海光 DCU K100</strong><span>待点亮 · DTK · 类 ROCm</span></a><a class="related-card" href="/cards/dcu-z100/"><strong>海光 DCU Z100</strong><span>已点亮 · DTK · 类 ROCm</span></a></div></section>
+  </main>
+
+  <footer>
+    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/">国产卡星图</a> · <a href="/contributors.html">贡献者</a> · <a href="/llms.txt">llms.txt</a> · <a href="/cards/dcu-z100l/index.md">本页 Markdown</a></p>
+    <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
+  </footer>
+</body>
+</html>

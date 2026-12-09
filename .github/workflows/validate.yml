@@ -16,3 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 校验 data/cards.json
         run: python3 scripts/validate_cards.py data/cards.json
+      - name: 校验 data/contributors.json 格式
+        run: python3 -m json.tool data/contributors.json >/dev/null
+      - name: 试构建静态 SEO 与 llms 产物
+        run: python3 scripts/build_site.py --check-build

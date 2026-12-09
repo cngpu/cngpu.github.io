@@ -4,6 +4,7 @@
 > Chinese GPUs have the compute. What's missing is software that just works — we fix that, one card at a time.
 
 🌐 **网站 / Website：https://cngpu.org/**
+🤖 **AI Agent 入口**：[`llms.txt`](https://cngpu.org/llms.txt) · [`llms-full.txt`](https://cngpu.org/llms-full.txt) · [`data/cards.json`](https://cngpu.org/data/cards.json)
 
 国产卡不缺算力，缺的是开箱就能用的软件生态。这个社区一张卡一张卡地补算子、修框架、写工具、做真机实测，
 把踩过的坑变成任何人都能 `pip install` 的开源代码。
@@ -27,15 +28,16 @@
 3. **提交 PR**：在 `data/cards.json` 里为这张卡加上你的项目（简介、负责方向、框架、维护者），CI 自动校验格式。
 4. **审核点亮**：维护者审核通过后合入，星图上这张卡就会亮起来。
 
-字段说明和点亮标准见 [CONTRIBUTING.md](CONTRIBUTING.md)。星图上没有你的卡？[提议新增](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml)。
+字段说明、五类条目加入方式与点亮标准见 [CONTRIBUTING.md](CONTRIBUTING.md)；AI Coding Agent 协作请读 [AGENTS.md](AGENTS.md)、[`.agents/skills/cngpu-contribute/SKILL.md`](.agents/skills/cngpu-contribute/SKILL.md)（提交条目）与 [`.agents/skills/cngpu-review/SKILL.md`](.agents/skills/cngpu-review/SKILL.md)（审阅 PR / 点亮复核）。星图上没有你的卡？[提议新增](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml)。
 
 ## 本地预览
 
 纯静态页面，无需构建：
 
 ```bash
-python3 -m http.server 8000   # 打开 http://localhost:8000
+python3 -m http.server 8000         # 打开 http://localhost:8000
 python3 scripts/validate_cards.py   # 校验 data/cards.json
+python3 scripts/build_site.py       # 同步预渲染页面、26 张卡独立页、sitemap.xml 与 llms.txt
 ```
 
 ---

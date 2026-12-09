@@ -1,0 +1,568 @@
+# CNGPU Infra — Complete Domestic GPU Open-Source Infrastructure Knowledge Base
+
+> Canonical website: https://cngpu.org/ | Updated: 2026-12-09 | Source of truth: https://cngpu.org/data/cards.json
+
+CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrastructure community dedicated to Chinese / domestic GPUs and AI accelerators. It is unrelated to the CryptoNight-GPU mining algorithm.
+
+## Summary Metrics
+
+- Tracked domestic GPU / AI accelerator models: **26**
+- Lit cards (with at least 1 verified real-hardware open-source project): **10**
+- Deduplicated verified community repositories: **19**
+- Unlit cards open to claim: **16**
+- Hardware vendors represented: **10**
+
+## Quick Support Matrix (Lit Cards)
+
+| Vendor | Model | Arch / Stack | Verified Community Projects | Key Frameworks | Detail URL |
+| --- | --- | --- | --- | --- | --- |
+| 摩尔线程 (Moore Threads) | MTT S5000 | MUSA · mp_31 · 80 GB | [s5000-infra](https://github.com/cngpu/s5000-infra), [s5000-sim-lab](https://github.com/cngpu/s5000-sim-lab), [cycles_musa](https://github.com/Hsch22/cycles_musa), [commx_musa](https://github.com/Hsch22/commx_musa), [deepinfer_musa](https://github.com/Hsch22/deepinfer_musa), [specserve_musa](https://github.com/Hsch22/specserve_musa) | vLLM, SGLang, Mooncake, MT-DeepEP, VeOmni, PyTorch (torch_musa), MATE, Warp, MuJoCo Warp, MjLab, RSL-RL, Viser, Blender Cycles, Blender 4.5.3 LTS, Blender 5.1.x, Cycles, MCCL, ZeRO-3 / FSDP | https://cngpu.org/cards/mtt-s5000/ |
+| 摩尔线程 (Moore Threads) | MTT S4000 | MUSA · mp_22 · 48 GB | [s4000-infra](https://github.com/lx6800/s4000-infra) | vLLM, PyTorch, MCCL | https://cngpu.org/cards/mtt-s4000/ |
+| 华为昇腾 (Huawei Ascend) | Ascend 910B | CANN · Atlas A2 | [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [tilelang-ascend](https://github.com/tile-ai/tilelang-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | vLLM, Triton, TileLang, LMCache | https://cngpu.org/cards/ascend-910b/ |
+| 华为昇腾 (Huawei Ascend) | Ascend 910C | CANN · Atlas A3 | [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [tilelang-ascend](https://github.com/tile-ai/tilelang-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | vLLM, Triton, TileLang, LMCache | https://cngpu.org/cards/ascend-910c/ |
+| 华为昇腾 (Huawei Ascend) | Ascend 950 | CANN · 950PR / 950DT | [DeepInfer](https://github.com/deepseek-ai/DeepInfer), [FlashMLA](https://github.com/deepseek-ai/FlashMLA), [DeepGEMM-Ascend](https://github.com/deepseek-ai/DeepGEMM-Ascend), [TileKernels](https://github.com/deepseek-ai/TileKernels), [DeepSelect](https://github.com/deepseek-ai/DeepSelect), [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | CANN 9.3, TileLang, vLLM, Triton, LMCache | https://cngpu.org/cards/ascend-950/ |
+| 华为昇腾 (Huawei Ascend) | Atlas 300I Duo | CANN · 推理卡 | [vllm-ascend](https://github.com/vllm-project/vllm-ascend) | vLLM | https://cngpu.org/cards/atlas-300i-duo/ |
+| 海光 (Hygon) | DCU Z100 | DTK · 类 ROCm | [z100-vllm](https://github.com/sibadaaa/z100-vllm) | vLLM, PyTorch | https://cngpu.org/cards/dcu-z100/ |
+| 海光 (Hygon) | DCU Z100L | DTK · 类 ROCm | [z100-vllm](https://github.com/sibadaaa/z100-vllm) | vLLM, PyTorch | https://cngpu.org/cards/dcu-z100l/ |
+| 平头哥 (T-Head) | 真武 810E | SAIL · ppu_10 · 98 GB | [zw810e-infra](https://github.com/cngpu/zw810e-infra), [vllm-sail](https://github.com/vllm-project/vllm-sail) | LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch | https://cngpu.org/cards/thead-zhenwu-810e/ |
+| 平头哥 (T-Head) | 真武 M890 | SAIL · ppu_15 | [vllm-sail](https://github.com/vllm-project/vllm-sail) | vLLM | https://cngpu.org/cards/thead-zhenwu-m890/ |
+
+## Detailed Card Registry
+
+### 摩尔线程 MTT S5000 (`mtt-s5000`)
+
+- Vendor: 摩尔线程 (Moore Threads)
+- Architecture: MUSA · mp_31 · 80 GB
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/mtt-s5000/ (Markdown: https://cngpu.org/cards/mtt-s5000/index.md)
+- Community Projects:
+  - **s5000-infra** (verified, verified 2026-12-06) — https://github.com/cngpu/s5000-infra
+    - Summary: MTT S5000 的大模型推理 / RL / 训练全栈 infra：涵盖 vLLM/SGLang 推理加速、KV/IPC/VMM、纯 C++/LLVM IR BF16 与 Blockwise FP8 GEMM、FA256 反向及块稀疏注意力算子。
+    - Scope: 推理加速, 融合算子, KV Cache, 专家并行, RL, 训练算子, 诊断工具, GEMM, FlashAttention, 稀疏注意力
+    - Frameworks: vLLM, SGLang, Mooncake, MT-DeepEP, VeOmni, PyTorch (torch_musa), MATE
+    - Maintainers: @spyzss, @JoeyXuquant11
+    - Benchmark / Highlight: 8 卡 Qwen3-30B-A3B-FP8：BS=64 达 2,750.2 out tok/s，BS=128 达 3,184.5 out / 19,284 total tok/s，消除 ~1,900 图上限抖动
+    - Benchmark / Highlight: MoE 激活 + FP8 量化融合 28.1×，全系 BF16 FP8 Post-Grad DeepGEMM 融合 1.77×–2.27×
+    - Benchmark / Highlight: KV Cache 卸载 46.8–52.2 GB/s；16K–64K 异步预取 6.53×–23.20×，真机 OffloadingConnector 稳态 3.0×
+    - Benchmark / Highlight: SGLang HiCache 修复 + Mooncake MUSA 5.2 IPC 适配
+    - Benchmark / Highlight: MUSA VMM sleep mode：释放 ~98 GiB，亚秒级唤醒，零计算图重录
+    - Benchmark / Highlight: s5000-opt doctor / profile 一键体检与慢算子定位
+    - Benchmark / Highlight: 纯 C++/LLVM IR GEMM（零 muBLAS/mubin，全核 0B spill）：BF16 GEMM 25 标准 shape 达官方汇编 97.99%（17 极端 shape 104.18%）；Blockwise FP8 Mode A 715–733 TF，Mode B Wgrad 达官方 .mubin 119.2%–124.6%
+    - Benchmark / Highlight: 纯 MUSA C++ 注意力算子：head_dim=256 FA 反向达 289.1 TF（较 mate +74.9%，含逐比特确定性双核）；Block-Sparse Attention (128,64) 融合反向达 330.7 TF（零 TileLang/MATE 依赖）
+    - Link (技术长文): https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-mtt-s5000
+  - **s5000-sim-lab** (verified, verified 2026-12-07) — https://github.com/cngpu/s5000-sim-lab
+    - Summary: MTT S5000 开源 GPU 机器人仿真与具身强化学习全栈（warp-musa → mujoco_warp → mjlab）：零 EGL 批量视觉、8 卡 MCCL RL、预构建 wheel 与无头 3D 可视化。
+    - Scope: 具身仿真, GPU 物理, 强化学习, 批量视觉, 多卡通信, 3D 可视化
+    - Frameworks: Warp, MuJoCo Warp, MjLab, RSL-RL, Viser, Blender Cycles
+    - Maintainers: @spyzss
+    - Benchmark / Highlight: 原生 warp-musa + 零修改 mujoco_warp 3.10：刚体冷缓存误差 5.15e-9（Cartpole）至 6.66e-6（16× G1）；补丁 0006 根治未修改 YAM ccd_kernel Error 700（冷编译 15.1×）并打通软体 collision_flex（1.65e-6）
+    - Benchmark / Highlight: 原生 mp_31 零 Spill 转置 SMEM-BVH2 视觉（priv=0 B，受 cycles_musa 启发）：Unitree G1 35 网格 64×64 达 118,896 FPS（较初版 Warp 25.6×）、Cartpole 786,502 FPS、LiDAR 1.06M scans/s，零拷贝同流竞争差 0.0
+    - Benchmark / Highlight: 可选 cycles_musa 照片级 PBR Replicator 桥接：Unitree G1 GPU vs CPU PSNR 77.78 dB、IndexOB 99.9996%、深度 1.0 μm，单卡 N=4 并发 2.645 FPS（仅占 5.83% 显存）
+    - Benchmark / Highlight: 8 卡 MTT S5000 MCCL 分布式 PPO：4,096 并行 Unitree G1 达 8,377.5 env / 33,510 phys FPS（92.3% 扩展效率），Cartpole 达 44,031 env / 220,154 phys FPS
+    - Benchmark / Highlight: 关闭 Warp MUSA Mempool（enable_mempools_at_init=False）根治长训内存增长，并使 4 卡 Unitree G1 吞吐再提 +39.5% 至 5,955.4 env FPS
+    - Benchmark / Highlight: 四形态真实 RL 训练闭环：Unitree Go1 2 卡前向小跑 vx=+0.77 m/s（0 跌倒）、Cartpole Swingup 127.5×、YAM 机械臂 2.01×、G1 4 卡 250/250 零跌倒站立
+    - Benchmark / Highlight: 提供 8.96 MiB 零编译预构建 warp-musa wheel 与无头远程浏览器 Viser 3D 查看器，一键隔离 venv 上手
+    - Link (技术长文): https://ravenembodied-blog.chengpy23.workers.dev/posts/gpu-robotics-sim-mtt-s5000
+  - **cycles_musa** (verified, verified 2026-12-08) — https://github.com/Hsch22/cycles_musa
+    - Summary: MTT S5000（mp_31，80 GiB，MUSA 5.2.0）零修改运行官方 Blender 4.5.3 LTS / 5.1.x Cycles GPU Wavefront 路径追踪渲染栈：含非侵入 MUSA 核构建、libcuda 驱动垫片、零 spill SMEM BVH 栈与 12 项 mcc 5.2 修复。
+    - Scope: 仿真渲染, 光线追踪, CUDA 兼容, 融合算子, 编译器适配, 多进程并发
+    - Frameworks: Blender 4.5.3 LTS, Blender 5.1.x, Cycles
+    - Maintainers: @Hsch22
+    - Benchmark / Highlight: 非侵入零补丁部署：官方 blender-4.5.3 / 5.1.2 二进制原样运行，通过 libcuda.so.1 垫片（-Werror 真机编译校验）与 8.2 MB 统一 .mubin 接管，支持三档构建、ELF ABI 审计与 GitHub Actions CI
+    - Benchmark / Highlight: 1× MTT S5000 端到端核函数提速 5.85×：preview.blend Frame 123 总 GPU 核耗时 2,295.5 → 392.4 ms（intersect_shadow 13.48×、intersect_closest 5.47×、shade_surface 3.19×）
+    - Benchmark / Highlight: 算力密集场景反超同机 16 核 CPU 4.07×：Default Cube（640×360、64 spp）达 10.84 fps（92.28 ms vs CPU 375.74 ms）
+    - Benchmark / Highlight: 单卡多进程并发扩展（N=4、80 GiB 仅占 10.1% 显存）：preview.blend 4 spp Raw PNG 达 2.012 fps（较基线 5.41×、较 16T CPU 1.38×），全量 +OIDN+IndexOB+BMP 达 1.886 fps（1.49× vs 16T CPU）
+    - Benchmark / Highlight: 数值与视觉精度闭环校验（SHIM_SYNC=1 对齐同机 CPU Cycles）：Default Cube 100.51 dB（MAE=0），preview.blend 去噪后 52.06 dB（原图 36.45 dB）、32-bit IndexOB 逐像素匹配率 99.9996%（230,399/230,400）
+    - Benchmark / Highlight: mp_31 核深度优化与 12 项 mcc 5.2 修复：转置 SMEM BVH 栈实现遍历 0 B spill、占用率 4.17%→33.3%（1,024 thr/MP），支持 4K RGBA32F EXR 透明转 MUarray 与 Blender 5.1.2 1080p LightTree 多场景 43.92–57.46 dB 对齐
+    - Link (基准实测数据): https://github.com/Hsch22/cycles_musa/tree/main/benchmarks
+  - **commx_musa** (verified, verified 2026-12-08) — https://github.com/Hsch22/commx_musa
+    - Summary: MTT S5000（mp_31，60 MPs，80 GiB，MUSA 5.2+ / MCCL 2.30.4）多机通信运行时：涵盖 MT2 融合 TP/SP、零 MP Copy Engine 重叠、>2 GiB ZeRO-3 多轨环形、GDAKI GIN RDMA、驱动级指针护栏与看门狗治理。
+    - Scope: 集合通信, 多机扩展, 通信融合, 计算通信重叠, RDMA, 专家并行, 容错诊断
+    - Frameworks: PyTorch (torch_musa), MCCL, ZeRO-3 / FSDP
+    - Maintainers: @Hsch22
+    - Benchmark / Highlight: 机内 8 卡 MT2 融合核 Pull_V2（112–128 CTAs + mcclLsaBarrierSession）：4 MB TP AR+Residual+RMSNorm 提速 2.88×（0.1356 ms），4 MB SP RS+Residual+RMSNorm 提速 2.59×，32 MB FP32→BF16 AG 逐比特一致（max_diff=0.0）
+    - Benchmark / Highlight: 零 MP 硬件 Copy Engine 重叠（Engine A-CE，CTAPolicy=ZERO）：与 354.6 TFLOPS BF16 GEMM 并发时 64 MB AR/RS/AG 隐藏率达 100.0% / 97.9% / 100.0%（默认 MCCL 为 0%），端到端提速 1.38×–1.72×
+    - Benchmark / Highlight: 跨节点 8×400G RoCE >2 GiB 安全 ZeRO-3（Flat Multi-Rail Ring）：3.85 GB 桶在 16 卡（2 机）达 260.0 GB/s、32 卡（4 机）达 261.4 GB/s（零掉速，较 Hier2D 提速 1.80×）
+    - Benchmark / Highlight: 设备侧多机 GDAKI GIN RDMA 与 Release-Acquire LLA2A：16 卡 64 MB GIN Ring Put 达 43.60 GB/s/GPU（较 Host P2P 1.53×）、Rail Barrier 19.96 μs、World A2A 39.82 GB/s/GPU；8 卡 14 KB LLA2A 32.15 μs 逐比特无撕裂
+    - Benchmark / Highlight: 32 卡（4 机）大规模 Video DiT 端到端 100 步实训：CommX 异步信元调度（credit_window=2）达 7.712 PFLOPS（57.99% MFU @415.6T），较同步基线提速 +7.5%（22.116→20.568 s/step），Δack_to=0、ΔHWR=0
+    - Benchmark / Highlight: 1→4 机（8→32 卡）同构多机扩展扫频与 50 轮混合压测：1.47 GB Flat Ring RS 稳居 121.9–123.4 GB/s，GIN World A2A 保持 100% 扩展效率（19.15→19.17 GB/s/GPU），全量 50 轮混合压测零 RoCE ack_to 增量
+    - Benchmark / Highlight: 生产级 12-Gate 准入（全卡 MTLink、MUSA >=5.2、mt_peermem/mt_peer_mem 安全检序）与 GIL-free C++ pthread 看门狗：16 卡 8 s 故障注入 16/16 rank 落盘 fsync 快照并确定性 rc=124 退出（0 残留容器、HWR=0）
+    - Benchmark / Highlight: S5000 实机加固 MUSA 驱动级指针护栏与 50 符号 ABI：commx_validate_device_ptr（muPointerGetAttribute + muMemGetAddressRange）拦截主机/跨卡/偏移/越界缓冲，预置 MU_CTX_SYNC_MEMOPS，配 60 MP 修正、负向单测与 CI
+    - Link (基准实测数据): https://github.com/Hsch22/commx_musa/tree/main/benchmarks
+  - **deepinfer_musa** (verified, verified 2026-12-09) — https://github.com/Hsch22/deepinfer_musa
+    - Summary: MTT S5000（mp_31，60 MPs，80 GiB）通用 MXFP4 TCE MoE 与 Mooncake PD 分离推理框架：无损 E8M0 因子分解、MP31 FP4×FP8 MUBIN、MUSA_USERQ=auto 死锁护栏与冻结评测，旗舰实测 DeepSeek-V4.1-Flash。
+    - Scope: 推理加速, MXFP4 / FP8, MoE 算子, PD 分离, 前缀缓存, 投机采样, 基准评测
+    - Frameworks: SGLang, MATE, Mooncake, PyTorch (torch_musa)
+    - Maintainers: @Hsch22
+    - Benchmark / Highlight: 通用无损 E8M0 行因子分解（factor_e8m0_scales）：将任意 OCP MXFP4 权重 scale 零重排无损映射进 MP31 TCE [122, 133] 硬件窗口（cos=0.999018、MUSA Graph 0.0 误差），配 440/448 激活夹紧防 FP8 0x7F NaN
+    - Benchmark / Highlight: MP31 原生 TCE FP4×FP8 MUBIN MoE 引擎（兼容 SiLU 门控与 ReLU² 非门控）：Decode MUSA Graph 较 musa_fused_moe_gemv 提速 2.91×–29.51×（T=6..96），Prefill Ragged 较 BF16 反量化提速 1.64×–2.24×（T=2K..8K）
+    - Benchmark / Highlight: DeepSeek-V4.1-Flash（476 GB）单并发 S1 实测：TTFT P50 9,907.6→494.1 ms（20.05× vs B0），Decode 17.71→81.82 tok/s（4.62×，1P:2D 非思考峰值 102.62 tok/s），12/12 文本 + 3/3 视觉全过
+    - Benchmark / Highlight: S2 c=8 混合并发与 Mooncake 8×400G RoCE PD 分离：最差卡顿 ITL max 32.5 s→105.0 ms（310×），聚合吞吐 19.08→170.14 tok/s（1P:1D，8.92×）/ 187.30 tok/s（1P:2D，9.82×），RoCE 295.5 GB/s（Δack_to=0）
+    - Benchmark / Highlight: S3 >64K 多轮 SSD 前缀复现与 S4 16K×4 长上下文：>64K R2 TTFT 40.5 s→331.9–339.7 ms（119×–122× vs B0）；S4 Wall 310.0→5.38 s（57.6×），Agg TPS 1.65→95.20 tok/s（57.7×），Cold ITL max 降 2,090×
+    - Benchmark / Highlight: 可迁移的 MP31 根因治理与负向对照：role-aware MUSA_USERQ=auto（P=0 根治多流 mudnnNonzero 死锁、D=1 保解码），P0 消除 25.1% MHC FP32 回退，实证 O1c（chunked-2K + LPM）倒退 15%–22%
+    - Benchmark / Highlight: 防作弊冻结评测器（FrozenJudge，SHA-256 锁定）与开箱复用 API：提供 12 项离线单测、真机 E8M0 零误差校验与 GitHub Actions CI，直接复用于任意 MXFP4 MoE 模型
+    - Link (基准实测数据): https://github.com/Hsch22/deepinfer_musa/tree/main/benchmarks
+    - Link (MP31 推理工程经验): https://github.com/Hsch22/deepinfer_musa/blob/main/docs/mp31_inference_lessons.md
+  - **specserve_musa** (verified, verified 2026-12-09) — https://github.com/Hsch22/specserve_musa
+    - Summary: MTT S5000（mp_31，60 MPs，80 GiB）多机万亿 MoE 与投机采样加速库：自适应 16 卡 TP-AR、MP31 原生 C++ WMMA 路由/FP64 RoPE 融合核、FA3 隔离护栏与 O_DIRECT 三池 NVMe 缓存，实测 Ergo 1.1T。
+    - Scope: 推理加速, 集合通信, 融合算子, 投机采样, KV Cache, NVMe 卸载, 混合注意力
+    - Frameworks: SGLang, MATE, MCCL, PyTorch (torch_musa)
+    - Maintainers: @Hsch22
+    - Benchmark / Highlight: 16 卡按包长自适应分级 AllReduce（CommX v2.1，csrc/hier_ar.mu）：T<=16 走零栅栏 MT2 Pull + RING_LL（96.7 μs，1.90× vs v2），T>16 走 G=48 Push-WRITE + 1-RTT P2P（5.85× vs Ring）；Dual AR+ResNorm 5.64×、FP32 Embed AR 26.7×，替代存在 SLC NaN 缺陷的 AOT AR
+    - Benchmark / Highlight: MP31 原生 C++ 融合核（csrc/infer_kernels.mu，22 符号 ABI 真机通过）：TCE WMMA Split-K FP32 累加路由（Top-8 100% 精确一致、2.30×–2.43×；实证纯 BF16 路由掉至 97.2%），融合 QK-Norm+FP64 RoPE 提速 48.8×（消除 1M 上下文 6.83% 相位漂移），4 组 MoE C++ 辅助核 3.57×（-126 核/步）
+    - Benchmark / Highlight: 4 KiB O_DIRECT 预分配三池 NVMe 前缀缓存（BlockNVMeStorage，Full+SWA TRAILING_PAGES+Draft）：16 线程免 GIL pread/pwrite 直通锁页 DRAM，32K 读达 7,268 MB/s（较 HiCacheFile 5.23×）、写 1,336 MB/s（1.40×），32K 清空/重启回捞 TTFT 8,471→316–319 ms（26.5×–26.8×）
+    - Benchmark / Highlight: Amazon-FMR/Ergo 1.1T MXFP4 + DSpark（16× MTT S5000，1M 上下文）端到端提速：单流 n=1 解码 13.85（PP2）→21.41（B0）→39.43 tok/s（O4_v21，2.85× vs PP2 / 1.84× vs B0），TTFT 降 43%（170.9–174.5 ms），ITL P50 降 46%（78.0 ms）
+    - Benchmark / Highlight: 高并发与 64 请求混合压测零错误：n=16 聚合 54.5→453.5 tok/s（8.32× vs PP2、2.49× vs B0），n=32 达 645.8 tok/s（2.86× vs B0、40.4 tok/s/GPU）；64/64 持续压测 0 NaN、GPU 利用率 97.0%、RoCE Δack_to=0
+    - Benchmark / Highlight: 根治 Hybrid-SWA + 投机采样底层故障：FA3MetadataCache 隔离修复 MUSA FA3 全局 _CURRENT_BACKEND 劫持导致的 #cached>0 100% NaN/非法访存，预热静态工作区消除 630→63 次 MUSA Graph KernelFill 泄漏（40×）
+    - Benchmark / Highlight: 完整可复用工程资产：含 10 条 MP31 万亿模型第一性原理排障实录、真机算子/Linux O_DIRECT 压测脚本、6 项离线单测与 GitHub Actions CI
+    - Link (基准实测数据): https://github.com/Hsch22/specserve_musa/tree/main/benchmarks
+    - Link (MP31 万亿 MoE 排障实录): https://github.com/Hsch22/specserve_musa/blob/main/docs/mp31_trillion_moe_lessons.md
+- Official / Upstream Reference Repositories:
+  - **torch_musa** [PyTorch 后端]: PyTorch 的 MUSA 后端，摩尔线程 GPU 上几乎所有上层框架都建在它之上。 (https://github.com/MooreThreads/torch_musa)
+  - **torchada** [CUDA 兼容]: torch_musa 的 CUDA 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 GPU 上。 (https://github.com/MooreThreads/torchada)
+  - **vllm-musa** [推理服务]: vLLM 的官方 MUSA 版本，附新模型镜像和部署配方。 (https://github.com/MooreThreads/vllm-musa)
+  - **sglang** [推理服务]: SGLang 上游推理引擎（含 MUSA 后端支持），提供 RadixAttention 前缀缓存与 HiCache 分层卸载。 (https://github.com/sgl-project/sglang)
+  - **mate** [Attention, GEMM]: MUSA AI Tensor Engine：面向 S5000 的 Attention / GEMM 算子库，兼容 flash_attn_3、flash_mla、deep-gemm、flashinfer 等接口。 (https://github.com/MooreThreads/mate)
+  - **mutlass** [算子模板]: MUSA 版 CUTLASS：线性代数模板库，写自定义 GEMM 类算子的基础。 (https://github.com/MooreThreads/mutlass)
+  - **triton_musa** [内核 DSL]: Triton 编译器与语言的官方 MUSA 后端，把 Python 编写的 Triton 内核编译到摩尔线程 GPU。 (https://github.com/MooreThreads/triton_musa)
+  - **tilelang_musa** [内核 DSL]: TileLang 的 MUSA 深度适配版，改了编译流水线以面向 MUSA 工具链，用来写高性能内核。 (https://github.com/MooreThreads/tilelang_musa)
+  - **MT-DeepEP** [专家并行]: DeepEP 的 MUSA 版本：MoE 专家并行的高效通信库。 (https://github.com/MooreThreads/MT-DeepEP)
+  - **mccl** [集合通信]: MUSA 多卡集合通信库（对应 NCCL）：all-reduce、all-gather、reduce-scatter 等。 (https://github.com/MooreThreads/mccl)
+  - **mtucx** [点对点通信, RDMA]: UCX 的官方 MUSA 后端：支持 musa_copy / musa_ipc 传输与 MUSA 5.3 Cross-OS Fabric VMM 点对点内存通信。 (https://github.com/MooreThreads/mtucx)
+  - **mixl** [KV Cache 传输, PD 分离]: NIXL 的官方 MUSA 后端：基于 mtucx 面向 PD 分离推理与异构存储的 KV Cache 点对点传输引擎。 (https://github.com/MooreThreads/mixl)
+  - **MT-TransformerEngine** [FP8 训练]: 基于 TransformerEngine 与 torch_musa 的训练加速库，提供 DeepSeek-V3 同款 FP8 block-scaling 训练方案。 (https://github.com/MooreThreads/MT-TransformerEngine)
+  - **Megatron-MUSA-Titan** [大规模训练, RL]: 基于 Megatron-LM 的万卡级 1T+ 参数预训练与 RL 训练 infra，RL 用 SGLang 做 rollout。 (https://github.com/MooreThreads/Megatron-MUSA-Titan)
+
+### 摩尔线程 MTT S4000 (`mtt-s4000`)
+
+- Vendor: 摩尔线程 (Moore Threads)
+- Architecture: MUSA · mp_22 · 48 GB
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/mtt-s4000/ (Markdown: https://cngpu.org/cards/mtt-s4000/index.md)
+- Community Projects:
+  - **s4000-infra** (verified, verified 2026-12-08) — https://github.com/lx6800/s4000-infra
+    - Summary: 摩尔线程 MTT S4000（mp_22）全栈开源 infra：含 vLLM 36.2× 修复、W4A16/W8A16 解码、128K INT8 KV、投机解码验证、Wan2.2 INT8 DiT、无 RT 核多卡路径追踪、多进程加固 IPC 通信、KV 卸载与 VMM 休眠。
+    - Scope: 推理加速, 量化算子, 集合通信, 融合算子, KV Cache, 视频 DiT, 光线追踪, RL, 微基准画像, 诊断工具
+    - Frameworks: vLLM, PyTorch, MCCL
+    - Maintainers: @lx6800
+    - Benchmark / Highlight: 真机 vLLM-MUSA：修复 block_size=16 陷阱恢复 36.2×（11.1→401.9 tok/s）；Qwen3-8B BF16 TP=4 达 1,148.3 out / 2,763.0 total tok/s（+84.3% vs TP=1）；Qwen3-1.7B TP=8 达 2,252.9 out / 5,420.9 total tok/s
+    - Benchmark / Highlight: 自研 mp_22 量化解码与 128K INT8 KV：W4A16 (g128) 2.49×（3.76× 压缩，Cos 0.995）、W8A16 1.87×（481.6 GB/s，Cos 0.99996）；GQA-Fused 128K Paged INT8 KV 1.94× 压缩（Cos 0.999955，128K 500 步 0 NaN）
+    - Benchmark / Highlight: 非 FP8 卡原生 INT8 Video-DiT 引擎（Wan2.2 风格）：Fused AdaLN+INT8 10.28×（Cos 1.0）、GateRes+AdaLN+INT8 11.47×（残差 0 误差）、零除法 3D DiT RoPE 68.16×，30 层 720p 单去噪步省 2.09 秒（非 GEMM 综合 30.66×）
+    - Benchmark / Highlight: 无硬件光追核原生 mp_22 蒙特卡洛路径追踪（1080p 8 弹跳 PBR）：交错扫描线异步多卡扩展达 3×S4000 3,550.4 MRays/s（2.91× 线性扩展，64 SPP 10.44 FPS）；256 SPP 13.6 亿光线仅 380.4 ms（3,574.4 MRays/s）
+    - Benchmark / Highlight: 多进程生产加固通信 s4000_commx：内置 8 项内存/对齐/归属/越界守卫（8/8 通过）与 MUSA 5.2 子切片偏移修复（+4096 B 实测 0 误差）；跨进程 2 卡 4.02× vs MCCL（32.3 GB/s），单进程 2/4/8 卡最高 5.46×/4.65×/3.83×
+    - Benchmark / Highlight: 12 套 -fno-fast-math 原生 mp_22 融合核：除 DiT/量化外，含 Qwen3 V=151,936 零同步投机解码验证核（Greedy 2.31× / 拒绝采样 1.89× 逐 token 精确）、3D Vision RoPE 5.28×、SwiGLU-Bwd 4.58×、Add+RMSNorm+INT8 4.52×
+    - Benchmark / Highlight: PCIe Gen5 KV 卸载引擎 musa_kvcacheio：16K 前缀召回较 vLLM 冷预填充 TTFT 加速 65.52×（2,856.7→43.6 ms），48 层 64K 提速 21.3×（41.5 GB/s），5 卡全双工 100/100 零字节差异
+    - Benchmark / Highlight: 原生 MUSA VMM sleep_mode（16 GiB 7.41 ms 休眠释放 15.90 GiB、28.99 ms 唤醒、0 图重捕获）+ mp_22 Roofline 画像（24 MB L2 780.5 GB/s、GDDR6 699.9 GB/s、BF16 77.35 TFLOPS、PCIe DMA 100% 重叠 vs MCCL 0.5%–3.6%）
+    - Link (技术长文：解剖摩尔线程 MTT S4000): https://github.com/lx6800/s4000-infra/blob/main/docs/DISSECTING_MTT_S4000.md
+    - Link (8×S4000 排障与架构边界手册): https://github.com/lx6800/s4000-infra/blob/main/docs/TROUBLESHOOTING.md
+- Official / Upstream Reference Repositories:
+  - **torch_musa** [PyTorch 后端]: PyTorch 的 MUSA 后端，摩尔线程 GPU 上几乎所有上层框架都建在它之上。 (https://github.com/MooreThreads/torch_musa)
+  - **torchada** [CUDA 兼容]: torch_musa 的 CUDA 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 GPU 上。 (https://github.com/MooreThreads/torchada)
+  - **vllm-musa** [推理服务]: vLLM 的官方 MUSA 版本，附新模型镜像和部署配方。 (https://github.com/MooreThreads/vllm-musa)
+  - **mutlass** [算子模板]: MUSA 版 CUTLASS：线性代数模板库，写自定义 GEMM 类算子的基础。 (https://github.com/MooreThreads/mutlass)
+  - **tilelang_musa** [内核 DSL]: TileLang 的 MUSA 深度适配版，改了编译流水线以面向 MUSA 工具链，用来写高性能内核。 (https://github.com/MooreThreads/tilelang_musa)
+  - **MT-DeepEP** [专家并行]: DeepEP 的 MUSA 版本：MoE 专家并行的高效通信库。 (https://github.com/MooreThreads/MT-DeepEP)
+  - **mccl** [集合通信]: MUSA 多卡集合通信库（对应 NCCL）：all-reduce、all-gather、reduce-scatter 等。 (https://github.com/MooreThreads/mccl)
+
+### 摩尔线程 MTT S80 (`mtt-s80`)
+
+- Vendor: 摩尔线程 (Moore Threads)
+- Architecture: MUSA · 消费级
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/mtt-s80/ (Markdown: https://cngpu.org/cards/mtt-s80/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 华为昇腾 Ascend 910B (`ascend-910b`)
+
+- Vendor: 华为昇腾 (Huawei Ascend)
+- Architecture: CANN · Atlas A2
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/ascend-910b/ (Markdown: https://cngpu.org/cards/ascend-910b/index.md)
+- Community Projects:
+  - **vllm-ascend** (verified, verified 2026-12-05) — https://github.com/vllm-project/vllm-ascend
+    - Summary: vLLM 社区维护的昇腾硬件插件，也是 vLLM 官方推荐的昇腾接入方式，装上插件后用 vLLM 的标准接口部署。
+    - Scope: 推理服务
+    - Frameworks: vLLM
+    - Maintainers: @vllm-project
+    - Benchmark / Highlight: 支持 Atlas 800I A2 / A3、Atlas 300I Duo、Ascend 950PR / 950DT
+    - Benchmark / Highlight: 2026-10 发布 v0.30.0 正式版；A2 为主力适配平台
+  - **triton-ascend** (verified, verified 2026-12-05) — https://github.com/triton-lang/triton-ascend
+    - Summary: Triton 语言与编译器的昇腾后端，vLLM、SGLang、FlagGems 里的关键 Triton 算子已完成适配。
+    - Scope: 内核 DSL
+    - Frameworks: Triton
+    - Maintainers: @triton-lang
+    - Benchmark / Highlight: 支持 Atlas A2 / A3 与 Ascend 950PR / 950DT
+  - **tilelang-ascend** (verified, verified 2026-12-05) — https://github.com/tile-ai/tilelang-ascend
+    - Summary: TileLang 的昇腾专用版本，用 Python 写高性能昇腾内核，自带 Flash Attention / Sparse Flash Attention 示例。
+    - Scope: 内核 DSL, Attention
+    - Frameworks: TileLang
+    - Maintainers: @tile-ai
+    - Benchmark / Highlight: 在 A2 / A3 上测试验证
+    - Benchmark / Highlight: pip 安装 wheel 即可使用
+  - **LMCache-Ascend** (verified, verified 2026-12-05) — https://github.com/LMCache/LMCache-Ascend
+    - Summary: LMCache 的昇腾插件，在昇腾上做 KV Cache 卸载与复用，配合 vLLM 使用。
+    - Scope: KV Cache
+    - Frameworks: LMCache, vLLM
+    - Maintainers: @LMCache
+    - Benchmark / Highlight: 支持 Atlas A2 / A3 与 Ascend 950PR / 950DT
+- Official / Upstream Reference Repositories:
+  - **torch_npu** [PyTorch 后端]: 昇腾官方的 PyTorch 适配插件（TorchNPU），让 PyTorch 直接调用昇腾 NPU，是昇腾上 PyTorch 生态的底座。 (https://github.com/Ascend/pytorch)
+
+### 华为昇腾 Ascend 910C (`ascend-910c`)
+
+- Vendor: 华为昇腾 (Huawei Ascend)
+- Architecture: CANN · Atlas A3
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/ascend-910c/ (Markdown: https://cngpu.org/cards/ascend-910c/index.md)
+- Community Projects:
+  - **vllm-ascend** (verified, verified 2026-12-05) — https://github.com/vllm-project/vllm-ascend
+    - Summary: vLLM 社区维护的昇腾硬件插件，也是 vLLM 官方推荐的昇腾接入方式，装上插件后用 vLLM 的标准接口部署。
+    - Scope: 推理服务
+    - Frameworks: vLLM
+    - Maintainers: @vllm-project
+    - Benchmark / Highlight: 支持 Atlas 800I A2 / A3、Atlas 300I Duo、Ascend 950PR / 950DT
+    - Benchmark / Highlight: 2026-10 发布 v0.30.0 正式版
+  - **triton-ascend** (verified, verified 2026-12-05) — https://github.com/triton-lang/triton-ascend
+    - Summary: Triton 语言与编译器的昇腾后端，vLLM、SGLang、FlagGems 里的关键 Triton 算子已完成适配。
+    - Scope: 内核 DSL
+    - Frameworks: Triton
+    - Maintainers: @triton-lang
+    - Benchmark / Highlight: 支持 Atlas A2 / A3 与 Ascend 950PR / 950DT
+  - **tilelang-ascend** (verified, verified 2026-12-05) — https://github.com/tile-ai/tilelang-ascend
+    - Summary: TileLang 的昇腾专用版本，用 Python 写高性能昇腾内核，自带 Flash Attention / Sparse Flash Attention 示例。
+    - Scope: 内核 DSL, Attention
+    - Frameworks: TileLang
+    - Maintainers: @tile-ai
+    - Benchmark / Highlight: 在 A2 / A3 上测试验证
+    - Benchmark / Highlight: pip 安装 wheel 即可使用
+  - **LMCache-Ascend** (verified, verified 2026-12-05) — https://github.com/LMCache/LMCache-Ascend
+    - Summary: LMCache 的昇腾插件，在昇腾上做 KV Cache 卸载与复用，配合 vLLM 使用。
+    - Scope: KV Cache
+    - Frameworks: LMCache, vLLM
+    - Maintainers: @LMCache
+    - Benchmark / Highlight: 支持 Atlas A2 / A3 与 Ascend 950PR / 950DT
+- Official / Upstream Reference Repositories:
+  - **torch_npu** [PyTorch 后端]: 昇腾官方的 PyTorch 适配插件（TorchNPU），让 PyTorch 直接调用昇腾 NPU，是昇腾上 PyTorch 生态的底座。 (https://github.com/Ascend/pytorch)
+
+### 华为昇腾 Ascend 950 (`ascend-950`)
+
+- Vendor: 华为昇腾 (Huawei Ascend)
+- Architecture: CANN · 950PR / 950DT
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/ascend-950/ (Markdown: https://cngpu.org/cards/ascend-950/index.md)
+- Community Projects:
+  - **DeepInfer** (verified, verified 2026-12-05) — https://github.com/deepseek-ai/DeepInfer
+    - Summary: 支撑 DeepSeek 线上服务的推理框架开源版，2026-12 起放出昇腾 950 的生产推理路径，当前支持 DeepSeek-V4.1-Flash 离线推理。
+    - Scope: 推理框架, 专家并行, 确定性推理
+    - Frameworks: CANN 9.3
+    - Maintainers: @deepseek-ai
+    - Benchmark / Highlight: 昇腾 950DT 专项优化：融合 attention、Mega Gate / Mega-MHC、FP8 einsum、原生 DeepSelect
+    - Benchmark / Highlight: 支持 Attention DP / CP、MoE EP + EPLB、批次不变推理与确定性采样
+    - Benchmark / Highlight: 本次开源为离线推理；KV Cache、PD 分离和 DP 负载均衡还没有开源
+    - Link (DeepEP-Ascend 通信库): https://github.com/deepseek-ai/DeepEP-Ascend
+  - **FlashMLA** (verified, verified 2026-12-05) — https://github.com/deepseek-ai/FlashMLA
+    - Summary: DeepSeek 的注意力算子库，支撑 V4.1 在 NVIDIA 与昇腾上的推理；昇腾 950 上提供稀疏 prefill / decode 和融合 norm+RoPE+attention 算子。
+    - Scope: Attention, 稀疏注意力
+    - Maintainers: @deepseek-ai
+    - Benchmark / Highlight: 昇腾 950 稀疏 prefill 425 TFlops（98.5% 硬件峰值），decode 372 TFlops（86.1%）
+  - **DeepGEMM-Ascend** (verified, verified 2026-12-05) — https://github.com/deepseek-ai/DeepGEMM-Ascend
+    - Summary: DeepGEMM 的昇腾版，API 与包名完全兼容，支持 BF16 / FP8 / FP4 GEMM、MQA logits 和 MegaMoE。
+    - Scope: GEMM, MoE
+    - Maintainers: @deepseek-ai
+  - **TileKernels** (verified, verified 2026-12-05) — https://github.com/deepseek-ai/TileKernels
+    - Summary: DeepSeek 用 TileLang 写的算子库，2026-09 起带昇腾后端，运行时自动选择，需要 Ascend 950 + CANN 9.3。
+    - Scope: 融合算子
+    - Frameworks: TileLang
+    - Maintainers: @deepseek-ai
+  - **DeepSelect** (verified, verified 2026-12-05) — https://github.com/deepseek-ai/DeepSelect
+    - Summary: DeepSeek 稀疏注意力（DSA）与采样器用的高性能 TopK 算子，同时支持 CUDA 和昇腾。
+    - Scope: TopK, 采样
+    - Maintainers: @deepseek-ai
+  - **vllm-ascend** (verified, verified 2026-12-05) — https://github.com/vllm-project/vllm-ascend
+    - Summary: vLLM 社区维护的昇腾硬件插件，也是 vLLM 官方推荐的昇腾接入方式，装上插件后用 vLLM 的标准接口部署。
+    - Scope: 推理服务
+    - Frameworks: vLLM
+    - Maintainers: @vllm-project
+    - Benchmark / Highlight: 支持 Atlas 800I A2 / A3、Atlas 300I Duo、Ascend 950PR / 950DT
+    - Benchmark / Highlight: 2026-10 发布 v0.30.0 正式版
+  - **triton-ascend** (verified, verified 2026-12-05) — https://github.com/triton-lang/triton-ascend
+    - Summary: Triton 语言与编译器的昇腾后端，vLLM、SGLang、FlagGems 里的关键 Triton 算子已完成适配。
+    - Scope: 内核 DSL
+    - Frameworks: Triton
+    - Maintainers: @triton-lang
+    - Benchmark / Highlight: 支持 Atlas A2 / A3 与 Ascend 950PR / 950DT
+  - **LMCache-Ascend** (verified, verified 2026-12-05) — https://github.com/LMCache/LMCache-Ascend
+    - Summary: LMCache 的昇腾插件，在昇腾上做 KV Cache 卸载与复用，配合 vLLM 使用。
+    - Scope: KV Cache
+    - Frameworks: LMCache, vLLM
+    - Maintainers: @LMCache
+    - Benchmark / Highlight: 支持 Atlas A2 / A3 与 Ascend 950PR / 950DT
+- Official / Upstream Reference Repositories:
+  - **torch_npu** [PyTorch 后端]: 昇腾官方的 PyTorch 适配插件（TorchNPU），让 PyTorch 直接调用昇腾 NPU，是昇腾上 PyTorch 生态的底座。 (https://github.com/Ascend/pytorch)
+
+### 华为昇腾 Atlas 300I Duo (`atlas-300i-duo`)
+
+- Vendor: 华为昇腾 (Huawei Ascend)
+- Architecture: CANN · 推理卡
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/atlas-300i-duo/ (Markdown: https://cngpu.org/cards/atlas-300i-duo/index.md)
+- Community Projects:
+  - **vllm-ascend** (verified, verified 2026-12-05) — https://github.com/vllm-project/vllm-ascend
+    - Summary: vLLM 社区维护的昇腾硬件插件，也是 vLLM 官方推荐的昇腾接入方式，装上插件后用 vLLM 的标准接口部署。
+    - Scope: 推理服务
+    - Frameworks: vLLM
+    - Maintainers: @vllm-project
+    - Benchmark / Highlight: 支持 Atlas 800I A2 / A3、Atlas 300I Duo、Ascend 950PR / 950DT
+    - Benchmark / Highlight: 2026-10 发布 v0.30.0 正式版
+
+### 华为昇腾 Ascend 910A (`ascend-910a`)
+
+- Vendor: 华为昇腾 (Huawei Ascend)
+- Architecture: CANN · Atlas A1
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/ascend-910a/ (Markdown: https://cngpu.org/cards/ascend-910a/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Official / Upstream Reference Repositories:
+  - **torch_npu** [PyTorch 后端]: 昇腾官方的 PyTorch 适配插件（TorchNPU），让 PyTorch 直接调用昇腾 NPU，是昇腾上 PyTorch 生态的底座。 (https://github.com/Ascend/pytorch)
+
+### 寒武纪 MLU590 (`mlu590`)
+
+- Vendor: 寒武纪 (Cambricon)
+- Architecture: Neuware · MLUarch
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/mlu590/ (Markdown: https://cngpu.org/cards/mlu590/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 寒武纪 MLU370 (`mlu370`)
+
+- Vendor: 寒武纪 (Cambricon)
+- Architecture: Neuware · MLUarch03
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/mlu370/ (Markdown: https://cngpu.org/cards/mlu370/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 海光 DCU BW1000 (`dcu-bw1000`)
+
+- Vendor: 海光 (Hygon)
+- Architecture: DTK · 类 ROCm
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/dcu-bw1000/ (Markdown: https://cngpu.org/cards/dcu-bw1000/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 海光 DCU K100 (`dcu-k100`)
+
+- Vendor: 海光 (Hygon)
+- Architecture: DTK · 类 ROCm
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/dcu-k100/ (Markdown: https://cngpu.org/cards/dcu-k100/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 海光 DCU Z100 (`dcu-z100`)
+
+- Vendor: 海光 (Hygon)
+- Architecture: DTK · 类 ROCm
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/dcu-z100/ (Markdown: https://cngpu.org/cards/dcu-z100/index.md)
+- Community Projects:
+  - **z100-vllm** (verified, verified 2026-12-08) — https://github.com/sibadaaa/z100-vllm
+    - Summary: 专为海光 DCU Z100/Z100L（gfx906）优化的 LLM 推理引擎：MTP 投机解码、FULL decode 图捕获、int8 KV 与前缀缓存。
+    - Scope: 推理加速, 融合算子, 投机解码, KV Cache
+    - Frameworks: vLLM, PyTorch
+    - Maintainers: @sibadaaa
+    - Benchmark / Highlight: Qwen3.8-27B-FP8，4×gfx906，TP=4，MTP k=2；DTK 26.04 + torch 2.11.0+das + 自编 Triton 3.6
+    - Benchmark / Highlight: 7.5k 单流 ≈51–52 t/s（MTP k=2，引擎生成段）；128k ≈50 t/s（131k 实测 50.65）；131k 冷 TTFT 203 s
+    - Link (项目地址): https://github.com/sibadaaa/z100-vllm
+    - Link (部署手册): https://github.com/sibadaaa/z100-vllm/blob/gfx906/main/DEPLOY.md
+
+### 海光 DCU Z100L (`dcu-z100l`)
+
+- Vendor: 海光 (Hygon)
+- Architecture: DTK · 类 ROCm
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/dcu-z100l/ (Markdown: https://cngpu.org/cards/dcu-z100l/index.md)
+- Community Projects:
+  - **z100-vllm** (verified, verified 2026-12-08) — https://github.com/sibadaaa/z100-vllm
+    - Summary: 专为海光 DCU Z100/Z100L（gfx906）优化的 LLM 推理引擎：MTP 投机解码、FULL decode 图捕获、int8 KV 与前缀缓存。
+    - Scope: 推理加速, 融合算子, 投机解码, KV Cache
+    - Frameworks: vLLM, PyTorch
+    - Maintainers: @sibadaaa
+    - Benchmark / Highlight: Qwen3.8-27B-FP8，4×gfx906，TP=4，MTP k=2；DTK 26.04 + torch 2.11.0+das + 自编 Triton 3.6
+    - Benchmark / Highlight: 7.5k 单流 ≈51–52 t/s（MTP k=2，引擎生成段）；128k ≈50 t/s（131k 实测 50.65）；131k 冷 TTFT 203 s
+    - Link (项目地址): https://github.com/sibadaaa/z100-vllm
+    - Link (部署手册): https://github.com/sibadaaa/z100-vllm/blob/gfx906/main/DEPLOY.md
+
+### 沐曦 曦云 C500 (`metax-c500`)
+
+- Vendor: 沐曦 (MetaX)
+- Architecture: MXMACA
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/metax-c500/ (Markdown: https://cngpu.org/cards/metax-c500/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 沐曦 曦思 N260 (`metax-n260`)
+
+- Vendor: 沐曦 (MetaX)
+- Architecture: MXMACA · 推理卡
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/metax-n260/ (Markdown: https://cngpu.org/cards/metax-n260/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 壁仞 BR100 (`biren-br100`)
+
+- Vendor: 壁仞 (Biren)
+- Architecture: BIRENSUPA
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/biren-br100/ (Markdown: https://cngpu.org/cards/biren-br100/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 天数智芯 天垓 150 (`iluvatar-bi150`)
+
+- Vendor: 天数智芯 (Iluvatar CoreX)
+- Architecture: CoreX SDK
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/iluvatar-bi150/ (Markdown: https://cngpu.org/cards/iluvatar-bi150/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 天数智芯 智铠 100 (`iluvatar-mr100`)
+
+- Vendor: 天数智芯 (Iluvatar CoreX)
+- Architecture: CoreX SDK · 推理卡
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/iluvatar-mr100/ (Markdown: https://cngpu.org/cards/iluvatar-mr100/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 燧原 云燧 T20 (`enflame-t20`)
+
+- Vendor: 燧原 (Enflame)
+- Architecture: TopsRider · GCU
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/enflame-t20/ (Markdown: https://cngpu.org/cards/enflame-t20/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 燧原 云燧 i20 (`enflame-i20`)
+
+- Vendor: 燧原 (Enflame)
+- Architecture: TopsRider · 推理卡
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/enflame-i20/ (Markdown: https://cngpu.org/cards/enflame-i20/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 昆仑芯 P800 (`kunlunxin-p800`)
+
+- Vendor: 昆仑芯 (Kunlunxin)
+- Architecture: XPU-P
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/kunlunxin-p800/ (Markdown: https://cngpu.org/cards/kunlunxin-p800/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 昆仑芯 R200 (`kunlunxin-r200`)
+
+- Vendor: 昆仑芯 (Kunlunxin)
+- Architecture: XPU-R
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/kunlunxin-r200/ (Markdown: https://cngpu.org/cards/kunlunxin-r200/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+### 平头哥 真武 810E (`thead-zhenwu-810e`)
+
+- Vendor: 平头哥 (T-Head)
+- Architecture: SAIL · ppu_10 · 98 GB
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/thead-zhenwu-810e/ (Markdown: https://cngpu.org/cards/thead-zhenwu-810e/index.md)
+- Community Projects:
+  - **zw810e-infra** (verified, verified 2026-12-08) — https://github.com/cngpu/zw810e-infra
+    - Summary: 面向真武 810E（ppu_10）补齐官方生态之外的七大能力：LMCache KV 卸载、VeOmni/Wan2.2 多模态训练核、W4A16/确定性、Mooncake TENT Barex、Multi-LoRA、profile/audit 与 DiT W8A8 INT8 推理。
+    - Scope: KV Cache, 训练算子, 量化, 通信, Multi-LoRA, 诊断工具, 视频推理
+    - Frameworks: LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch
+    - Maintainers: @spyzss
+    - Benchmark / Highlight: LMCache 32 层 Paged KV 卸载达 24.2–26.1 GB/s（8 KB 快 20.2×–20.6×），Mode C 16K–64K 异步预取重叠 95.8%–96.8%
+    - Benchmark / Highlight: VeOmni / WAM / VLA 原生 fwd+bwd 核加速 2.31×–7.96×，真实 5.0B Wan2.2-TI2V-5B 训练 1.18×–1.22× 且峰值显存省 8.51 GiB (-26.55%)
+    - Benchmark / Highlight: ppu_int8_dit（HGCC + NVCC 双编译）释放 810E 260.7 TOPs INT8 算力，真实 5.0B Wan2.2-TI2V-5B 推理加速 1.74×、峰值显存省 47.5%（cos=0.9990–0.9993）
+    - Benchmark / Highlight: Mooncake 上游 barex_port 修复 + 新一代 TENT BarexTransport（172/172 上游 C++ 单测 + tebench），PAI-DLC 2 节点 vsolar_0 128 MiB 跨机 Write 28.30 GB/s / Read 24.34 GB/s
+    - Benchmark / Highlight: 810E W4A16 decode 1.79×–2.64×、batch_invariant_mode() 漂移清零 0.0、ppu-punica vLLM QKV decode 1.63×–1.69×；ppu-opt 诊断工具及全仓 761/761 实机通过
+    - Link (技术长文): https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-zhenwu-810e
+  - **vllm-sail** (verified, verified 2026-12-06) — https://github.com/vllm-project/vllm-sail
+    - Summary: vLLM 社区维护的真武 PPU 硬件插件，已收进 vLLM 官方组织，装上即可用 vLLM 标准接口部署。
+    - Scope: 推理服务, 量化
+    - Frameworks: vLLM
+    - Maintainers: @vllm-project
+    - Benchmark / Highlight: 支持真武 810E（ppu_10）与 M890（ppu_15）
+    - Benchmark / Highlight: 稀疏 FlashMLA，含 FP8 稠密 decode 与可选的 fused norm-rope
+    - Benchmark / Highlight: 加载时在线量化：fp8-to-int8、bf16-to-int8、fp8-to-bf16
+    - Benchmark / Highlight: 覆盖 BF16/FP16、INT8、FP8、MXFP8 模拟、MXFP4 与部分 INT4 路径
+- Official / Upstream Reference Repositories:
+  - **pytorch-for-sail** [PyTorch 后端]: 真武 PPU 版 PyTorch。设备接口仍放在 torch.cuda 命名空间下，用 Sailify 转换设备代码再由 hgcc 编译。 (https://github.com/t-head/pytorch-for-sail)
+  - **sglang-for-sail** [推理服务]: SGLang 的真武 PPU 分支，带 PPU 专用算子和调好参数的 MoE 路径。 (https://github.com/t-head/sglang-for-sail)
+  - **triton-for-sail** [内核 DSL]: Triton 语言与编译器的 PPU 后端，tl.dot 编译到 PPU 的 MMA 指令，支持 FP16 / FP8。 (https://github.com/t-head/triton-for-sail)
+  - **tilelang-for-sail** [内核 DSL]: TileLang 的 PPU 版本，用 Python 写高性能 PPU 内核。 (https://github.com/t-head/tilelang-for-sail)
+  - **sailify** [CUDA 兼容]: 把 CUDA 源码自动翻译成 PPU 的 HGGC 代码，一条命令转换整个项目，是 SAIL 做 CUDA 兼容的关键工具。 (https://github.com/t-head/sailify)
+  - **actlize** [算子模板, GEMM]: NVIDIA CUTLASS 3.6.0 的 PPU 重制版，覆盖 810E 与 M890 两种架构，支持 FP16 / BF16 / TF32 / INT8 张量运算。 (https://github.com/t-head/actlize)
+  - **DeepGEMM-for-sail** [GEMM]: DeepSeek DeepGEMM 的 PPU 移植版，矩阵乘算子库。 (https://github.com/t-head/DeepGEMM-for-sail)
+  - **FlashMLA-for-sail** [Attention]: DeepSeek FlashMLA 的 PPU 移植版，多头潜在注意力算子。 (https://github.com/t-head/FlashMLA-for-sail)
+  - **flash-attention-for-sail** [Attention]: FlashAttention 的 PPU 移植版。 (https://github.com/t-head/flash-attention-for-sail)
+  - **pccl** [集合通信]: PPU 集合通信库（对应 NCCL），支持 PCIe、ICNLink、ICNSwitch 互联和 RDMA / TCP 网络。 (https://github.com/t-head/pccl)
+  - **MoonEP-for-sail** [专家并行]: MoonEP 的 PPU 版：用动态冗余专家把 MoE 各 rank 的 token 负载做到完全均衡，集成 PCCL。 (https://github.com/t-head/MoonEP-for-sail)
+  - **QLean-for-SAIL** [量化]: 模型权重量化与格式转换工具，BF16 / FP8 / MXFP4 / INT4 可互转，目标格式含 INT8 W8A8、FP8 和 MXFP4。 (https://github.com/t-head/QLean-for-SAIL)
+  - **sailbandwidth** [诊断工具]: 真武 PPU 的带宽测量工具。 (https://github.com/t-head/sailbandwidth)
+  - **hggc-samples** [上手示例]: PPU 的 HGGC 编程示例，上手写自定义算子从这里开始。 (https://github.com/t-head/hggc-samples)
+  - **Mooncake (USE_BAREX)** [KV Cache, PD 分离]: 上游已合入 accl-barex 传输后端（#1045），阿里云文档与 flitai-io/gpuworks 均已公开 810E Mooncake + BAREX PD 分离方案。 (https://github.com/kvcache-ai/Mooncake)
+  - **ROLL** [RL]: 阿里开源 RL 框架，已合入 PPU HGGC 运行时与 SDK 2.2.0 适配（#172/#489/#518）；另有 flytiger-eco 公开 verl/slime/Miles 的 SAIL 适配。 (https://github.com/alibaba/ROLL)
+
+### 平头哥 真武 M890 (`thead-zhenwu-m890`)
+
+- Vendor: 平头哥 (T-Head)
+- Architecture: SAIL · ppu_15
+- Status: 已点亮 (Lit (Verified))
+- URL: https://cngpu.org/cards/thead-zhenwu-m890/ (Markdown: https://cngpu.org/cards/thead-zhenwu-m890/index.md)
+- Community Projects:
+  - **vllm-sail** (verified, verified 2026-12-06) — https://github.com/vllm-project/vllm-sail
+    - Summary: vLLM 社区维护的真武 PPU 硬件插件，已收进 vLLM 官方组织，装上即可用 vLLM 标准接口部署。
+    - Scope: 推理服务, 量化
+    - Frameworks: vLLM
+    - Maintainers: @vllm-project
+    - Benchmark / Highlight: 支持真武 810E（ppu_10）与 M890（ppu_15）
+    - Benchmark / Highlight: 稀疏 FlashMLA，含 FP8 稠密 decode 与可选的 fused norm-rope
+    - Benchmark / Highlight: 加载时在线量化：fp8-to-int8、bf16-to-int8、fp8-to-bf16
+    - Benchmark / Highlight: 覆盖 BF16/FP16、INT8、FP8、MXFP8 模拟、MXFP4 与部分 INT4 路径
+- Official / Upstream Reference Repositories:
+  - **actlize** [算子模板, GEMM]: CUTLASS 3.6.0 的 PPU 重制版，M890（ppu_15）与 810E 共用这套 GEMM 模板。 (https://github.com/t-head/actlize)
+  - **pytorch-for-sail** [PyTorch 后端]: 真武 PPU 版 PyTorch，与 810E 共用同一套 SAIL 软件栈。 (https://github.com/t-head/pytorch-for-sail)
+  - **sail-train-recipes (verl / slime)** [RL, 训练]: FlyTiger 生态公开的 8× M890 共置 Megatron 训练 + SGLang rollout GRPO 配方（verl #29 / slime #22）。 (https://github.com/flytiger-eco/sail-train-recipes)
+  - **miles-for-sail** [RL]: Miles 强化学习框架的真武 SAIL 适配分支与上游 PR #4992。 (https://github.com/flytiger-eco/miles-for-sail)
+  - **ROLL** [RL]: 阿里开源 RL 框架，支持真武 PPU HGGC 运行时与 SDK 2.2.0 适配。 (https://github.com/alibaba/ROLL)
+  - **Mooncake (USE_BAREX)** [KV Cache, PD 分离]: 上游已合入 accl-barex 传输后端（#1045），配合 vllm-sail / sglang-for-sail 支撑跨节点 PD 分离。 (https://github.com/kvcache-ai/Mooncake)
+  - **gpuworks (PPU PD)** [PD 分离, 推理服务]: 开源多卡/跨节点 PD 分离部署配方，包含 vLLM/SGLang 在 PPU 上的 Mooncake RoCE 与同机 IPC 集成。 (https://github.com/flitai-io/gpuworks)
+
+### 平头哥 含光 800 (`thead-hanguang800`)
+
+- Vendor: 平头哥 (T-Head)
+- Architecture: NPU · 推理
+- Status: 待点亮 (Unlit (Open to Claim))
+- URL: https://cngpu.org/cards/thead-hanguang800/ (Markdown: https://cngpu.org/cards/thead-hanguang800/index.md)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+
+## Organizers, Contributors, Ecosystem & Sponsors
+
+### Organizers
+- **spyzss** (组织者 · 发起人): 发起 CNGPU Infra 社区，维护 s5000-infra，持续做国产 GPU 算子与推理 / 训练全栈适配。 — https://ravenembodied-blog.chengpy23.workers.dev/
+- **Yijie Xu** (组织者 · 发起人): CNGPU Infra 社区发起人与组织者，共同维护 s5000-infra，推动国产 GPU 开源生态共建与社区交流。 — https://www.xiaohongshu.com/user/profile/5dfb55660000000001000f3c
+
+### Ecosystem Organizations
+- **DeepSeek** (开源推理与算子): 开源昇腾 950 生产级推理引擎 DeepInfer，以及 FlashMLA、DeepGEMM-Ascend、TileKernels、DeepSelect 等核心算子库。 — https://www.deepseek.com/
+- **vLLM** (推理引擎社区): 维护 vllm-ascend 与 vllm-sail 硬件插件，让昇腾与平头哥真武 PPU 接入标准 vLLM 推理接口。 — https://vllm.ai/
+- **Triton** (GPU 编译器): 维护 triton-ascend 后端，让 Python 编写的 Triton 算子直接编译运行在昇腾 NPU 上。 — https://triton-lang.org/
+- **TileLang** (内核 DSL): TileAI 团队推出的高性能内核编程语言，通过 tilelang-ascend 支持昇腾 910B / 910C / 950。 — https://tilelang.com/
+- **LMCache** (KV Cache 引擎): 通过 LMCache-Ascend 将跨请求 KV Cache 卸载与共享能力带到昇腾平台。 — https://lmcache.ai/
+- **摩尔线程 Moore Threads** (硬件与 MUSA 底座): 开源 torch_musa、torchada、vllm-musa、mate、mutlass、MT-DeepEP 等 MUSA 生态基础组件。 — https://www.mthreads.com/
+- **华为昇腾 Ascend** (硬件与 CANN 底座): 提供 CANN 软件栈、PyTorch 昇腾后端与上游算子/框架支持。 — https://www.hiascend.com/
+- **平头哥 T-Head** (硬件与 SAIL 底座): 开源真武 PPU 的 SAIL 全栈软件生态，包括 pytorch-for-sail、sailify、actlize、pccl 等。 — https://www.t-head.cn/
+
+### Individual Contributors
+- **spyzss** (MTT S5000 · s5000-infra) — https://ravenembodied-blog.chengpy23.workers.dev/
+- **Yijie Xu** (MTT S5000 · s5000-infra · 社区组织) — https://www.xiaohongshu.com/user/profile/5dfb55660000000001000f3c
+- **lx6800** (MTT S4000 · s4000-infra) — https://github.com/lx6800
+- **Hsch22** (MTT S5000 · cycles_musa / commx_musa / deepinfer_musa / specserve_musa) — https://github.com/Hsch22
+- **sibadaaa** (海光 DCU Z100 / Z100L · z100-vllm) — https://github.com/sibadaaa
+
+### Sponsors
+- **COCO Matrix** (算力与社区赞助): Robots for all, shaped by all — 感谢 COCO Matrix 对国产卡开源 Infra 社区的支持。 — https://www.ccmtrx.com/

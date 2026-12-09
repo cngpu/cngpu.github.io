@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>华为昇腾 Ascend 910C 开源 Infra（vLLM / Triton / TileLang） | CNGPU Infra</title>
+  <meta name="description" content="华为昇腾 Ascend 910C（CANN · Atlas A3）开源 Infra 适配指南：已点亮 4 个真机验证社区项目（vllm-ascend、triton-ascend、tilelang-ascend、LMCache-Ascend），覆盖 vLLM / Triton / TileLang / LMCache。" />
+  <meta name="author" content="CNGPU" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cngpu.org/cards/ascend-910c/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <meta name="theme-color" content="#07080d" />
+  <link rel="alternate" type="text/markdown" title="华为昇腾 Ascend 910C Markdown" href="https://cngpu.org/cards/ascend-910c/index.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://cngpu.org/llms.txt" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CNGPU Infra" />
+  <meta property="og:title" content="华为昇腾 Ascend 910C 开源 Infra | CNGPU Infra" />
+  <meta property="og:description" content="华为昇腾 Ascend 910C（CANN · Atlas A3）开源 Infra 适配指南：已点亮 4 个真机验证社区项目（vllm-ascend、triton-ascend、tilelang-ascend、LMCache-Ascend），覆盖 vLLM / Triton / TileLang / LMCache。" />
+  <meta property="og:url" content="https://cngpu.org/cards/ascend-910c/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://cngpu.org/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="华为昇腾 Ascend 910C — CNGPU Infra" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="华为昇腾 Ascend 910C 开源 Infra | CNGPU Infra" />
+  <meta name="twitter:description" content="华为昇腾 Ascend 910C（CANN · Atlas A3）开源 Infra 适配指南：已点亮 4 个真机验证社区项目（vllm-ascend、triton-ascend、tilelang-ascend、LMCache-Ascend），覆盖 vLLM / Triton / TileLang / LMCache。" />
+  <meta name="twitter:image" content="https://cngpu.org/og-cover.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://cngpu.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "国产卡星图",
+          "item": "https://cngpu.org/#cards"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "华为昇腾 Ascend 910C",
+          "item": "https://cngpu.org/cards/ascend-910c/"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "华为昇腾 Ascend 910C 开源 Infra",
+      "url": "https://cngpu.org/cards/ascend-910c/",
+      "description": "华为昇腾 Ascend 910C（CANN · Atlas A3）开源 Infra 适配指南：已点亮 4 个真机验证社区项目（vllm-ascend、triton-ascend、tilelang-ascend、LMCache-Ascend），覆盖 vLLM / Triton / TileLang / LMCache。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-05",
+      "isPartOf": {
+        "@id": "https://cngpu.org/#website"
+      },
+      "about": {
+        "@type": "Product",
+        "name": "华为昇腾 Ascend 910C",
+        "brand": {
+          "@type": "Brand",
+          "name": "华为昇腾 (Huawei Ascend)"
+        },
+        "category": "GPU / AI Accelerator",
+        "description": "CANN · Atlas A3"
+      },
+      "mainEntity": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "vllm-ascend",
+          "codeRepository": "https://github.com/vllm-project/vllm-ascend",
+          "description": "vLLM 社区维护的昇腾硬件插件，也是 vLLM 官方推荐的昇腾接入方式，装上插件后用 vLLM 的标准接口部署。",
+          "keywords": "推理服务, vLLM",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "vllm-project",
+              "url": "https://github.com/vllm-project"
+            }
+          ],
+          "dateModified": "2026-12-05"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "triton-ascend",
+          "codeRepository": "https://github.com/triton-lang/triton-ascend",
+          "description": "Triton 语言与编译器的昇腾后端，vLLM、SGLang、FlagGems 里的关键 Triton 算子已完成适配。",
+          "keywords": "内核 DSL, Triton",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "triton-lang",
+              "url": "https://github.com/triton-lang"
+            }
+          ],
+          "dateModified": "2026-12-05"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "tilelang-ascend",
+          "codeRepository": "https://github.com/tile-ai/tilelang-ascend",
+          "description": "TileLang 的昇腾专用版本，用 Python 写高性能昇腾内核，自带 Flash Attention / Sparse Flash Attention 示例。",
+          "keywords": "内核 DSL, Attention, TileLang",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "tile-ai",
+              "url": "https://github.com/tile-ai"
+            }
+          ],
+          "dateModified": "2026-12-05"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "LMCache-Ascend",
+          "codeRepository": "https://github.com/LMCache/LMCache-Ascend",
+          "description": "LMCache 的昇腾插件，在昇腾上做 KV Cache 卸载与复用，配合 vLLM 使用。",
+          "keywords": "KV Cache, LMCache, vLLM",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "LMCache",
+              "url": "https://github.com/LMCache"
+            }
+          ],
+          "dateModified": "2026-12-05"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="/" aria-label="CNGPU Infra 首页">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
+      <span>CNGPU<b>Infra</b></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="/#cards">国产卡星图</a>
+      <a href="/#vision">理念</a>
+      <a href="/#join">参与共建</a>
+      <a class="nav-keep" href="/contributors.html">贡献者</a>
+      <a class="nav-gh" href="https://github.com/cngpu/cngpu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="card-page">
+    <section class="card-hero">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#cards">国产卡星图</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">华为昇腾 Ascend 910C</span>
+      </nav>
+      <p class="eyebrow">Huawei Ascend · CANN · Atlas A3</p>
+      <h1>华为昇腾 Ascend 910C <span class="m-st ready">已点亮</span></h1>
+      <p class="lead">华为昇腾 Ascend 910C（CANN · Atlas A3）开源 Infra 适配指南：已点亮 4 个真机验证社区项目（vllm-ascend、triton-ascend、tilelang-ascend、LMCache-Ascend），覆盖 vLLM / Triton / TileLang / LMCache。</p>
+      <div class="card-meta-bar">
+        <a class="btn ghost sm" href="/#ascend-910c">在星图中查看</a>
+        <a class="btn ghost sm" href="https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">为这张卡提交项目 ↗</a>
+        
+        <a class="btn ghost sm" href="/cards/ascend-910c/index.md">Markdown (AI Agent)</a>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <h2>社区开源 Infra 项目</h2>
+      <p class="m-sub">共收录 4 个社区开源 Infra 项目，均支持按方向组合使用。</p><article class="proj"><div class="proj-head"><h3>vllm-ascend</h3><span class="badge ok">✓ 已审核 · 2026-12-05</span></div><p class="proj-sum">vLLM 社区维护的昇腾硬件插件，也是 vLLM 官方推荐的昇腾接入方式，装上插件后用 vLLM 的标准接口部署。</p><div class="tags"><span class="tl">负责</span><span class="t scope">推理服务</span></div><div class="tags"><span class="tl">框架</span><span class="t">vLLM</span></div><ul class="hl-list"><li>支持 Atlas 800I A2 / A3、Atlas 300I Duo、Ascend 950PR / 950DT</li><li>2026-10 发布 v0.30.0 正式版</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/vllm-project" target="_blank" rel="noopener"><img src="https://github.com/vllm-project.png?size=48" alt="" width="22" height="22" loading="lazy" />@vllm-project</a></div><div class="plinks"><a class="btn primary sm" href="https://github.com/vllm-project/vllm-ascend" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article><article class="proj"><div class="proj-head"><h3>triton-ascend</h3><span class="badge ok">✓ 已审核 · 2026-12-05</span></div><p class="proj-sum">Triton 语言与编译器的昇腾后端，vLLM、SGLang、FlagGems 里的关键 Triton 算子已完成适配。</p><div class="tags"><span class="tl">负责</span><span class="t scope">内核 DSL</span></div><div class="tags"><span class="tl">框架</span><span class="t">Triton</span></div><ul class="hl-list"><li>支持 Atlas A2 / A3 与 Ascend 950PR / 950DT</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/triton-lang" target="_blank" rel="noopener"><img src="https://github.com/triton-lang.png?size=48" alt="" width="22" height="22" loading="lazy" />@triton-lang</a></div><div class="plinks"><a class="btn primary sm" href="https://github.com/triton-lang/triton-ascend" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article><article class="proj"><div class="proj-head"><h3>tilelang-ascend</h3><span class="badge ok">✓ 已审核 · 2026-12-05</span></div><p class="proj-sum">TileLang 的昇腾专用版本，用 Python 写高性能昇腾内核，自带 Flash Attention / Sparse Flash Attention 示例。</p><div class="tags"><span class="tl">负责</span><span class="t scope">内核 DSL</span><span class="t scope">Attention</span></div><div class="tags"><span class="tl">框架</span><span class="t">TileLang</span></div><ul class="hl-list"><li>在 A2 / A3 上测试验证</li><li>pip 安装 wheel 即可使用</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/tile-ai" target="_blank" rel="noopener"><img src="https://github.com/tile-ai.png?size=48" alt="" width="22" height="22" loading="lazy" />@tile-ai</a></div><div class="plinks"><a class="btn primary sm" href="https://github.com/tile-ai/tilelang-ascend" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article><article class="proj"><div class="proj-head"><h3>LMCache-Ascend</h3><span class="badge ok">✓ 已审核 · 2026-12-05</span></div><p class="proj-sum">LMCache 的昇腾插件，在昇腾上做 KV Cache 卸载与复用，配合 vLLM 使用。</p><div class="tags"><span class="tl">负责</span><span class="t scope">KV Cache</span></div><div class="tags"><span class="tl">框架</span><span class="t">LMCache</span><span class="t">vLLM</span></div><ul class="hl-list"><li>支持 Atlas A2 / A3 与 Ascend 950PR / 950DT</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/LMCache" target="_blank" rel="noopener"><img src="https://github.com/LMCache.png?size=48" alt="" width="22" height="22" loading="lazy" />@LMCache</a></div><div class="plinks"><a class="btn primary sm" href="https://github.com/LMCache/LMCache-Ascend" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article>
+    </section>
+
+    <section class="card-sec"><div class="ups"><h2>官方 / 上游参考项目 <span class="ups-note">厂商或上游维护 · 仅作参考，不参与点亮</span></h2><div class="ups-grid"><a class="up" href="https://github.com/Ascend/pytorch" target="_blank" rel="noopener"><span class="up-top"><span class="up-name">torch_npu</span><span class="up-owner">Ascend ↗</span></span><span class="up-sum">昇腾官方的 PyTorch 适配插件（TorchNPU），让 PyTorch 直接调用昇腾 NPU，是昇腾上 PyTorch 生态的底座。</span><span class="up-tags"><span class="t">PyTorch 后端</span></span></a></div></div></section>
+    <section class="card-sec"><h2>华为昇腾 其它国产卡型号</h2><div class="related-grid"><a class="related-card" href="/cards/ascend-910b/"><strong>华为昇腾 Ascend 910B</strong><span>已点亮 · CANN · Atlas A2</span></a><a class="related-card" href="/cards/ascend-950/"><strong>华为昇腾 Ascend 950</strong><span>已点亮 · CANN · 950PR / 950DT</span></a><a class="related-card" href="/cards/atlas-300i-duo/"><strong>华为昇腾 Atlas 300I Duo</strong><span>已点亮 · CANN · 推理卡</span></a><a class="related-card" href="/cards/ascend-910a/"><strong>华为昇腾 Ascend 910A</strong><span>待点亮 · CANN · Atlas A1</span></a></div></section>
+  </main>
+
+  <footer>
+    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/">国产卡星图</a> · <a href="/contributors.html">贡献者</a> · <a href="/llms.txt">llms.txt</a> · <a href="/cards/ascend-910c/index.md">本页 Markdown</a></p>
+    <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
+  </footer>
+</body>
+</html>
