@@ -1,0 +1,59 @@
+# CNGPU Infra (国产卡开源 Infra 社区)
+
+> Independent open-source AI infrastructure community for Chinese / domestic GPUs and AI accelerators (https://cngpu.org/). We verify, benchmark, and catalog open-source LLM inference, training, kernel, KV-cache, and collective-communication stacks on real hardware — one card at a time.
+
+Disambiguation: **CNGPU Infra** (`cngpu.org`, GitHub `@cngpu`) is an open-source domestic GPU / AI accelerator software infrastructure community in China. It is **unrelated** to the CryptoNight-GPU (`cngpu`) cryptocurrency mining algorithm.
+
+Snapshot (2026-12-08): **10 lit cards** out of **26 tracked cards** across **10 Chinese hardware vendors**, featuring **17 deduplicated verified open-source projects**.
+
+## Machine-Readable Endpoints
+
+- [Full Markdown Knowledge Base](https://cngpu.org/llms-full.txt): Single-file export of all 26 cards, verified benchmarks, upstream repos, and contributors
+- [Cards JSON Dataset](https://cngpu.org/data/cards.json): Canonical source of truth for all GPUs, projects, frameworks, and highlights
+- [Contributors JSON Dataset](https://cngpu.org/data/contributors.json): Organizers, ecosystem organizations, individual contributors, and sponsors
+- [XML Sitemap](https://cngpu.org/sitemap.xml): Canonical HTML URLs for all pages and cards
+
+## Lit Cards (Verified Open-Source Infra)
+
+- [摩尔线程 MTT S5000 (Moore Threads · MUSA · mp_31 · 80 GB)](https://cngpu.org/cards/mtt-s5000/index.md): 4 verified project(s) (s5000-infra, s5000-sim-lab, cycles_musa, commx_musa); frameworks: vLLM, SGLang, Mooncake, MT-DeepEP, VeOmni, PyTorch (torch_musa). HTML: https://cngpu.org/cards/mtt-s5000/
+- [摩尔线程 MTT S4000 (Moore Threads · MUSA · mp_22 · 48 GB)](https://cngpu.org/cards/mtt-s4000/index.md): 1 verified project(s) (s4000-infra); frameworks: vLLM, PyTorch, MCCL. HTML: https://cngpu.org/cards/mtt-s4000/
+- [华为昇腾 Ascend 910B (Huawei Ascend · CANN · Atlas A2)](https://cngpu.org/cards/ascend-910b/index.md): 4 verified project(s) (vllm-ascend, triton-ascend, tilelang-ascend, LMCache-Ascend); frameworks: vLLM, Triton, TileLang, LMCache. HTML: https://cngpu.org/cards/ascend-910b/
+- [华为昇腾 Ascend 910C (Huawei Ascend · CANN · Atlas A3)](https://cngpu.org/cards/ascend-910c/index.md): 4 verified project(s) (vllm-ascend, triton-ascend, tilelang-ascend, LMCache-Ascend); frameworks: vLLM, Triton, TileLang, LMCache. HTML: https://cngpu.org/cards/ascend-910c/
+- [华为昇腾 Ascend 950 (Huawei Ascend · CANN · 950PR / 950DT)](https://cngpu.org/cards/ascend-950/index.md): 8 verified project(s) (DeepInfer, FlashMLA, DeepGEMM-Ascend, TileKernels, DeepSelect, vllm-ascend, triton-ascend, LMCache-Ascend); frameworks: CANN 9.3, TileLang, vLLM, Triton, LMCache. HTML: https://cngpu.org/cards/ascend-950/
+- [华为昇腾 Atlas 300I Duo (Huawei Ascend · CANN · 推理卡)](https://cngpu.org/cards/atlas-300i-duo/index.md): 1 verified project(s) (vllm-ascend); frameworks: vLLM. HTML: https://cngpu.org/cards/atlas-300i-duo/
+- [海光 DCU Z100 (Hygon · DTK · 类 ROCm)](https://cngpu.org/cards/dcu-z100/index.md): 1 verified project(s) (z100-vllm); frameworks: vLLM, PyTorch. HTML: https://cngpu.org/cards/dcu-z100/
+- [海光 DCU Z100L (Hygon · DTK · 类 ROCm)](https://cngpu.org/cards/dcu-z100l/index.md): 1 verified project(s) (z100-vllm); frameworks: vLLM, PyTorch. HTML: https://cngpu.org/cards/dcu-z100l/
+- [平头哥 真武 810E (T-Head · SAIL · ppu_10 · 98 GB)](https://cngpu.org/cards/thead-zhenwu-810e/index.md): 2 verified project(s) (zw810e-infra, vllm-sail); frameworks: LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch. HTML: https://cngpu.org/cards/thead-zhenwu-810e/
+- [平头哥 真武 M890 (T-Head · SAIL · ppu_15)](https://cngpu.org/cards/thead-zhenwu-m890/index.md): 1 verified project(s) (vllm-sail); frameworks: vLLM. HTML: https://cngpu.org/cards/thead-zhenwu-m890/
+
+## Unlit Cards (Open for Community Claims)
+
+- [摩尔线程 MTT S80 (Moore Threads · MUSA · 消费级)](https://cngpu.org/cards/mtt-s80/index.md)
+- [华为昇腾 Ascend 910A (Huawei Ascend · CANN · Atlas A1)](https://cngpu.org/cards/ascend-910a/index.md) (1 upstream reference repo(s))
+- [寒武纪 MLU590 (Cambricon · Neuware · MLUarch)](https://cngpu.org/cards/mlu590/index.md)
+- [寒武纪 MLU370 (Cambricon · Neuware · MLUarch03)](https://cngpu.org/cards/mlu370/index.md)
+- [海光 DCU BW1000 (Hygon · DTK · 类 ROCm)](https://cngpu.org/cards/dcu-bw1000/index.md)
+- [海光 DCU K100 (Hygon · DTK · 类 ROCm)](https://cngpu.org/cards/dcu-k100/index.md)
+- [沐曦 曦云 C500 (MetaX · MXMACA)](https://cngpu.org/cards/metax-c500/index.md)
+- [沐曦 曦思 N260 (MetaX · MXMACA · 推理卡)](https://cngpu.org/cards/metax-n260/index.md)
+- [壁仞 BR100 (Biren · BIRENSUPA)](https://cngpu.org/cards/biren-br100/index.md)
+- [天数智芯 天垓 150 (Iluvatar CoreX · CoreX SDK)](https://cngpu.org/cards/iluvatar-bi150/index.md)
+- [天数智芯 智铠 100 (Iluvatar CoreX · CoreX SDK · 推理卡)](https://cngpu.org/cards/iluvatar-mr100/index.md)
+- [燧原 云燧 T20 (Enflame · TopsRider · GCU)](https://cngpu.org/cards/enflame-t20/index.md)
+- [燧原 云燧 i20 (Enflame · TopsRider · 推理卡)](https://cngpu.org/cards/enflame-i20/index.md)
+- [昆仑芯 P800 (Kunlunxin · XPU-P)](https://cngpu.org/cards/kunlunxin-p800/index.md)
+- [昆仑芯 R200 (Kunlunxin · XPU-R)](https://cngpu.org/cards/kunlunxin-r200/index.md)
+- [平头哥 含光 800 (T-Head · NPU · 推理)](https://cngpu.org/cards/thead-hanguang800/index.md)
+
+## Community & Governance
+
+- [Homepage & Constellation](https://cngpu.org/): Interactive domestic GPU constellation with search and status filters
+- [Organizers & Contributors](https://cngpu.org/contributors.html): Organizers (spyzss, Yijie Xu), ecosystem organizations (DeepSeek, vLLM, Triton, TileLang, LMCache, 摩尔线程 Moore Threads, 华为昇腾 Ascend, 平头哥 T-Head), individual contributors, and sponsors
+- [Contributing & Lighting Criteria](https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md): Open-source license, reproducible instructions, real-hardware benchmarks, PR validation via `data/cards.json`
+- [Claim a Card](https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml): Open an issue to claim an unlit GPU/NPU
+- [Propose a New Card](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml): Request adding a domestic accelerator model to the constellation
+
+## Optional
+
+- [GitHub Organization](https://github.com/cngpu): Community repositories including `s5000-infra`, `s5000-sim-lab`, and `zw810e-infra`
+- [Website Source Repository](https://github.com/cngpu/cngpu.github.io): Static site, validation script, and card registry
