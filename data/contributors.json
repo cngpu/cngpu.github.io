@@ -143,7 +143,7 @@
     },
     {
       "name": "Hsch22",
-      "role": "MTT S5000 · cycles_musa & commx_musa",
+      "role": "MTT S5000 · cycles_musa / commx_musa / deepinfer_musa / specserve_musa",
       "url": "https://github.com/Hsch22",
       "linkLabel": "GitHub",
       "avatar": "https://github.com/Hsch22.png?size=128"
