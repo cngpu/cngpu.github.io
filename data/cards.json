@@ -270,10 +270,11 @@
           ],
           "status": "verified",
           "verifiedAt": "2026-12-09",
-          "summary": "面向 AI Coding Agent 的国产 GPU 基础设施统一 CLI + SKILL.md 工具箱（零外部依赖纯 Python）：聚合 MTT S5000 全生态 6 个已验证仓库的体检、安全租卡执行、性能剖析、.mubin ELF ABI 透视、交替 A/B 基准与 21 条结构化踩坑知识库。",
+          "summary": "面向 AI Agent 的国产 GPU 基础设施统一 CLI + SKILL.md 工具箱（零外部依赖纯 Python）：将 MTT S5000 六大仓 21 条已知坑变成可执行的 4 态版本矩阵（selftest）与可执行修复（fix），并支持 s5000_opt 能力委托与 cngpu.yaml 插件聚合。",
           "scope": [
             "Agent 工具链",
             "诊断工具",
+            "回归矩阵",
             "性能剖析",
             "ELF 审计",
             "基准评测",
@@ -289,18 +290,21 @@
             "MCCL"
           ],
           "highlights": [
-            "全命令统一 --json 结构化契约与语义退出码（0 正常 / 2 环境缺口 / 4 关键 ABI 风险 / 124 超时强杀），开箱配套 SKILL.md + AGENTS.md，零第三方依赖（Python >= 3.10 标准库）",
-            "cngpu doctor：一键探测 8× MTT S5000 空闲卡、VMM / DMA-BUF / GPUDirect RDMA、mt_peermem、RoCE 网卡、无头 EGL 与 ABI 冲突",
-            "cngpu run：基于 flock 的多 Agent 互斥租卡、独立进程组 SIGTERM→SIGKILL 兜底回收（含孤儿孙进程防挂死）、WARP_CACHE_PATH 隔离、主机 RSS 泄漏斜率与跑后显存归零核验",
-            "cngpu profile：封装 torch.profiler（PrivateUse1 / MUSA）并隔离原生 FD 1 标准输出，自动输出 Top-K GPU 核表并诊断 Eager 发射断崖、未融合 SwiGLU/RMSNorm+FP8、串行 P2P 拷贝",
-            "cngpu inspect-elf：纯标准库解析 MTGPU ELF .note MessagePack 与 __CLANG_OFFLOAD_BUNDLE__ 胖二进制（兼容 libmtrtc 与 mcc 5.2.0），配 llvm-nm 自动拦截 reg=240+spill（Error 700）与非内联 bool/指针 ABI 隐患",
-            "cngpu bench-ab：同卡 flock 锁卡的暖缓存交替（A/B/B/A）基准评测，输出中位数/P95/标准差与加速比，实测 S5000 GPU 7 FP32 vs BF16 2048 GEMM 13.17×",
-            "cngpu kb & catalog：内置整合自 s5000-infra / s5000-sim-lab / cycles_musa / commx_musa / deepinfer_musa / specserve_musa 六大仓的 21 条真机验证踩坑与修复配方，支持按报错日志自动检索"
+            "cngpu selftest（可执行 errata 版本矩阵）：14.6 秒真机跑完 MTT S5000 21 条 errata，严格 4 态判定（present/absent/skipped/inconclusive，绝不将 skipped 折算为 absent），附带完整驱动/mcc/MUSA SDK 版本坐标与 --diff 跨版本升降级回归比对，内置 5.2.0-server 实机快照（9 present 实证）",
+            "cngpu fix {show,apply,verify}：将 21 条修复从散文转为可执行 env、编译 flags 与 s5000-infra/s5000-sim-lab git 补丁，真机 fix verify 实测 5 条（LLM-001/002、SIM-003、MCC-002、MCC-006）从 present 翻转为 absent",
+            "零重复能力委托 + cngpu opt + cngpu.yaml：装有 s5000-infra 时 doctor/profile 自动委托 s5000_opt 作为单一事实源，cngpu opt 直接驱动 S5000_OPT_ENABLE 校验与 MUSA Graph 预算规划，cngpu catalog 动态聚合各仓 cngpu.yaml",
+            "全命令统一 --json 信封（含 main() 全局兜底杜绝裸 traceback）与语义退出码（0/1/2/3/4/124），配套 SKILL.md / AGENTS.md",
+            "cngpu run & bench-ab：advisory flock 互斥租卡、独立进程组 SIGTERM→SIGKILL 回收（含孤儿孙进程）、轻量单次 VRAM/RSS 监控、暖缓存交替 A/B 压测（GPU 7 FP32 vs BF16 GEMM 13.17×）",
+            "cngpu inspect-elf & verify-media：纯标准库解析 MTGPU ELF .note MessagePack 与 mcc 5.2 __CLANG_OFFLOAD_BUNDLE__ 胖二进制（拦截 reg≥240+spill 与非内联 ABI 缺陷），支持无头渲染 PNG/MP4/GIF 程序化验收"
           ],
           "links": [
             {
               "label": "Agent Skill (SKILL.md)",
               "url": "https://github.com/cngpu/cngpu-kit/blob/main/SKILL.md"
+            },
+            {
+              "label": "MUSA 5.2.0 基线矩阵",
+              "url": "https://github.com/cngpu/cngpu-kit/blob/main/baselines/s5000-musa520-2026-12.json"
             }
           ]
         }
