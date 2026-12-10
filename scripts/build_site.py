@@ -2,7 +2,7 @@
 """零依赖静态 SEO 与 AI Agent 产物构建脚本。
 
 从 data/cards.json 与 data/contributors.json 生成：
-  1. 预渲染 index.html（动态 meta 描述、JSON-LD、#stats、#field）
+  1. 预渲染 index.html（动态 meta 描述、JSON-LD、#stats、#field、#latest 最新动态）
   2. 预渲染 contributors.html（JSON-LD、组织者/组织/个人/赞助商网格）
   3. 26 张国产卡独立详情页 cards/<id>/index.html 与 Markdown 镜像 cards/<id>/index.md
   4. 自动更新 sitemap.xml
@@ -176,6 +176,104 @@ def render_bubbles_html(cards: list[dict]) -> str:
             f'{go_html}</a>'
         )
     return "\n        " + "\n        ".join(parts) + "\n      "
+
+
+LATEST_VISIBLE_MIN = 6    # 首屏至少展示这么多条（按整天取）
+LATEST_VISIBLE_MAX = 10   # 单日项目特别多时，首屏最多展示这么多条
+LATEST_TOTAL_MAX = 40     # 「查看更早」里最多再列这么多条
+
+
+def short_summary(text: str, limit: int = 72) -> str:
+    """把项目简介压成一句好读的话：取冒号前的主句，去掉括号里成串的规格参数，过长时按分句截断。"""
+    s = str(text or "").strip()
+    head, sep, _ = s.partition("：")
+    if sep and 6 <= len(head) <= 120:
+        s = head
+    s = re.sub(r"（[^）]*）", lambda m: " " if ("，" in m.group(0) or len(m.group(0)) > 10) else m.group(0), s)
+    s = re.sub(r"\s{2,}", " ", s)
+    s = re.sub(r"\s+([，。、；：])", r"\1", s).strip()
+    if len(s) > limit:
+        cut = s[:limit]
+        k = max(cut.rfind("，"), cut.rfind("；"), cut.rfind("。"))
+        s = (cut[:k] if k >= limit // 2 else cut[: limit - 1]).rstrip("，、；,; ") + "…"
+    return s
+
+
+def collect_latest_entries(cards: list[dict]) -> list[dict]:
+    """按收录日期倒序列出已审核项目；同一仓库同一天挂在多张卡上时合成一条。"""
+    merged: dict[tuple[str, str], dict] = {}
+    for ci, c in enumerate(cards):
+        for pi, proj in enumerate(c.get("projects") or []):
+            date = proj.get("verifiedAt")
+            if proj.get("status") != "verified" or not isinstance(date, str) or not date:
+                continue
+            key = (date, str(proj.get("repo", "")).rstrip("/").lower() or proj.get("name", ""))
+            entry = merged.get(key)
+            if entry is None:
+                entry = merged[key] = {"date": date, "project": proj, "cards": [], "order": (ci, pi)}
+            entry["cards"].append(c)
+    return sorted(merged.values(), key=lambda e: (-int(e["date"].replace("-", "")), e["order"]))
+
+
+def render_feed_item(entry: dict) -> str:
+    proj = entry["project"]
+    chips = []
+    last_vendor = None
+    for c in entry["cards"]:
+        if c["vendor"] != last_vendor:
+            chips.append(f'<span class="feed-vendor">{esc(c["vendor"])}</span>')
+            last_vendor = c["vendor"]
+        chips.append(f'<a class="feed-card" href="/cards/{urllib.parse.quote(c["id"])}/">{esc(c["model"])}</a>')
+    tags = "".join(f'<span class="t">{esc(t)}</span>' for t in (proj.get("scope") or [])[:3])
+    maints = " ".join(f"@{m}" for m in (proj.get("maintainers") or [])[:2])
+    return (
+        '<li class="feed-item">'
+        f'<div class="feed-head"><a class="feed-proj" href="{esc(safe_url(proj.get("repo")))}" target="_blank" rel="noopener">{esc(proj.get("name"))} ↗</a>'
+        f'<span class="feed-cards">{"".join(chips)}</span></div>'
+        f'<p>{esc(short_summary(proj.get("summary")))}</p>'
+        f'<div class="feed-meta">{tags}<span class="feed-by">{esc(maints)}</span></div>'
+        "</li>"
+    )
+
+
+def render_feed_days(entries: list[dict]) -> str:
+    days: list[tuple[str, list[dict]]] = []
+    for e in entries:
+        if days and days[-1][0] == e["date"]:
+            days[-1][1].append(e)
+        else:
+            days.append((e["date"], [e]))
+    out = []
+    for date, items in days:
+        y, m, d = date.split("-")
+        out.append(
+            '<li class="feed-day">'
+            f'<time datetime="{esc(date)}"><b>{esc(m)}·{esc(d)}</b><span>{esc(y)}</span></time>'
+            f'<ul>{"".join(render_feed_item(e) for e in items)}</ul>'
+            "</li>"
+        )
+    return "".join(out)
+
+
+def render_latest_html(cards: list[dict]) -> str:
+    entries = collect_latest_entries(cards)[:LATEST_TOTAL_MAX]
+    if not entries:
+        return '\n        <p class="sub">还没有收录记录。</p>\n      '
+    visible: list[dict] = []
+    for e in entries:
+        if len(visible) >= LATEST_VISIBLE_MAX:
+            break
+        if len(visible) >= LATEST_VISIBLE_MIN and e["date"] != visible[-1]["date"]:
+            break
+        visible.append(e)
+    rest = entries[len(visible):]
+    html_parts = [f'<ol class="feed">{render_feed_days(visible)}</ol>']
+    if rest:
+        html_parts.append(
+            '<details class="feed-more"><summary>查看更早的动态</summary>'
+            f'<ol class="feed">{render_feed_days(rest)}</ol></details>'
+        )
+    return "\n        " + "\n        ".join(html_parts) + "\n      "
 
 
 def render_index_ld(cards: list[dict], stats: dict, site_date: str) -> dict:
@@ -942,6 +1040,7 @@ def build_into(root: pathlib.Path, check_only: bool = False) -> list[str]:
     index_text = replace_marker(index_text, "LD", json_ld_script(render_index_ld(cards, stats, site_date)))
     index_text = replace_marker(index_text, "STATS", render_stats_html(stats))
     index_text = replace_marker(index_text, "FIELD", render_bubbles_html(cards))
+    index_text = replace_marker(index_text, "LATEST", render_latest_html(cards))
     expected_files[index_path] = index_text
 
     # 2. contributors.html

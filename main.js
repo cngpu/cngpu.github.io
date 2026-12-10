@@ -54,6 +54,27 @@
       "<div><b>" + count("dark") + "</b><span>张等待点亮</span></div>" +
       "<div><b>" + Object.keys(vendors).length + "</b><span>家国产厂商</span></div>";
 
+    // ---------- 首屏星盘：每张卡一颗星，已点亮的均匀散开 ----------
+    var starG = document.getElementById("em-stars");
+    if (starG) {
+      var NS = "http://www.w3.org/2000/svg";
+      var lit = cards.filter(function (c) { return c._status === "ready"; });
+      var rest = cards.filter(function (c) { return c._status !== "ready"; });
+      var n = cards.length, slots = new Array(n);
+      lit.forEach(function (c, k) { slots[Math.floor(k * n / lit.length)] = c; });
+      for (var si = 0, ri = 0; si < n; si++) if (!slots[si]) slots[si] = rest[ri++];
+      slots.forEach(function (c, i) {
+        var a = (i / n) * Math.PI * 2 - Math.PI / 2;
+        var dot = document.createElementNS(NS, "circle");
+        dot.setAttribute("cx", (280 + 182 * Math.cos(a)).toFixed(1));
+        dot.setAttribute("cy", (280 + 182 * Math.sin(a)).toFixed(1));
+        dot.setAttribute("r", c._status === "ready" ? "4.6" : c._status === "wip" ? "3.2" : "2.4");
+        dot.setAttribute("fill", c._status === "ready" ? "#FCC04A" : c._status === "wip" ? "#F0D8A2" : "#5F5A52");
+        dot.setAttribute("class", "em-star" + (c._status === "ready" ? " lit" : ""));
+        starG.appendChild(dot);
+      });
+    }
+
     // ---------- bubbles: 已点亮的居中，其余交错两侧 ----------
     var sorted = cards.slice().sort(function (a, b) { return order[a._status] - order[b._status]; });
     var arranged = [];
@@ -94,9 +115,9 @@
         "<b>" + esc(c.vendor) + " " + esc(c.model) + "</b><br>" +
         '<span class="t-dim">' + esc(c.vendorEn) + " · " + esc(c.arch) + "</span><br>" +
         '<span class="t-status">' +
-        (st === "ready" ? "🔥 已点亮 · " + nVerified + " 个已审核项目，点击查看"
-          : st === "wip" ? "🛠 适配中，点击查看"
-          : "🌑 还没人点亮，点击了解如何认领") + "</span>";
+        (st === "ready" ? "● 已点亮 · " + nVerified + " 个已审核项目，点击查看"
+          : st === "wip" ? "◐ 适配中，点击查看"
+          : "○ 还没人点亮，点击了解如何认领") + "</span>";
 
       el.addEventListener("mousemove", function (e) {
         tip.innerHTML = tipHtml; tip.hidden = false;
@@ -162,8 +183,8 @@
         '<h3 id="modal-title">' + esc(c.vendor) + " " + esc(c.model) + ' <span class="m-st ' + st + '">' + STATUS_TEXT[st] + "</span></h3>" +
         "</div>" +
         (ps.length
-          ? '<p class="m-sub">社区 infra 项目（' + ps.length + "）。每个项目负责的方向不同，可以组合使用。</p>" + ps.map(projectHtml).join("")
-          : '<div class="m-empty"><p>🌑 这张卡还没有被点亮。</p><p>手上有这张卡？认领它，做出第一个开源、真机实测的 infra 项目，经审核后它就会在星图上亮起来。</p></div>') +
+          ? '<p class="m-sub">社区 infra 项目（' + ps.length + "）。每个项目解决的问题不同，可以组合着用。</p>" + ps.map(projectHtml).join("")
+          : '<div class="m-empty"><p>○ 这张卡还没有被点亮。</p><p>手上有这张卡？认领它，做出第一个开源、在真卡上跑通的 infra 项目，审核通过后它就会在星图上亮起来。</p></div>') +
         upstreamHtml(c.upstream || []) +
         '<div class="m-foot">' +
         '<a class="btn ghost sm" href="/cards/' + encodeURIComponent(c.id) + '/">独立详情页 →</a>' +
@@ -206,7 +227,7 @@
         io.unobserve(en.target);
       });
     }, { threshold: 0.12 }) : null;
-    document.querySelectorAll(".featured, .vision, .join, .section-head").forEach(function (n) {
+    document.querySelectorAll(".feed-wrap, .vision, .join, .terms, .section-head").forEach(function (n) {
       n.classList.add("reveal");
       if (io) io.observe(n); else n.classList.add("in");
     });

@@ -326,28 +326,116 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow">Domestic GPU · Open Infra Community</p>
-      <h1>让每一张<span class="hl">国产卡</span>，<br />都有好用的开源 Infra。</h1>
-      <p class="lead">
-        国产卡不缺算力，缺的是<strong>开箱就能用</strong>的软件生态。
-        我们一张卡一张卡地补算子、修框架、写工具、做真机实测，
-        把踩过的坑变成任何人都能 <code>pip install</code> 的开源代码。
-      </p>
-      <p class="lead en">Chinese GPUs have the compute. What's missing is software that just works — we fix that, one card at a time.</p>
-      <div class="cta">
-        <a class="btn primary" href="#cards">看看哪些卡已点亮 ↓</a>
-        <a class="btn ghost" href="#join">认领一张卡</a>
+      <div class="hero-copy">
+        <p class="eyebrow">CNGPU Infra · 国产卡开源 Infra 社区</p>
+        <h1>让每一张<span class="hl">国产卡</span>，<br />都有好用的开源 Infra。</h1>
+        <p class="lead">
+          国产卡的算力已经摆在那里，难的是软件：常用框架装不上、缺算子、跑不快。
+          我们<strong>一张卡一张卡地补齐</strong>，把踩过的坑写成开源代码，
+          让你拿到卡的第一天，就能把大模型跑起来。
+        </p>
+        <p class="lead en">Chinese GPUs have the compute. What's missing is software that just works — we fix that, one card at a time.</p>
+        <div class="cta">
+          <a class="btn primary" href="#cards">看看哪些卡已点亮 ↓</a>
+          <a class="btn ghost" href="#join">我有卡，想参与</a>
+        </div>
+        <div class="stats" id="stats" aria-live="polite"><!-- SEO:STATS:START --><div class="s-ready"><b>10</b><span>张已点亮</span></div><div><b>20</b><span>个已审核项目</span></div><div><b>16</b><span>张等待点亮</span></div><div><b>10</b><span>家国产厂商</span></div><!-- SEO:STATS:END --></div>
       </div>
-      <div class="stats" id="stats" aria-live="polite"><!-- SEO:STATS:START --><div class="s-ready"><b>10</b><span>张已点亮</span></div><div><b>20</b><span>个已审核项目</span></div><div><b>16</b><span>张等待点亮</span></div><div><b>10</b><span>家国产厂商</span></div><!-- SEO:STATS:END --></div>
-      <a class="scroll-hint" href="#cards" aria-label="向下滚动"><span></span></a>
+      <figure class="hero-emblem" aria-hidden="true">
+        <svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="emRing" gradientUnits="userSpaceOnUse" x1="250" y1="250" x2="774" y2="774">
+              <stop offset="0%" stop-color="#FCC04A" />
+              <stop offset="50%" stop-color="#EA7E2E" />
+              <stop offset="100%" stop-color="#C6482A" />
+            </linearGradient>
+            <radialGradient id="emGlow">
+              <stop offset="0%" stop-color="#EA7E2E" stop-opacity="0.26" />
+              <stop offset="45%" stop-color="#EA7E2E" stop-opacity="0.07" />
+              <stop offset="100%" stop-color="#EA7E2E" stop-opacity="0" />
+            </radialGradient>
+            <path id="emTextPath" d="M 280 22 a 258 258 0 1 1 0 516 a 258 258 0 1 1 0 -516" />
+          </defs>
+          <circle cx="280" cy="280" r="240" fill="url(#emGlow)" />
+          <g class="em-spin">
+            <circle cx="280" cy="280" r="268" fill="none" stroke="#F0D8A2" stroke-opacity="0.14" />
+            <text font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="3" fill="#F0D8A2" fill-opacity="0.42">
+              <textPath href="#emTextPath">CNGPU INFRA · 国产卡开源星图 · REAL SILICON · OPEN CODE · ONE CARD AT A TIME · CNGPU INFRA · 国产卡开源星图 · REAL SILICON · OPEN CODE · ONE CARD AT A TIME ·</textPath>
+            </text>
+          </g>
+          <g class="em-ticks" fill="none" stroke="#F0D8A2">
+            <circle cx="280" cy="280" r="232" stroke-opacity="0.25" stroke-width="7" stroke-dasharray="1.2 19.046" />
+            <circle cx="280" cy="280" r="232" stroke-opacity="0.55" stroke-width="14" stroke-dasharray="2 58.738" />
+          </g>
+          <circle cx="280" cy="280" r="221" fill="none" stroke="#F0D8A2" stroke-opacity="0.18" />
+          <g font-family="'Noto Serif SC','Noto Serif CJK SC','Songti SC',serif" font-size="15" fill="#F0D8A2" fill-opacity="0.62" text-anchor="middle" dominant-baseline="central">
+            <text x="280" y="74">子</text>
+            <text x="280" y="486">午</text>
+            <text x="486" y="280">卯</text>
+            <text x="74" y="280">酉</text>
+          </g>
+          <g class="em-orbit">
+            <circle cx="280" cy="280" r="182" fill="none" stroke="#F0D8A2" stroke-opacity="0.18" stroke-dasharray="2 7" />
+            <g id="em-stars"></g>
+          </g>
+          <g class="em-core" transform="translate(24 24) scale(0.5)">
+            <g fill="none" stroke="url(#emRing)" stroke-width="88" stroke-linecap="round">
+              <path d="M 732.9 586.0 A 233.0 233.0 0 0 1 586.0 732.9" />
+              <path d="M 438.0 732.9 A 233.0 233.0 0 0 1 291.1 586.0" />
+              <path d="M 291.1 438.0 A 233.0 233.0 0 0 1 438.0 291.1" />
+              <path d="M 586.0 291.1 A 233.0 233.0 0 0 1 732.9 438.0" />
+            </g>
+            <g fill="#F0D8A2">
+              <rect x="503" y="188" width="18" height="202" rx="9" />
+              <rect x="503" y="634" width="18" height="202" rx="9" />
+              <rect x="188" y="503" width="202" height="18" rx="9" />
+              <rect x="634" y="503" width="202" height="18" rx="9" />
+              <rect x="436" y="436" width="152" height="152" rx="28" />
+            </g>
+            <rect x="464" y="464" width="96" height="96" rx="14" fill="#0B0A0D" />
+            <rect x="488" y="488" width="48" height="48" rx="10" fill="#F7F1E5" />
+          </g>
+        </svg>
+      </figure>
+      <p class="hero-vert" aria-hidden="true">一卡一卡　点亮国产算力<span class="seal">亮</span></p>
+      <a class="scroll-hint" href="#primer" aria-label="向下滚动"><span></span></a>
+    </section>
+
+    <!-- PRIMER -->
+    <section class="primer" id="primer">
+      <div class="section-head">
+        <p class="eyebrow"><i class="no">壹</i>Start Here</p>
+        <h2>三个词，看懂这张星图</h2>
+        <p class="sub">不用懂 CUDA，也能看明白我们在做什么。</p>
+      </div>
+      <div class="terms">
+        <article class="term frame">
+          <span class="glyph" aria-hidden="true">卡</span>
+          <h3>国产卡<small>GPU / NPU</small></h3>
+          <p>中国厂商造的 GPU 和 AI 加速卡，比如摩尔线程、华为昇腾、海光、寒武纪。硬件已经能训练和推理大模型。</p>
+          <span class="hint">MUSA · CANN · DTK · Neuware …</span>
+        </article>
+        <article class="term frame">
+          <span class="glyph" aria-hidden="true">码</span>
+          <h3>开源 Infra<small>software stack</small></h3>
+          <p>让模型在卡上真正跑起来的那层软件：最底层的计算函数（算子）、推理框架、多卡通信、环境诊断工具。卡再强，这一层不通也白搭。</p>
+          <span class="hint">kernels → vLLM / SGLang → 多卡通信 → doctor</span>
+        </article>
+        <article class="term frame">
+          <span class="glyph" aria-hidden="true">亮</span>
+          <h3>点亮<small>status: verified</small></h3>
+          <p>一张卡上只要有一个开源项目在真卡上跑通、数据公开、并通过社区审核，它在星图上就会亮起来。</p>
+          <span class="hint">开源协议 ✓　复现步骤 ✓　真机数据 ✓</span>
+        </article>
+      </div>
     </section>
 
     <!-- BUBBLES -->
     <section class="cards" id="cards">
       <div class="section-head">
-        <p class="eyebrow">The Constellation</p>
+        <p class="eyebrow"><i class="no">贰</i>The Constellation</p>
         <h2>国产卡星图</h2>
-        <p class="sub">亮着的卡至少有一个经过审核、开源并在真机上实测过的 infra 项目，点开能看到每个项目负责什么。暗着的，还在等人点亮。</p>
+        <p class="sub">亮着的卡，已经有人在真卡上跑通了开源项目——点开看每个项目解决什么问题。暗着的，还在等第一个人点亮。</p>
       </div>
 
       <div class="toolbar">
@@ -392,49 +480,40 @@
       <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
     </section>
 
-    <!-- FEATURED -->
-    <section class="featured">
-      <div class="feat-card">
-        <div class="feat-left">
-          <p class="eyebrow ready-text">● 已点亮 · Lit</p>
-          <h2>摩尔线程 MTT S5000</h2>
-          <p>第一张被点亮的卡。8 卡 S5000 上从驱动坑、缺失算子，一路做到 vLLM / SGLang / Mooncake 适配和 RL 训练支持。</p>
-          <div class="feat-links">
-            <a class="btn primary" href="/cards/mtt-s5000/">查看 MTT S5000 全部项目 →</a>
-            <a class="btn ghost" href="https://github.com/cngpu/s5000-infra" target="_blank" rel="noopener">s5000-infra 仓库 ↗</a>
-            <a class="btn ghost" href="https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-mtt-s5000" target="_blank" rel="noopener">技术长文 ↗</a>
-          </div>
-        </div>
-        <ul class="feat-nums">
-          <li><b>19,284</b><span>total tok/s（3,184.5 out）· 8 卡 BS=128</span></li>
-          <li><b>28.1×</b><span>MoE 激活 + FP8 量化融合算子</span></li>
-          <li><b>52.2</b><span>GB/s · KV 卸载，异步预取最高 23.2×</span></li>
-          <li><b>98.8 GiB</b><span>TP=2 RL sleep mode 释放，亚秒级唤醒</span></li>
-        </ul>
+    <!-- LATEST -->
+    <section class="latest" id="latest">
+      <div class="section-head">
+        <p class="eyebrow"><i class="no">叁</i>Latest</p>
+        <h2>最新动态</h2>
+        <p class="sub">按收录时间自动更新。新卡、新项目、同一张卡上更快的新实现，都会出现在这里——这件事没有“做完”的一天。</p>
       </div>
+      <div class="feed-wrap" id="feed"><!-- SEO:LATEST:START -->
+        <ol class="feed"><li class="feed-day"><time datetime="2026-12-09"><b>12·09</b><span>2026</span></time><ul><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/Hsch22/deepinfer_musa" target="_blank" rel="noopener">deepinfer_musa ↗</a><span class="feed-cards"><span class="feed-vendor">摩尔线程</span><a class="feed-card" href="/cards/mtt-s5000/">MTT S5000</a></span></div><p>MTT S5000 通用 MXFP4 TCE MoE 与 Mooncake PD 分离推理框架</p><div class="feed-meta"><span class="t">推理加速</span><span class="t">MXFP4 / FP8</span><span class="t">MoE 算子</span><span class="feed-by">@Hsch22</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/Hsch22/specserve_musa" target="_blank" rel="noopener">specserve_musa ↗</a><span class="feed-cards"><span class="feed-vendor">摩尔线程</span><a class="feed-card" href="/cards/mtt-s5000/">MTT S5000</a></span></div><p>MTT S5000 多机万亿 MoE 与投机采样加速库</p><div class="feed-meta"><span class="t">推理加速</span><span class="t">集合通信</span><span class="t">融合算子</span><span class="feed-by">@Hsch22</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/cngpu/cngpu-kit" target="_blank" rel="noopener">cngpu-kit ↗</a><span class="feed-cards"><span class="feed-vendor">摩尔线程</span><a class="feed-card" href="/cards/mtt-s5000/">MTT S5000</a></span></div><p>面向 AI Agent 的国产 GPU 统一 CLI + SKILL.md 底座</p><div class="feed-meta"><span class="t">Agent 工具链</span><span class="t">能力发现</span><span class="t">诊断工具</span><span class="feed-by">@spyzss</span></div></li></ul></li><li class="feed-day"><time datetime="2026-12-08"><b>12·08</b><span>2026</span></time><ul><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/Hsch22/cycles_musa" target="_blank" rel="noopener">cycles_musa ↗</a><span class="feed-cards"><span class="feed-vendor">摩尔线程</span><a class="feed-card" href="/cards/mtt-s5000/">MTT S5000</a></span></div><p>MTT S5000 零修改运行官方 Blender 4.5.3 LTS / 5.1.x Cycles GPU Wavefront 路径追踪渲染栈</p><div class="feed-meta"><span class="t">仿真渲染</span><span class="t">光线追踪</span><span class="t">CUDA 兼容</span><span class="feed-by">@Hsch22</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/Hsch22/commx_musa" target="_blank" rel="noopener">commx_musa ↗</a><span class="feed-cards"><span class="feed-vendor">摩尔线程</span><a class="feed-card" href="/cards/mtt-s5000/">MTT S5000</a></span></div><p>MTT S5000 多机通信运行时</p><div class="feed-meta"><span class="t">集合通信</span><span class="t">多机扩展</span><span class="t">通信融合</span><span class="feed-by">@Hsch22</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/lx6800/s4000-infra" target="_blank" rel="noopener">s4000-infra ↗</a><span class="feed-cards"><span class="feed-vendor">摩尔线程</span><a class="feed-card" href="/cards/mtt-s4000/">MTT S4000</a></span></div><p>摩尔线程 MTT S4000（mp_22）全栈开源 infra</p><div class="feed-meta"><span class="t">推理加速</span><span class="t">量化算子</span><span class="t">集合通信</span><span class="feed-by">@lx6800</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/sibadaaa/z100-vllm" target="_blank" rel="noopener">z100-vllm ↗</a><span class="feed-cards"><span class="feed-vendor">海光</span><a class="feed-card" href="/cards/dcu-z100/">DCU Z100</a><a class="feed-card" href="/cards/dcu-z100l/">DCU Z100L</a></span></div><p>专为海光 DCU Z100/Z100L（gfx906）优化的 LLM 推理引擎</p><div class="feed-meta"><span class="t">推理加速</span><span class="t">融合算子</span><span class="t">投机解码</span><span class="feed-by">@sibadaaa</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/cngpu/zw810e-infra" target="_blank" rel="noopener">zw810e-infra ↗</a><span class="feed-cards"><span class="feed-vendor">平头哥</span><a class="feed-card" href="/cards/thead-zhenwu-810e/">真武 810E</a></span></div><p>面向真武 810E（ppu_10）补齐官方生态之外的七大能力</p><div class="feed-meta"><span class="t">KV Cache</span><span class="t">训练算子</span><span class="t">量化</span><span class="feed-by">@spyzss</span></div></li></ul></li></ol>
+        <details class="feed-more"><summary>查看更早的动态</summary><ol class="feed"><li class="feed-day"><time datetime="2026-12-07"><b>12·07</b><span>2026</span></time><ul><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/cngpu/s5000-sim-lab" target="_blank" rel="noopener">s5000-sim-lab ↗</a><span class="feed-cards"><span class="feed-vendor">摩尔线程</span><a class="feed-card" href="/cards/mtt-s5000/">MTT S5000</a></span></div><p>MTT S5000 开源 GPU 机器人仿真与具身强化学习全栈</p><div class="feed-meta"><span class="t">具身仿真</span><span class="t">GPU 物理</span><span class="t">强化学习</span><span class="feed-by">@spyzss</span></div></li></ul></li><li class="feed-day"><time datetime="2026-12-06"><b>12·06</b><span>2026</span></time><ul><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/cngpu/s5000-infra" target="_blank" rel="noopener">s5000-infra ↗</a><span class="feed-cards"><span class="feed-vendor">摩尔线程</span><a class="feed-card" href="/cards/mtt-s5000/">MTT S5000</a></span></div><p>MTT S5000 的大模型推理 / RL / 训练全栈 infra</p><div class="feed-meta"><span class="t">推理加速</span><span class="t">融合算子</span><span class="t">KV Cache</span><span class="feed-by">@spyzss @JoeyXuquant11</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/vllm-project/vllm-sail" target="_blank" rel="noopener">vllm-sail ↗</a><span class="feed-cards"><span class="feed-vendor">平头哥</span><a class="feed-card" href="/cards/thead-zhenwu-810e/">真武 810E</a><a class="feed-card" href="/cards/thead-zhenwu-m890/">真武 M890</a></span></div><p>vLLM 社区维护的真武 PPU 硬件插件，已收进 vLLM 官方组织，装上即可用 vLLM 标准接口部署。</p><div class="feed-meta"><span class="t">推理服务</span><span class="t">量化</span><span class="feed-by">@vllm-project</span></div></li></ul></li><li class="feed-day"><time datetime="2026-12-05"><b>12·05</b><span>2026</span></time><ul><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/vllm-project/vllm-ascend" target="_blank" rel="noopener">vllm-ascend ↗</a><span class="feed-cards"><span class="feed-vendor">华为昇腾</span><a class="feed-card" href="/cards/ascend-910b/">Ascend 910B</a><a class="feed-card" href="/cards/ascend-910c/">Ascend 910C</a><a class="feed-card" href="/cards/ascend-950/">Ascend 950</a><a class="feed-card" href="/cards/atlas-300i-duo/">Atlas 300I Duo</a></span></div><p>vLLM 社区维护的昇腾硬件插件，也是 vLLM 官方推荐的昇腾接入方式，装上插件后用 vLLM 的标准接口部署。</p><div class="feed-meta"><span class="t">推理服务</span><span class="feed-by">@vllm-project</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/triton-lang/triton-ascend" target="_blank" rel="noopener">triton-ascend ↗</a><span class="feed-cards"><span class="feed-vendor">华为昇腾</span><a class="feed-card" href="/cards/ascend-910b/">Ascend 910B</a><a class="feed-card" href="/cards/ascend-910c/">Ascend 910C</a><a class="feed-card" href="/cards/ascend-950/">Ascend 950</a></span></div><p>Triton 语言与编译器的昇腾后端，vLLM、SGLang、FlagGems 里的关键 Triton 算子已完成适配。</p><div class="feed-meta"><span class="t">内核 DSL</span><span class="feed-by">@triton-lang</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/tile-ai/tilelang-ascend" target="_blank" rel="noopener">tilelang-ascend ↗</a><span class="feed-cards"><span class="feed-vendor">华为昇腾</span><a class="feed-card" href="/cards/ascend-910b/">Ascend 910B</a><a class="feed-card" href="/cards/ascend-910c/">Ascend 910C</a></span></div><p>TileLang 的昇腾专用版本，用 Python 写高性能昇腾内核，自带 Flash Attention / Sparse Flash At…</p><div class="feed-meta"><span class="t">内核 DSL</span><span class="t">Attention</span><span class="feed-by">@tile-ai</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/LMCache/LMCache-Ascend" target="_blank" rel="noopener">LMCache-Ascend ↗</a><span class="feed-cards"><span class="feed-vendor">华为昇腾</span><a class="feed-card" href="/cards/ascend-910b/">Ascend 910B</a><a class="feed-card" href="/cards/ascend-910c/">Ascend 910C</a><a class="feed-card" href="/cards/ascend-950/">Ascend 950</a></span></div><p>LMCache 的昇腾插件，在昇腾上做 KV Cache 卸载与复用，配合 vLLM 使用。</p><div class="feed-meta"><span class="t">KV Cache</span><span class="feed-by">@LMCache</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/deepseek-ai/DeepInfer" target="_blank" rel="noopener">DeepInfer ↗</a><span class="feed-cards"><span class="feed-vendor">华为昇腾</span><a class="feed-card" href="/cards/ascend-950/">Ascend 950</a></span></div><p>支撑 DeepSeek 线上服务的推理框架开源版，2026-12 起放出昇腾 950 的生产推理路径…</p><div class="feed-meta"><span class="t">推理框架</span><span class="t">专家并行</span><span class="t">确定性推理</span><span class="feed-by">@deepseek-ai</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/deepseek-ai/FlashMLA" target="_blank" rel="noopener">FlashMLA ↗</a><span class="feed-cards"><span class="feed-vendor">华为昇腾</span><a class="feed-card" href="/cards/ascend-950/">Ascend 950</a></span></div><p>DeepSeek 的注意力算子库，支撑 V4.1 在 NVIDIA 与昇腾上的推理…</p><div class="feed-meta"><span class="t">Attention</span><span class="t">稀疏注意力</span><span class="feed-by">@deepseek-ai</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener">DeepGEMM-Ascend ↗</a><span class="feed-cards"><span class="feed-vendor">华为昇腾</span><a class="feed-card" href="/cards/ascend-950/">Ascend 950</a></span></div><p>DeepGEMM 的昇腾版，API 与包名完全兼容，支持 BF16 / FP8 / FP4 GEMM、MQA logits 和 MegaMoE。</p><div class="feed-meta"><span class="t">GEMM</span><span class="t">MoE</span><span class="feed-by">@deepseek-ai</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/deepseek-ai/TileKernels" target="_blank" rel="noopener">TileKernels ↗</a><span class="feed-cards"><span class="feed-vendor">华为昇腾</span><a class="feed-card" href="/cards/ascend-950/">Ascend 950</a></span></div><p>DeepSeek 用 TileLang 写的算子库，2026-09 起带昇腾后端，运行时自动选择…</p><div class="feed-meta"><span class="t">融合算子</span><span class="feed-by">@deepseek-ai</span></div></li><li class="feed-item"><div class="feed-head"><a class="feed-proj" href="https://github.com/deepseek-ai/DeepSelect" target="_blank" rel="noopener">DeepSelect ↗</a><span class="feed-cards"><span class="feed-vendor">华为昇腾</span><a class="feed-card" href="/cards/ascend-950/">Ascend 950</a></span></div><p>DeepSeek 稀疏注意力（DSA）与采样器用的高性能 TopK 算子，同时支持 CUDA 和昇腾。</p><div class="feed-meta"><span class="t">TopK</span><span class="t">采样</span><span class="feed-by">@deepseek-ai</span></div></li></ul></li></ol></details>
+      <!-- SEO:LATEST:END --></div>
     </section>
 
     <!-- VISION -->
     <section class="vision" id="vision">
       <div class="section-head">
-        <p class="eyebrow">Principles</p>
+        <p class="eyebrow"><i class="no">肆</i>Principles</p>
         <h2>我们怎么做</h2>
       </div>
       <div class="pillars">
-        <article>
-          <span class="num">01</span>
+        <article data-glyph="用">
+          <span class="num">01 · USABLE</span>
           <h3>开箱即用</h3>
-          <p>不发 PPT，发代码。目标是新人拿到卡的第一天就能用 vLLM / SGLang 跑起来，一条 <code>doctor</code> 命令查清环境。</p>
+          <p>少发 PPT，多发代码。目标是拿到卡的第一天，就能用 vLLM / SGLang 把模型跑起来；环境哪里不对，一条 <code>doctor</code> 命令查清楚。</p>
         </article>
-        <article>
-          <span class="num">02</span>
+        <article data-glyph="验">
+          <span class="num">02 · VERIFIED</span>
           <h3>真机实测</h3>
-          <p>每个数字都来自真卡。多卡、非默认设备、极值输入、对抗式复核，数据、脚本和补丁全部公开，可复现。</p>
+          <p>每个数字都来自真卡，而不是宣传页。测试脚本、原始数据和补丁全部公开，谁都可以自己复现一遍。</p>
         </article>
-        <article>
-          <span class="num">03</span>
+        <article data-glyph="共">
+          <span class="num">03 · OPEN</span>
           <h3>开放共建</h3>
-          <p>一个人点亮一张卡，一群人点亮整个生态。不分厂商，不站队，谁手上有卡，谁就能来点亮它。</p>
+          <p>不分厂商，不站队。谁手上有卡，谁就能来点亮它；仓库始终归作者自己，社区负责让更多人找到、用上。</p>
         </article>
       </div>
     </section>
@@ -442,15 +521,15 @@
     <!-- JOIN -->
     <section class="join" id="join">
       <div class="section-head">
-        <p class="eyebrow">Light the next one</p>
+        <p class="eyebrow"><i class="no">伍</i>Light the next one</p>
         <h2>点亮下一张卡</h2>
-        <p class="sub">手上有国产卡？无论是补一个算子、修一个框架报错，还是写一篇踩坑记录，都算数。</p>
+        <p class="sub">手上有国产卡？补一个算子、修一个框架报错、写一篇踩坑记录，都算数。</p>
       </div>
       <ol class="steps">
-        <li><b>认领</b><span>在 <code>cngpu/cngpu-data</code> 开一个「点亮一张卡」issue，说明你手上的卡和打算做的方向。</span></li>
-        <li><b>适配</b><span>参考 s5000-infra 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。贡献者始终保留自己仓库的所有权。</span></li>
-        <li><b>提交 PR</b><span>向 <code>cngpu/cngpu-data</code> 的 <code>cards/&lt;card-id&gt;.json</code> 提交 PR 登记你的项目（简介、方向、框架、实测数据）。CI 会自动校验格式。</span></li>
-        <li><b>审核点亮</b><span>维护者核对仓库开源协议、复现步骤与实测数据，合入 <code>cngpu-data</code> 后自动同步到星图和 <code>cngpu-kit</code>，卡片即点亮。</span></li>
+        <li><b>认领</b><span>在 <code>cngpu/cngpu-data</code> 开一个 issue，说说你手上是什么卡、打算做哪个方向。</span></li>
+        <li><b>适配</b><span>可以照着 s5000-infra 的路线走：先给环境做体检，再补缺失的算子、给框架打补丁，最后在真卡上跑基准。仓库始终归你自己。</span></li>
+        <li><b>登记</b><span>向 <code>cngpu-data</code> 提一个 PR，在 <code>cards/&lt;card-id&gt;.json</code> 里写上项目简介、方向和实测数据，CI 会自动检查格式。</span></li>
+        <li><b>点亮</b><span>维护者核对开源协议、复现步骤和实测数据。合入后星图和 <code>cngpu-kit</code> 自动同步，这张卡就亮了。</span></li>
       </ol>
       <div class="cta center">
         <a class="btn primary" href="https://github.com/cngpu/cngpu-data" target="_blank" rel="noopener">去 cngpu-data 提交项目 ↗</a>
@@ -461,6 +540,7 @@
   </main>
 
   <footer>
+    <p class="motto"><img src="/favicon.svg" alt="" width="28" height="28" />一卡一卡，点亮国产算力</p>
     <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/contributors.html">贡献者</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
     <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
   </footer>
