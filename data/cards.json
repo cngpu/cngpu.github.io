@@ -270,9 +270,10 @@
           ],
           "status": "verified",
           "verifiedAt": "2026-12-09",
-          "summary": "面向 AI Agent 的国产 GPU 基础设施统一 CLI + SKILL.md 工具箱（零外部依赖纯 Python）：将 MTT S5000 六大仓 21 条已知坑变成可执行的 4 态版本矩阵（selftest）与可执行修复（fix），并支持 s5000_opt 能力委托与 cngpu.yaml 插件聚合。",
+          "summary": "面向 AI Agent 的国产 GPU 统一 CLI + SKILL.md 底座（零外部依赖纯 Python，MTT S5000 为首个完整卡包）：整合 19 项可复用轮子发现（cap）、21 条已知坑可执行 4 态矩阵（selftest）与修复（fix），支持 s5000_opt 委托与 cngpu.yaml 聚合。",
           "scope": [
             "Agent 工具链",
+            "能力发现",
             "诊断工具",
             "回归矩阵",
             "性能剖析",
@@ -290,12 +291,12 @@
             "MCCL"
           ],
           "highlights": [
-            "cngpu selftest（可执行 errata 版本矩阵）：14.6 秒真机跑完 MTT S5000 21 条 errata，严格 4 态判定（present/absent/skipped/inconclusive，绝不将 skipped 折算为 absent），附带完整驱动/mcc/MUSA SDK 版本坐标与 --diff 跨版本升降级回归比对，内置 5.2.0-server 实机快照（9 present 实证）",
+            "通用底座 + 按卡分包（data/mtt_s5000/）：cngpu cap {search,show,check} 收口 MTT S5000 全部 19 项现成轮子（s5000-infra 9 个算子核包 + s5000_opt + s5000-sim-lab 视觉/wheel/Replicator + 社区 4 仓），实时探测本机可用性并返回安装命令、最小调用片段与现成验证命令",
+            "cngpu selftest（可执行 errata 版本矩阵）：14.6 秒真机跑完 MTT S5000 21 条 errata，严格 4 态判定 + 阳性标定闸门（未标定探针绝不产出 absent），附完整驱动/mcc/MUSA SDK 版本坐标与 --diff 跨版本比对，内置 5.2.0-server 基线快照（9 present 实证）",
             "cngpu fix {show,apply,verify}：将 21 条修复从散文转为可执行 env、编译 flags 与 s5000-infra/s5000-sim-lab git 补丁，真机 fix verify 实测 5 条（LLM-001/002、SIM-003、MCC-002、MCC-006）从 present 翻转为 absent",
-            "零重复能力委托 + cngpu opt + cngpu.yaml：装有 s5000-infra 时 doctor/profile 自动委托 s5000_opt 作为单一事实源，cngpu opt 直接驱动 S5000_OPT_ENABLE 校验与 MUSA Graph 预算规划，cngpu catalog 动态聚合各仓 cngpu.yaml",
-            "全命令统一 --json 信封（含 main() 全局兜底杜绝裸 traceback）与语义退出码（0/1/2/3/4/124），配套 SKILL.md / AGENTS.md",
-            "cngpu run & bench-ab：advisory flock 互斥租卡、独立进程组 SIGTERM→SIGKILL 回收（含孤儿孙进程）、轻量单次 VRAM/RSS 监控、暖缓存交替 A/B 压测（GPU 7 FP32 vs BF16 GEMM 13.17×）",
-            "cngpu inspect-elf & verify-media：纯标准库解析 MTGPU ELF .note MessagePack 与 mcc 5.2 __CLANG_OFFLOAD_BUNDLE__ 胖二进制（拦截 reg≥240+spill 与非内联 ABI 缺陷），支持无头渲染 PNG/MP4/GIF 程序化验收"
+            "零重复能力委托 + cngpu opt + cngpu.yaml：装有 s5000-infra 时 doctor/profile 自动委托 s5000_opt 作为单一事实源，cngpu opt 驱动 S5000_OPT_ENABLE 校验与 MUSA Graph 预算规划，cngpu cap/catalog 动态聚合各仓 cngpu.yaml（含 provides）",
+            "全命令统一 --json 信封（含 main() 全局兜底杜绝裸 traceback）与语义退出码（0/1/2/3/4/124），SKILL.md 顶部提供 4 行意图路由表",
+            "cngpu run / bench-ab / inspect-elf / verify-media：advisory flock 互斥租卡与进程组回收、暖缓存交替 A/B 压测、纯标准库 MTGPU ELF + __CLANG_OFFLOAD_BUNDLE__ ABI/spill 审计与无头渲染验收"
           ],
           "links": [
             {
