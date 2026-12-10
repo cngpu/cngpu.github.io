@@ -9,12 +9,10 @@ Read [`ENTRY-SCHEMAS.md`](ENTRY-SCHEMAS.md) for the exact JSON template and fiel
 
 ## Step 1 — Classify the branch and inspect current data
 
-Identify which branch(es) apply, then read the current source file before editing:
+Identify which branch(es) apply, then edit the canonical repository:
 
-- **New GPU / NPU card**: `data/cards.json` → `cards[]` (group adjacent to other cards from the same `vendor`).
-- **Community infra project (new `wip`, new `verified`, or `wip → verified` upgrade)**: `data/cards.json` → `cards[].projects[]`.
-- **Official / upstream reference repo** (informational only; never lights a card): `data/cards.json` → `cards[].upstream[]`.
-- **Contributor, ecosystem org, or sponsor**: `data/contributors.json` → `individuals[]` / `organizations[]` / `organizers[]` / `sponsors[]`.
+- **New GPU / NPU card, community infra project (`wip` / `verified`), or official upstream reference repo**: edit **`cngpu/cngpu-data`** → `cards/<card-id>.json` (and `cards/index.json` for a new card) and open the PR against [`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data). Do **not** hand-edit generated `data/cards.json` in `cngpu.github.io`!
+- **Contributor, ecosystem org, or sponsor**: edit `cngpu.github.io` → `data/contributors.json` → `individuals[]` / `organizations[]` / `organizers[]` / `sponsors[]`.
 
 **Done when**: target card `id` (or new kebab-case `id`), vendor position, and absence of duplicate `id` or duplicate normalized `repo` URLs are confirmed against live `data/*.json`.
 

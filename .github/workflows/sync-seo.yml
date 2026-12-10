@@ -7,9 +7,19 @@ on:
       - "data/cards.json"
       - "data/contributors.json"
       - "scripts/build_site.py"
+      - "scripts/sync_from_cngpu_data.py"
       - "index.html"
       - "contributors.html"
   workflow_dispatch:
+    inputs:
+      sync_data:
+        description: "Sync data/cards.json from cngpu/cngpu-data before rebuilding site"
+        type: boolean
+        default: true
+      data_ref:
+        description: "Git ref in cngpu/cngpu-data"
+        type: string
+        default: "main"
 
 permissions:
   contents: write
@@ -25,6 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 从 cngpu/cngpu-data 同步 data/cards.json（按需）
+        if: github.event_name == 'workflow_dispatch' && inputs.sync_data != false
+        run: python3 scripts/sync_from_cngpu_data.py --ref "${{ inputs.data_ref || 'main' }}"
       - name: 校验数据并重新生成静态 SEO / llms 产物
         run: |
           python3 scripts/validate_cards.py data/cards.json
@@ -42,7 +55,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add index.html contributors.html sitemap.xml llms.txt llms-full.txt cards/
+          git add data/cards.json data/.cngpu-data-sync.json index.html contributors.html sitemap.xml llms.txt llms-full.txt cards/
           git commit -m "chore(seo): sync static card pages, sitemap and llms.txt"
           git push --force origin "HEAD:$BRANCH"
           if ! gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q .; then

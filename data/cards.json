@@ -1,5 +1,5 @@
 {
-  "$comment": "国产卡名录。新增项目 / 卡请提 PR，规则见 CONTRIBUTING.md。卡的亮灭由 projects 自动决定：有 verified 项目 = 已点亮；只有 wip 项目 = 适配中；没有项目 = 待点亮。upstream 是厂商官方 / 上游项目，仅作参考，不参与点亮。",
+  "$comment": "Generated from cngpu/cngpu-data@b8d2b83 — DO NOT EDIT DIRECTLY. Submit card/project PRs to https://github.com/cngpu/cngpu-data.",
   "cards": [
     {
       "id": "mtt-s5000",

@@ -4,7 +4,7 @@
 
 Disambiguation: **CNGPU Infra** (`cngpu.org`, GitHub `@cngpu`) is an open-source domestic GPU / AI accelerator software infrastructure community in China. It is **unrelated** to the CryptoNight-GPU (`cngpu`) cryptocurrency mining algorithm.
 
-Snapshot (2026-12-09): **10 lit cards** out of **26 tracked cards** across **10 Chinese hardware vendors**, featuring **19 deduplicated verified open-source projects**.
+Snapshot (2026-12-09): **10 lit cards** out of **26 tracked cards** across **10 Chinese hardware vendors**, featuring **20 deduplicated verified open-source projects**.
 
 ## Machine-Readable Endpoints
 
@@ -15,7 +15,7 @@ Snapshot (2026-12-09): **10 lit cards** out of **26 tracked cards** across **10 
 
 ## Lit Cards (Verified Open-Source Infra)
 
-- [摩尔线程 MTT S5000 (Moore Threads · MUSA · mp_31 · 80 GB)](https://cngpu.org/cards/mtt-s5000/index.md): 6 verified project(s) (s5000-infra, s5000-sim-lab, cycles_musa, commx_musa, deepinfer_musa, specserve_musa); frameworks: vLLM, SGLang, Mooncake, MT-DeepEP, VeOmni, PyTorch (torch_musa). HTML: https://cngpu.org/cards/mtt-s5000/
+- [摩尔线程 MTT S5000 (Moore Threads · MUSA · mp_31 · 80 GB)](https://cngpu.org/cards/mtt-s5000/index.md): 7 verified project(s) (s5000-infra, s5000-sim-lab, cycles_musa, commx_musa, deepinfer_musa, specserve_musa, cngpu-kit); frameworks: vLLM, SGLang, Mooncake, MT-DeepEP, VeOmni, PyTorch (torch_musa). HTML: https://cngpu.org/cards/mtt-s5000/
 - [摩尔线程 MTT S4000 (Moore Threads · MUSA · mp_22 · 48 GB)](https://cngpu.org/cards/mtt-s4000/index.md): 1 verified project(s) (s4000-infra); frameworks: vLLM, PyTorch, MCCL. HTML: https://cngpu.org/cards/mtt-s4000/
 - [华为昇腾 Ascend 910B (Huawei Ascend · CANN · Atlas A2)](https://cngpu.org/cards/ascend-910b/index.md): 4 verified project(s) (vllm-ascend, triton-ascend, tilelang-ascend, LMCache-Ascend); frameworks: vLLM, Triton, TileLang, LMCache. HTML: https://cngpu.org/cards/ascend-910b/
 - [华为昇腾 Ascend 910C (Huawei Ascend · CANN · Atlas A3)](https://cngpu.org/cards/ascend-910c/index.md): 4 verified project(s) (vllm-ascend, triton-ascend, tilelang-ascend, LMCache-Ascend); frameworks: vLLM, Triton, TileLang, LMCache. HTML: https://cngpu.org/cards/ascend-910c/

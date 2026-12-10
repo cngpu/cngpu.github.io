@@ -115,6 +115,22 @@
   - 完整可复用工程资产：含 10 条 MP31 万亿模型第一性原理排障实录、真机算子/Linux O_DIRECT 压测脚本、6 项离线单测与 GitHub Actions CI
 - **Further Reading**: [基准实测数据](https://github.com/Hsch22/specserve_musa/tree/main/benchmarks), [MP31 万亿 MoE 排障实录](https://github.com/Hsch22/specserve_musa/blob/main/docs/mp31_trillion_moe_lessons.md)
 
+### cngpu-kit [verified (2026-12-09)]
+
+- **Repository**: https://github.com/cngpu/cngpu-kit
+- **Maintainers**: [@spyzss](https://github.com/spyzss)
+- **Scope**: Agent 工具链, 能力发现, 诊断工具, 回归矩阵, 性能剖析, ELF 审计, 基准评测, 知识库
+- **Frameworks**: MUSA, PyTorch (torch_musa), vLLM, SGLang, Warp, Blender Cycles, MCCL
+- **Summary**: 面向 AI Agent 的国产 GPU 统一 CLI + SKILL.md 底座（零外部依赖纯 Python，MTT S5000 为首个完整卡包）：整合 19 项可复用轮子发现（cap）、21 条已知坑可执行 4 态矩阵（selftest）与修复（fix），支持 s5000_opt 委托与 cngpu.yaml 聚合。
+- **Verified Benchmarks & Highlights**:
+  - 通用底座 + 按卡分包（data/mtt_s5000/）：cngpu cap {search,show,check} 收口 MTT S5000 全部 19 项现成轮子（s5000-infra 9 个算子核包 + s5000_opt + s5000-sim-lab 视觉/wheel/Replicator + 社区 4 仓），实时探测本机可用性并返回安装命令、最小调用片段与现成验证命令
+  - cngpu selftest（可执行 errata 版本矩阵）：14.6 秒真机跑完 MTT S5000 21 条 errata，严格 4 态判定 + 阳性标定闸门（未标定探针绝不产出 absent），附完整驱动/mcc/MUSA SDK 版本坐标与 --diff 跨版本比对，内置 5.2.0-server 基线快照（9 present 实证）
+  - cngpu fix {show,apply,verify}：将 21 条修复从散文转为可执行 env、编译 flags 与 s5000-infra/s5000-sim-lab git 补丁，真机 fix verify 实测 5 条（LLM-001/002、SIM-003、MCC-002、MCC-006）从 present 翻转为 absent
+  - 零重复能力委托 + cngpu opt + cngpu.yaml：装有 s5000-infra 时 doctor/profile 自动委托 s5000_opt 作为单一事实源，cngpu opt 驱动 S5000_OPT_ENABLE 校验与 MUSA Graph 预算规划，cngpu cap/catalog 动态聚合各仓 cngpu.yaml（含 provides）
+  - 全命令统一 --json 信封（含 main() 全局兜底杜绝裸 traceback）与语义退出码（0/1/2/3/4/124），SKILL.md 顶部提供 4 行意图路由表
+  - cngpu run / bench-ab / inspect-elf / verify-media：advisory flock 互斥租卡与进程组回收、暖缓存交替 A/B 压测、纯标准库 MTGPU ELF + __CLANG_OFFLOAD_BUNDLE__ ABI/spill 审计与无头渲染验收
+- **Further Reading**: [Agent Skill (SKILL.md)](https://github.com/cngpu/cngpu-kit/blob/main/SKILL.md), [MUSA 5.2.0 基线矩阵](https://github.com/cngpu/cngpu-kit/blob/main/baselines/s5000-musa520-2026-12.json)
+
 ## Official / Upstream Reference Repositories (Informational)
 
 - **[torch_musa](https://github.com/MooreThreads/torch_musa)** (`PyTorch 后端`): PyTorch 的 MUSA 后端，摩尔线程 GPU 上几乎所有上层框架都建在它之上。

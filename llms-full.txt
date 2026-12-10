@@ -8,7 +8,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 
 - Tracked domestic GPU / AI accelerator models: **26**
 - Lit cards (with at least 1 verified real-hardware open-source project): **10**
-- Deduplicated verified community repositories: **19**
+- Deduplicated verified community repositories: **20**
 - Unlit cards open to claim: **16**
 - Hardware vendors represented: **10**
 
@@ -16,7 +16,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 
 | Vendor | Model | Arch / Stack | Verified Community Projects | Key Frameworks | Detail URL |
 | --- | --- | --- | --- | --- | --- |
-| 摩尔线程 (Moore Threads) | MTT S5000 | MUSA · mp_31 · 80 GB | [s5000-infra](https://github.com/cngpu/s5000-infra), [s5000-sim-lab](https://github.com/cngpu/s5000-sim-lab), [cycles_musa](https://github.com/Hsch22/cycles_musa), [commx_musa](https://github.com/Hsch22/commx_musa), [deepinfer_musa](https://github.com/Hsch22/deepinfer_musa), [specserve_musa](https://github.com/Hsch22/specserve_musa) | vLLM, SGLang, Mooncake, MT-DeepEP, VeOmni, PyTorch (torch_musa), MATE, Warp, MuJoCo Warp, MjLab, RSL-RL, Viser, Blender Cycles, Blender 4.5.3 LTS, Blender 5.1.x, Cycles, MCCL, ZeRO-3 / FSDP | https://cngpu.org/cards/mtt-s5000/ |
+| 摩尔线程 (Moore Threads) | MTT S5000 | MUSA · mp_31 · 80 GB | [s5000-infra](https://github.com/cngpu/s5000-infra), [s5000-sim-lab](https://github.com/cngpu/s5000-sim-lab), [cycles_musa](https://github.com/Hsch22/cycles_musa), [commx_musa](https://github.com/Hsch22/commx_musa), [deepinfer_musa](https://github.com/Hsch22/deepinfer_musa), [specserve_musa](https://github.com/Hsch22/specserve_musa), [cngpu-kit](https://github.com/cngpu/cngpu-kit) | vLLM, SGLang, Mooncake, MT-DeepEP, VeOmni, PyTorch (torch_musa), MATE, Warp, MuJoCo Warp, MjLab, RSL-RL, Viser, Blender Cycles, Blender 4.5.3 LTS, Blender 5.1.x, Cycles, MCCL, ZeRO-3 / FSDP, MUSA | https://cngpu.org/cards/mtt-s5000/ |
 | 摩尔线程 (Moore Threads) | MTT S4000 | MUSA · mp_22 · 48 GB | [s4000-infra](https://github.com/lx6800/s4000-infra) | vLLM, PyTorch, MCCL | https://cngpu.org/cards/mtt-s4000/ |
 | 华为昇腾 (Huawei Ascend) | Ascend 910B | CANN · Atlas A2 | [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [tilelang-ascend](https://github.com/tile-ai/tilelang-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | vLLM, Triton, TileLang, LMCache | https://cngpu.org/cards/ascend-910b/ |
 | 华为昇腾 (Huawei Ascend) | Ascend 910C | CANN · Atlas A3 | [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [tilelang-ascend](https://github.com/tile-ai/tilelang-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | vLLM, Triton, TileLang, LMCache | https://cngpu.org/cards/ascend-910c/ |
@@ -117,6 +117,19 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
     - Benchmark / Highlight: 完整可复用工程资产：含 10 条 MP31 万亿模型第一性原理排障实录、真机算子/Linux O_DIRECT 压测脚本、6 项离线单测与 GitHub Actions CI
     - Link (基准实测数据): https://github.com/Hsch22/specserve_musa/tree/main/benchmarks
     - Link (MP31 万亿 MoE 排障实录): https://github.com/Hsch22/specserve_musa/blob/main/docs/mp31_trillion_moe_lessons.md
+  - **cngpu-kit** (verified, verified 2026-12-09) — https://github.com/cngpu/cngpu-kit
+    - Summary: 面向 AI Agent 的国产 GPU 统一 CLI + SKILL.md 底座（零外部依赖纯 Python，MTT S5000 为首个完整卡包）：整合 19 项可复用轮子发现（cap）、21 条已知坑可执行 4 态矩阵（selftest）与修复（fix），支持 s5000_opt 委托与 cngpu.yaml 聚合。
+    - Scope: Agent 工具链, 能力发现, 诊断工具, 回归矩阵, 性能剖析, ELF 审计, 基准评测, 知识库
+    - Frameworks: MUSA, PyTorch (torch_musa), vLLM, SGLang, Warp, Blender Cycles, MCCL
+    - Maintainers: @spyzss
+    - Benchmark / Highlight: 通用底座 + 按卡分包（data/mtt_s5000/）：cngpu cap {search,show,check} 收口 MTT S5000 全部 19 项现成轮子（s5000-infra 9 个算子核包 + s5000_opt + s5000-sim-lab 视觉/wheel/Replicator + 社区 4 仓），实时探测本机可用性并返回安装命令、最小调用片段与现成验证命令
+    - Benchmark / Highlight: cngpu selftest（可执行 errata 版本矩阵）：14.6 秒真机跑完 MTT S5000 21 条 errata，严格 4 态判定 + 阳性标定闸门（未标定探针绝不产出 absent），附完整驱动/mcc/MUSA SDK 版本坐标与 --diff 跨版本比对，内置 5.2.0-server 基线快照（9 present 实证）
+    - Benchmark / Highlight: cngpu fix {show,apply,verify}：将 21 条修复从散文转为可执行 env、编译 flags 与 s5000-infra/s5000-sim-lab git 补丁，真机 fix verify 实测 5 条（LLM-001/002、SIM-003、MCC-002、MCC-006）从 present 翻转为 absent
+    - Benchmark / Highlight: 零重复能力委托 + cngpu opt + cngpu.yaml：装有 s5000-infra 时 doctor/profile 自动委托 s5000_opt 作为单一事实源，cngpu opt 驱动 S5000_OPT_ENABLE 校验与 MUSA Graph 预算规划，cngpu cap/catalog 动态聚合各仓 cngpu.yaml（含 provides）
+    - Benchmark / Highlight: 全命令统一 --json 信封（含 main() 全局兜底杜绝裸 traceback）与语义退出码（0/1/2/3/4/124），SKILL.md 顶部提供 4 行意图路由表
+    - Benchmark / Highlight: cngpu run / bench-ab / inspect-elf / verify-media：advisory flock 互斥租卡与进程组回收、暖缓存交替 A/B 压测、纯标准库 MTGPU ELF + __CLANG_OFFLOAD_BUNDLE__ ABI/spill 审计与无头渲染验收
+    - Link (Agent Skill (SKILL.md)): https://github.com/cngpu/cngpu-kit/blob/main/SKILL.md
+    - Link (MUSA 5.2.0 基线矩阵): https://github.com/cngpu/cngpu-kit/blob/main/baselines/s5000-musa520-2026-12.json
 - Official / Upstream Reference Repositories:
   - **torch_musa** [PyTorch 后端]: PyTorch 的 MUSA 后端，摩尔线程 GPU 上几乎所有上层框架都建在它之上。 (https://github.com/MooreThreads/torch_musa)
   - **torchada** [CUDA 兼容]: torch_musa 的 CUDA 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 GPU 上。 (https://github.com/MooreThreads/torchada)

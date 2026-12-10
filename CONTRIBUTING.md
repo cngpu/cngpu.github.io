@@ -1,18 +1,20 @@
 # 参与 CNGPU Infra / Contributing
 
-CNGPU Infra 是一个面向国产 GPU / AI 加速卡的独立开源 Infra 社区。站点内容由 [`data/cards.json`](data/cards.json) 和 [`data/contributors.json`](data/contributors.json) 驱动，所有改动通过 Pull Request 提交，**经维护者审核合入 `main` 后自动更新站点、卡片独立页、`sitemap.xml` 与 `llms.txt`**。
+CNGPU Infra 是一个面向国产 GPU / AI 加速卡的独立开源 Infra 社区。
 
-> 使用 AI Coding Agent（Claude Code / Codex / Antigravity / Cursor 等）协助提交时，直接指向仓库根目录的 [`AGENTS.md`](AGENTS.md) 与 [`.agents/skills/cngpu-contribute/SKILL.md`](.agents/skills/cngpu-contribute/SKILL.md) 即可自动按规范完成修改与校验。
+> **单一数据源（Single Source of Truth）**：所有国产卡名录、点亮项目、已知坑（errata）、可复用能力索引与真机基线均统一维护在 **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)**。本仓库里的 `data/cards.json` 是由 `scripts/sync_from_cngpu_data.py` 从 `cngpu/cngpu-data` 生成的构建产物，**点亮一张卡、新增卡片或补充项目请直接向 [`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data) 提 PR**；仅站点头像/赞助商（`data/contributors.json`）与前端/SEO 模板改动提在本仓库。
+>
+> **贡献者始终保留自己仓库的所有权**，无需将项目迁入 `cngpu` 组织。
 
 ## 五类常见贡献速查
 
-| 贡献类型 | 修改文件 | 触发条件 / 效果 |
+| 贡献类型 | 目标仓库与文件 | 触发条件 / 效果 |
 |---|---|---|
-| **1. 新增或点亮社区 Infra 项目** | `data/cards.json` → `cards[].projects[]` | `wip` 显示「适配中」；`verified` 经审核后点亮该卡 |
-| **2. 新增一张国产卡型号** | `data/cards.json` → `cards[]` | 星图新增节点，自动生成 `/cards/<id>/` 与 `.md` 页 |
-| **3. 补充官方 / 上游参考仓库** | `data/cards.json` → `cards[].upstream[]` | 展示在卡片「官方 / 上游」区，仅作参考，不参与点亮 |
-| **4. 加入贡献者 / 生态组织 / 赞助商** | `data/contributors.json` | 展示在 `/contributors.html` 对应分区 |
-| **5. 网站功能、样式与构建脚本改进** | `index.html` / `style.css` / `main.js` / `scripts/` | 改善体验、SEO 与 Agent 可发现性 |
+| **1. 新增或点亮社区 Infra 项目** | **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)** → `cards/<id>.json` (`projects[]`) | `wip` 显示「适配中」；`verified` 经审核后同步点亮网站与 `cngpu-kit` |
+| **2. 新增一张国产卡型号** | **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)** → `cards/<id>.json` + `cards/index.json` | 星图新增节点，自动生成 `/cards/<id>/` 与 `.md` 页 |
+| **3. 补充官方 / 上游参考仓库** | **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)** → `cards/<id>.json` (`upstream[]`) | 展示在卡片「官方 / 上游」区，仅作参考，不参与点亮 |
+| **4. 补充 Errata / 能力 / 真机 Baseline** | **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)** → `cards/<id>/*.json` / `baselines/<id>/` | 同时服务 `cngpu-kit` CLI（`kb`/`cap`/`selftest`） |
+| **5. 贡献者名录与网站前端改进** | 本仓 `data/contributors.json` · `index.html` / `style.css` / `main.js` / `scripts/` | 改善体验、SEO 与 Agent 可发现性 |
 
 ---
 

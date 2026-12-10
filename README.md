@@ -19,14 +19,14 @@
 | 🔥 已点亮 | 平头哥 真武 810E / M890 | [vllm-sail](https://github.com/vllm-project/vllm-sail)；平头哥官方开源的 [T-Head SAIL](https://github.com/t-head) 软件栈（PyTorch、SGLang、Triton、TileLang、Sailify、ACTLIZE、PCCL、QLean 等）列在卡片的上游区 |
 | 🌑 待点亮 | 摩尔线程 S4000 / S80、寒武纪 MLU590 / MLU370、海光 DCU、沐曦、壁仞、天数智芯、燧原、昆仑芯、平头哥…… | 等你来点亮 |
 
-完整名录在 [`data/cards.json`](data/cards.json)。同一张卡可以有多个项目，各自负责不同方向；在网站上点开一张卡就能看到它的全部项目。
+完整名录的唯一源头在 **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)**（本仓 `data/cards.json` 由 `scripts/sync_from_cngpu_data.py` 自动同步生成，请勿直接手改）。同一张卡可以有多个项目，各自负责不同方向；在网站上点开一张卡就能看到它的全部项目。
 
 ## 点亮下一张卡
 
-1. **认领**：开一个[「认领适配」issue](https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)。
-2. **适配**：参考 [s5000-infra](https://github.com/cngpu/s5000-infra) 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。
-3. **提交 PR**：在 `data/cards.json` 里为这张卡加上你的项目（简介、负责方向、框架、维护者），CI 自动校验格式。
-4. **审核点亮**：维护者审核通过后合入，星图上这张卡就会亮起来。
+1. **认领**：开一个[「点亮一张卡」issue](https://github.com/cngpu/cngpu-data/issues/new) 或直接提 PR。
+2. **适配**：参考 [s5000-infra](https://github.com/cngpu/s5000-infra) 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准（贡献者保留自己仓库的所有权）。
+3. **提交 PR**：向 **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)** 的 `cards/<card-id>.json` 添加你的项目，CI 自动校验格式。
+4. **审核点亮**：维护者审核通过合入 `cngpu-data` 后，同步到站点与 `cngpu-kit`，星图上这张卡就会亮起来。
 
 字段说明、五类条目加入方式与点亮标准见 [CONTRIBUTING.md](CONTRIBUTING.md)；AI Coding Agent 协作请读 [AGENTS.md](AGENTS.md)、[`.agents/skills/cngpu-contribute/SKILL.md`](.agents/skills/cngpu-contribute/SKILL.md)（提交条目）与 [`.agents/skills/cngpu-review/SKILL.md`](.agents/skills/cngpu-review/SKILL.md)（审阅 PR / 点亮复核）。星图上没有你的卡？[提议新增](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml)。
 
