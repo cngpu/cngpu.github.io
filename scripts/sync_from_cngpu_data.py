@@ -117,6 +117,11 @@ def main() -> int:
         print(f"OK: data/cards.json matches {args.repo}@{commit[:7]} ({len(bundle['cards'])} cards).")
         return 0
 
+    current = json.loads(out_cards.read_text(encoding="utf-8")) if out_cards.is_file() else {}
+    if current.get("cards") == bundle["cards"]:
+        print(f"Up to date: card data unchanged at {args.repo}@{commit[:7]}; nothing written.")
+        return 0
+
     out_cards.write_text(rendered, encoding="utf-8")
     sync_meta = {
         "source_repo": args.repo,
