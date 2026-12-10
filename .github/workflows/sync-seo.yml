@@ -28,6 +28,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: sync-seo-${{ github.ref }}
@@ -70,11 +71,18 @@ jobs:
           git add data/cards.json data/.cngpu-data-sync.json index.html contributors.html sitemap.xml llms.txt llms-full.txt cards/
           git commit -m "chore(seo): sync cards.json from cngpu-data and rebuild static SEO/llms"
           git push --force origin "HEAD:$BRANCH"
+          # Pushes made with GITHUB_TOKEN do not trigger pull_request CI; workflow_dispatch is exempt,
+          # so this attaches the required validate-cards check to the branch head either way.
+          gh workflow run validate.yml --ref "$BRANCH"
+          COMPARE="https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1"
           if ! gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q .; then
-            gh pr create \
+            if ! gh pr create \
               --base main \
               --head "$BRANCH" \
               --title "chore(seo): sync cards.json from cngpu-data and rebuild static SEO/llms" \
-              --body "Auto-generated from \`cngpu/cngpu-data\` via \`sync-seo.yml\`. Includes synced \`data/cards.json\`, static card pages, \`sitemap.xml\`, and \`llms*.txt\`." \
-              || echo "Branch $BRANCH pushed. Open PR manually: https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1"
+              --body "Auto-generated from \`cngpu/cngpu-data\` via \`sync-seo.yml\`. Includes synced \`data/cards.json\`, static card pages, \`sitemap.xml\`, and \`llms*.txt\`."; then
+              echo "::warning::Pushed $BRANCH but could not open the PR (set CNGPU_SYNC_TOKEN, see cngpu-data/MAINTAINERS.md). Open it here: $COMPARE"
+              echo "### Site sync needs a maintainer click" >> "$GITHUB_STEP_SUMMARY"
+              echo "Pushed \`$BRANCH\`; open the PR: $COMPARE" >> "$GITHUB_STEP_SUMMARY"
+            fi
           fi
