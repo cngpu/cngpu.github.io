@@ -4,6 +4,8 @@
 从 data/cards.json 与 data/contributors.json 生成：
   1. 预渲染 index.html（动态 meta 描述、JSON-LD、#stats、#field、#latest 最新动态）
   2. 预渲染 contributors.html（JSON-LD、组织者/组织/个人/赞助商网格）
+     （以上页面与 404.html、卡片页里对 style.css / main.js / contributors.js / favicon.svg 的引用
+       统一加 ?v=<内容哈希>，绕过 Cloudflare 对静态资源的长缓存）
   3. 26 张国产卡独立详情页 cards/<id>/index.html 与 Markdown 镜像 cards/<id>/index.md
   4. 自动更新 sitemap.xml
   5. AI Agent 发现文件 llms.txt 与全量知识库 llms-full.txt
@@ -14,6 +16,7 @@
   python3 scripts/build_site.py --check-build # 在临时目录试跑构建（适用于 PR CI）
 """
 import argparse
+import hashlib
 import html
 import json
 import math
@@ -31,6 +34,13 @@ CLAIM_URL = f"{DATA_REPO_URL}/issues/new/choose"
 SUBMIT_URL = f"{DATA_REPO_URL}/blob/main/README.md"
 ADD_CARD_URL = f"{DATA_REPO_URL}/issues/new/choose"
 OG_IMAGE = f"{SITE_URL}/og-cover.png"
+
+# 站点前面有 Cloudflare，静态资源会被缓存数小时；HTML 里引用这些文件时带上内容哈希，
+# 文件一改地址就变，避免「新 HTML + 旧 CSS/JS」混用。
+VERSIONED_ASSETS = ("style.css", "main.js", "contributors.js", "favicon.svg")
+ASSET_REF_RE = re.compile(
+    r'(href|src)="/?(' + "|".join(re.escape(a) for a in VERSIONED_ASSETS) + r')(?:\?v=[0-9a-f]+)?"'
+)
 
 STATUS_TEXT = {"ready": "已点亮", "wip": "适配中", "dark": "待点亮"}
 STATUS_EN = {"ready": "Lit (Verified)", "wip": "Work in Progress", "dark": "Unlit (Open to Claim)"}
@@ -98,6 +108,24 @@ def compute_stats(cards: list[dict]) -> dict:
         "vendors": len(vendors),
         "ready_cards": ready_cards,
     }
+
+
+def asset_versions(root: pathlib.Path) -> dict[str, str]:
+    return {
+        name: hashlib.sha256((root / name).read_bytes()).hexdigest()[:10]
+        for name in VERSIONED_ASSETS
+        if (root / name).exists()
+    }
+
+
+def stamp_assets(text: str, versions: dict[str, str]) -> str:
+    """把 HTML 里对 style.css / main.js 等的引用统一改成 /<file>?v=<内容哈希>。"""
+    def sub(m: re.Match) -> str:
+        name = m.group(2)
+        if name not in versions:
+            return m.group(0)
+        return f'{m.group(1)}="/{name}?v={versions[name]}"'
+    return ASSET_REF_RE.sub(sub, text)
 
 
 def replace_marker(text: str, name: str, replacement: str) -> str:
@@ -1018,6 +1046,7 @@ def build_into(root: pathlib.Path, check_only: bool = False) -> list[str]:
     cards = cards_data["cards"]
     stats = compute_stats(cards)
     site_date = latest_site_date(cards)
+    versions = asset_versions(root)
 
     expected_files: dict[pathlib.Path, str] = {}
 
@@ -1041,7 +1070,7 @@ def build_into(root: pathlib.Path, check_only: bool = False) -> list[str]:
     index_text = replace_marker(index_text, "STATS", render_stats_html(stats))
     index_text = replace_marker(index_text, "FIELD", render_bubbles_html(cards))
     index_text = replace_marker(index_text, "LATEST", render_latest_html(cards))
-    expected_files[index_path] = index_text
+    expected_files[index_path] = stamp_assets(index_text, versions)
 
     # 2. contributors.html
     contrib_path = root / "contributors.html"
@@ -1050,14 +1079,19 @@ def build_into(root: pathlib.Path, check_only: bool = False) -> list[str]:
     sections = render_contributors_sections(contrib_data)
     for key, snippet in sections.items():
         contrib_text = replace_marker(contrib_text, key, snippet)
-    expected_files[contrib_path] = contrib_text
+    expected_files[contrib_path] = stamp_assets(contrib_text, versions)
+
+    # 2b. 404.html（只更新静态资源版本号）
+    nf_path = root / "404.html"
+    if nf_path.exists():
+        expected_files[nf_path] = stamp_assets(nf_path.read_text(encoding="utf-8"), versions)
 
     # 3. cards/<id>/index.html + cards/<id>/index.md
     valid_card_ids = set()
     for c in cards:
         cid = c["id"]
         valid_card_ids.add(cid)
-        expected_files[root / "cards" / cid / "index.html"] = render_card_page_html(c, cards, site_date)
+        expected_files[root / "cards" / cid / "index.html"] = stamp_assets(render_card_page_html(c, cards, site_date), versions)
         expected_files[root / "cards" / cid / "index.md"] = render_card_markdown(c, cards, site_date)
 
     # 4. sitemap.xml, llms.txt, llms-full.txt

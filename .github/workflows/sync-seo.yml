@@ -68,7 +68,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add data/cards.json data/.cngpu-data-sync.json index.html contributors.html sitemap.xml llms.txt llms-full.txt cards/
+          git add data/cards.json data/.cngpu-data-sync.json index.html contributors.html 404.html sitemap.xml llms.txt llms-full.txt cards/
           git commit -m "chore(seo): sync cards.json from cngpu-data and rebuild static SEO/llms"
           git push --force origin "HEAD:$BRANCH"
           # Pushes made with GITHUB_TOKEN do not trigger pull_request CI; workflow_dispatch is exempt,
