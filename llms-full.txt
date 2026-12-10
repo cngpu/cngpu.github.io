@@ -1,6 +1,6 @@
 # CNGPU Infra — Complete Domestic GPU Open-Source Infrastructure Knowledge Base
 
-> Canonical website: https://cngpu.org/ | Updated: 2026-12-09 | Source of truth: https://cngpu.org/data/cards.json
+> Canonical website: https://cngpu.org/ | Updated: 2026-12-09 | Canonical data repo: https://github.com/cngpu/cngpu-data | JSON mirror: https://cngpu.org/data/cards.json
 
 CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrastructure community dedicated to Chinese / domestic GPUs and AI accelerators. It is unrelated to the CryptoNight-GPU mining algorithm.
 
@@ -183,7 +183,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: MUSA · 消费级
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/mtt-s80/ (Markdown: https://cngpu.org/cards/mtt-s80/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 华为昇腾 Ascend 910B (`ascend-910b`)
 
@@ -334,7 +334,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: CANN · Atlas A1
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/ascend-910a/ (Markdown: https://cngpu.org/cards/ascend-910a/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 - Official / Upstream Reference Repositories:
   - **torch_npu** [PyTorch 后端]: 昇腾官方的 PyTorch 适配插件（TorchNPU），让 PyTorch 直接调用昇腾 NPU，是昇腾上 PyTorch 生态的底座。 (https://github.com/Ascend/pytorch)
 
@@ -344,7 +344,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: Neuware · MLUarch
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/mlu590/ (Markdown: https://cngpu.org/cards/mlu590/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 寒武纪 MLU370 (`mlu370`)
 
@@ -352,7 +352,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: Neuware · MLUarch03
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/mlu370/ (Markdown: https://cngpu.org/cards/mlu370/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 海光 DCU BW1000 (`dcu-bw1000`)
 
@@ -360,7 +360,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: DTK · 类 ROCm
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/dcu-bw1000/ (Markdown: https://cngpu.org/cards/dcu-bw1000/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 海光 DCU K100 (`dcu-k100`)
 
@@ -368,7 +368,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: DTK · 类 ROCm
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/dcu-k100/ (Markdown: https://cngpu.org/cards/dcu-k100/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 海光 DCU Z100 (`dcu-z100`)
 
@@ -410,7 +410,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: MXMACA
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/metax-c500/ (Markdown: https://cngpu.org/cards/metax-c500/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 沐曦 曦思 N260 (`metax-n260`)
 
@@ -418,7 +418,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: MXMACA · 推理卡
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/metax-n260/ (Markdown: https://cngpu.org/cards/metax-n260/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 壁仞 BR100 (`biren-br100`)
 
@@ -426,7 +426,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: BIRENSUPA
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/biren-br100/ (Markdown: https://cngpu.org/cards/biren-br100/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 天数智芯 天垓 150 (`iluvatar-bi150`)
 
@@ -434,7 +434,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: CoreX SDK
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/iluvatar-bi150/ (Markdown: https://cngpu.org/cards/iluvatar-bi150/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 天数智芯 智铠 100 (`iluvatar-mr100`)
 
@@ -442,7 +442,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: CoreX SDK · 推理卡
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/iluvatar-mr100/ (Markdown: https://cngpu.org/cards/iluvatar-mr100/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 燧原 云燧 T20 (`enflame-t20`)
 
@@ -450,7 +450,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: TopsRider · GCU
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/enflame-t20/ (Markdown: https://cngpu.org/cards/enflame-t20/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 燧原 云燧 i20 (`enflame-i20`)
 
@@ -458,7 +458,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: TopsRider · 推理卡
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/enflame-i20/ (Markdown: https://cngpu.org/cards/enflame-i20/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 昆仑芯 P800 (`kunlunxin-p800`)
 
@@ -466,7 +466,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: XPU-P
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/kunlunxin-p800/ (Markdown: https://cngpu.org/cards/kunlunxin-p800/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 昆仑芯 R200 (`kunlunxin-r200`)
 
@@ -474,7 +474,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: XPU-R
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/kunlunxin-r200/ (Markdown: https://cngpu.org/cards/kunlunxin-r200/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ### 平头哥 真武 810E (`thead-zhenwu-810e`)
 
@@ -552,7 +552,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Architecture: NPU · 推理
 - Status: 待点亮 (Unlit (Open to Claim))
 - URL: https://cngpu.org/cards/thead-hanguang800/ (Markdown: https://cngpu.org/cards/thead-hanguang800/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)
+- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
 ## Organizers, Contributors, Ecosystem & Sponsors
 

@@ -293,7 +293,7 @@
           "name": "如何为国产卡提交开源 Infra 项目或认领待点亮卡片？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "在 GitHub（https://github.com/cngpu/cngpu.github.io）提交「认领适配」issue，完成开源代码与真机实测后，向 data/cards.json 提交 Pull Request；经维护者复核仓库开源协议、可复现步骤与实测数据后合入，对应卡片即在星图点亮。"
+            "text": "在 GitHub（https://github.com/cngpu/cngpu-data）提交「点亮一张卡」issue，完成开源代码与真机实测后，向 cngpu/cngpu-data 的 cards/<card-id>.json 提交 Pull Request；经维护者复核仓库开源协议、可复现步骤与实测数据后合入，自动同步点亮对应卡片。"
           }
         }
       ]
@@ -447,15 +447,15 @@
         <p class="sub">手上有国产卡？无论是补一个算子、修一个框架报错，还是写一篇踩坑记录，都算数。</p>
       </div>
       <ol class="steps">
-        <li><b>认领</b><span>在 GitHub 开一个「认领适配」issue，说明你手上的卡和打算做的方向。</span></li>
-        <li><b>适配</b><span>参考 s5000-infra 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。同一张卡可以有多个项目，各自负责不同方向。</span></li>
-        <li><b>提交 PR</b><span>在 <code>data/cards.json</code> 里为这张卡加上你的项目：简介、负责的方向、支持的框架、维护者。自动检查会先校验格式。</span></li>
-        <li><b>审核点亮</b><span>维护者核对仓库是否开源、实测数据能否复现，审核通过合入后，这张卡就在星图上亮起来，你的项目也会出现在卡片详情里。</span></li>
+        <li><b>认领</b><span>在 <code>cngpu/cngpu-data</code> 开一个「点亮一张卡」issue，说明你手上的卡和打算做的方向。</span></li>
+        <li><b>适配</b><span>参考 s5000-infra 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。贡献者始终保留自己仓库的所有权。</span></li>
+        <li><b>提交 PR</b><span>向 <code>cngpu/cngpu-data</code> 的 <code>cards/&lt;card-id&gt;.json</code> 提交 PR 登记你的项目（简介、方向、框架、实测数据）。CI 会自动校验格式。</span></li>
+        <li><b>审核点亮</b><span>维护者核对仓库开源协议、复现步骤与实测数据，合入 <code>cngpu-data</code> 后自动同步到星图和 <code>cngpu-kit</code>，卡片即点亮。</span></li>
       </ol>
       <div class="cta center">
-        <a class="btn primary" href="https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">提交我的 infra 项目 ↗</a>
-        <a class="btn ghost" href="https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml" target="_blank" rel="noopener">认领一张卡 ↗</a>
-        <a class="btn ghost" href="https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml" target="_blank" rel="noopener">提议新增一张卡 ↗</a>
+        <a class="btn primary" href="https://github.com/cngpu/cngpu-data" target="_blank" rel="noopener">去 cngpu-data 提交项目 ↗</a>
+        <a class="btn ghost" href="https://github.com/cngpu/cngpu-data/issues/new/choose" target="_blank" rel="noopener">认领 / 提议新增一张卡 ↗</a>
+        <a class="btn ghost" href="https://github.com/cngpu/cngpu-data/blob/main/README.md" target="_blank" rel="noopener">查看贡献规范 ↗</a>
       </div>
     </section>
   </main>

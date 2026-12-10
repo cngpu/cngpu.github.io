@@ -27,20 +27,22 @@ Check every required field for the chosen branch in [`ENTRY-SCHEMAS.md`](ENTRY-S
 
 **Done when**: every required field has a verified value and every external link is clean `https://`.
 
-## Step 3 — Edit source-of-truth JSON
+## Step 3 — Edit source-of-truth JSON in the right repository
 
-Apply the minimal diff to `data/cards.json` and/or `data/contributors.json`:
+- **Card / project / upstream changes**: edit `cards/<card-id>.json` (and `cards/index.json` for a new card) in **`cngpu/cngpu-data`**, validate with `python3 scripts/validate.py`, and open the PR against [`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data). **Never hand-edit `data/cards.json` in `cngpu.github.io`** (CI rejects it and sync overwrites it).
+- **Contributor directory changes**: edit only `data/contributors.json` in `cngpu.github.io`. Merging to `main` triggers `.github/workflows/sync-seo.yml` to regenerate static pages automatically.
 
-- On data-only contribution PRs, edit only `data/*.json`. Merging to `main` triggers `.github/workflows/sync-seo.yml` to regenerate `/cards/<id>/`, `sitemap.xml`, `llms.txt`, and `llms-full.txt` automatically.
-- If the user explicitly asks to preview or commit regenerated static pages locally, run `python3 scripts/build_site.py` after editing.
-
-**Done when**: `git diff` shows only the intended entry additions/updates with valid 2-space JSON formatting.
+**Done when**: `git diff` shows only the intended canonical entry additions/updates with valid 2-space JSON formatting.
 
 ## Step 4 — Run all verification gates
 
-Run every check and fix any reported issue until all exit `0`:
+Run every check in the target repository until all exit `0`:
 
 ```bash
+# In cngpu/cngpu-data (cards / projects / errata / baselines):
+python3 scripts/validate.py
+
+# In cngpu/cngpu.github.io (contributors / frontend / sync PRs):
 python3 scripts/validate_cards.py data/cards.json
 python3 -m json.tool data/contributors.json >/dev/null
 python3 scripts/build_site.py --check-build

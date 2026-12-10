@@ -26,9 +26,10 @@ import urllib.parse
 
 SITE_URL = "https://cngpu.org"
 REPO_URL = "https://github.com/cngpu/cngpu.github.io"
-CLAIM_URL = f"{REPO_URL}/issues/new?template=claim-card.yml"
-SUBMIT_URL = f"{REPO_URL}/blob/main/CONTRIBUTING.md"
-ADD_CARD_URL = f"{REPO_URL}/issues/new?template=add-card.yml"
+DATA_REPO_URL = "https://github.com/cngpu/cngpu-data"
+CLAIM_URL = f"{DATA_REPO_URL}/issues/new/choose"
+SUBMIT_URL = f"{DATA_REPO_URL}/blob/main/README.md"
+ADD_CARD_URL = f"{DATA_REPO_URL}/issues/new/choose"
 OG_IMAGE = f"{SITE_URL}/og-cover.png"
 
 STATUS_TEXT = {"ready": "已点亮", "wip": "适配中", "dark": "待点亮"}
@@ -256,7 +257,7 @@ def render_index_ld(cards: list[dict], stats: dict, site_date: str) -> dict:
                         "name": "如何为国产卡提交开源 Infra 项目或认领待点亮卡片？",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": f"在 GitHub（{REPO_URL}）提交「认领适配」issue，完成开源代码与真机实测后，向 data/cards.json 提交 Pull Request；经维护者复核仓库开源协议、可复现步骤与实测数据后合入，对应卡片即在星图点亮。",
+                            "text": f"在 GitHub（{DATA_REPO_URL}）提交「点亮一张卡」issue，完成开源代码与真机实测后，向 cngpu/cngpu-data 的 cards/<card-id>.json 提交 Pull Request；经维护者复核仓库开源协议、可复现步骤与实测数据后合入，自动同步点亮对应卡片。",
                         },
                     },
                 ],
@@ -738,7 +739,7 @@ def render_llms_txt(cards: list[dict], contrib: dict, stats: dict, site_date: st
         "## Machine-Readable Endpoints",
         "",
         f"- [Full Markdown Knowledge Base]({SITE_URL}/llms-full.txt): Single-file export of all {stats['total']} cards, verified benchmarks, upstream repos, and contributors",
-        f"- [Cards JSON Dataset]({SITE_URL}/data/cards.json): Canonical source of truth for all GPUs, projects, frameworks, and highlights",
+        f"- [Cards JSON Mirror]({SITE_URL}/data/cards.json): Generated JSON mirror synced from canonical {DATA_REPO_URL}",
         f"- [Contributors JSON Dataset]({SITE_URL}/data/contributors.json): Organizers, ecosystem organizations, individual contributors, and sponsors",
         f"- [XML Sitemap]({SITE_URL}/sitemap.xml): Canonical HTML URLs for all pages and cards",
         "",
@@ -799,7 +800,7 @@ def render_llms_full_txt(cards: list[dict], contrib: dict, stats: dict, site_dat
     lines = [
         "# CNGPU Infra — Complete Domestic GPU Open-Source Infrastructure Knowledge Base",
         "",
-        f"> Canonical website: {SITE_URL}/ | Updated: {site_date} | Source of truth: {SITE_URL}/data/cards.json",
+        f"> Canonical website: {SITE_URL}/ | Updated: {site_date} | Canonical data repo: {DATA_REPO_URL} | JSON mirror: {SITE_URL}/data/cards.json",
         "",
         "CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrastructure community dedicated to Chinese / domestic GPUs and AI accelerators. It is unrelated to the CryptoNight-GPU mining algorithm.",
         "",

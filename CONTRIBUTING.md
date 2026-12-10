@@ -32,7 +32,7 @@ CNGPU Infra 是一个面向国产 GPU / AI 加速卡的独立开源 Infra 社区
 | 🛠 适配中（`wip`） | 无 `verified`，但至少 1 个项目为 `status: "wip"` |
 | 🌑 待点亮（`dark`） | `projects` 为空列表 `[]` |
 
-在 `data/cards.json` 中找到目标卡（若不存在先按「2. 新增一张国产卡」添加），向 `projects` 追加一项：
+在 **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)** 的 `cards/<card-id>.json` 中找到目标卡（若不存在先按「2. 新增一张国产卡」添加），向 `projects` 追加一项：
 
 ```json
 {
@@ -74,7 +74,7 @@ CNGPU Infra 是一个面向国产 GPU / AI 加速卡的独立开源 Infra 社区
 
 ### 2. 新增一张国产卡（`cards[]`）
 
-星图上还没有你要适配的国产 GPU / NPU / AI 加速卡时，可直接提 PR 在 `data/cards.json` 的 `cards` 数组中按厂商分组新增一项，或先开一个 [「提议新增一张卡」Issue](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml)：
+星图上还没有你要适配的国产 GPU / NPU / AI 加速卡时，可直接向 **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)** 提 PR 新增 `cards/<card-id>.json` 并将 `<card-id>` 追加到 `cards/index.json`，或先开一个 [「点亮一张卡 / 提议新增」Issue](https://github.com/cngpu/cngpu-data/issues/new/choose)：
 
 ```json
 {
@@ -136,25 +136,26 @@ CNGPU Infra 是一个面向国产 GPU / AI 加速卡的独立开源 Infra 社区
 
 ### 方式 A：先认领再适配（推荐给准备点亮暗卡的开发者）
 
-1. **开认领 Issue**：前往 [「认领适配一张卡」](https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml) 说明目标卡、硬件/软件环境和计划方向，避免重复造轮子。
+1. **开认领 Issue**：前往 [`cngpu/cngpu-data` Issues](https://github.com/cngpu/cngpu-data/issues/new/choose) 说明目标卡、硬件/软件环境和计划方向，避免重复造轮子。
 2. **开发与实测**：参考 [s5000-infra](https://github.com/cngpu/s5000-infra) 的结构推进（环境体检 → 补缺失算子 → 框架补丁 → 真机基准），公开代码与复现脚本。
-3. **提交 PR 登记**：按下方「方式 B」修改 `data/cards.json`（可选同步加入 `data/contributors.json`）并提交 PR。
+3. **提交 PR 登记**：按下方「方式 B」向 **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)** 提交 PR（编辑 `cards/<card-id>.json`）；如需加入网站贡献者页，可单独在本仓编辑 `data/contributors.json`。
 
-### 方式 B：直接提交 Pull Request（登记项目 / 新增卡 / 补上游 / 更新贡献者）
+### 方式 B：直接提交 Pull Request
 
-1. **Fork 并创建分支**：从 `main` 切出语义化分支（如 `feat/add-mlu590-vllm`、`feat/add-card-xxx`）。
-2. **仅修改数据源文件**：编辑 `data/cards.json` 和/或 `data/contributors.json`。
-   - **无需手动编辑** `cards/`、`sitemap.xml`、`llms.txt`、`llms-full.txt` 或 `index.html` / `contributors.html` 中的自动生成区块——合入 `main` 后 `sync-seo.yml` 工作流会自动重新生成并同步。
-3. **本地校验（提交前必跑）**：
+- **卡片 / 项目 / 上游 / Errata / 能力 / Baseline（请提在 `cngpu/cngpu-data`）**：
+  1. Fork [`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data) 并切出分支（如 `feat/add-mlu590-vllm`）。
+  2. 编辑 `cards/<card-id>.json`（新增卡片时同时更新 `cards/index.json`）。
+  3. 本地运行 `python3 scripts/validate.py`，确认输出 `OK` 后发起 PR。维护者（`@spyzss`）按 [`spec/LIGHTING-RUBRIC.md`](https://github.com/cngpu/cngpu-data/blob/main/spec/LIGHTING-RUBRIC.md) 审核合入后，站点会自动同步更新。
+- **仅改网站贡献者名录（`data/contributors.json`）或前端/SEO 模板（提在本仓 `cngpu/cngpu.github.io`）**：
+  1. **严禁手改 `data/cards.json`**（它是从 `cngpu/cngpu-data` 自动生成的构建产物，手改会被 CI 拦下且会被后续同步覆盖）。
+  2. 本地运行校验：
 
 ```bash
-python3 scripts/validate_cards.py data/cards.json   # 校验 cards.json 全部规则
 python3 -m json.tool data/contributors.json >/dev/null  # 校验 contributors.json 语法
-python3 scripts/build_site.py --check-build         # 试构建静态卡片页、sitemap 与 llms.txt
+python3 scripts/build_site.py --check-build             # 试构建静态卡片页、sitemap 与 llms.txt
 ```
 
-4. **发起 PR 并填写模板**：按 `.github/pull_request_template.md` 填清卡型号、项目定位、自查清单与真机复现数据。
-5. **CI 校验与维护者审核**：PR 会自动运行 `.github/workflows/validate.yml`；维护者（`@spyzss`）核对开源协议、上手文档与实测数据后合入 `main`，站点和静态 SEO/Agent 产物随即自动更新。
+  3. 发起 PR 并填写 `.github/pull_request_template.md`；合入 `main` 后 `sync-seo.yml` 会自动同步静态页面与 `llms*.txt`。
 
 ---
 

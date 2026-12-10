@@ -9,7 +9,7 @@ Snapshot (2026-12-09): **10 lit cards** out of **26 tracked cards** across **10 
 ## Machine-Readable Endpoints
 
 - [Full Markdown Knowledge Base](https://cngpu.org/llms-full.txt): Single-file export of all 26 cards, verified benchmarks, upstream repos, and contributors
-- [Cards JSON Dataset](https://cngpu.org/data/cards.json): Canonical source of truth for all GPUs, projects, frameworks, and highlights
+- [Cards JSON Mirror](https://cngpu.org/data/cards.json): Generated JSON mirror synced from canonical https://github.com/cngpu/cngpu-data
 - [Contributors JSON Dataset](https://cngpu.org/data/contributors.json): Organizers, ecosystem organizations, individual contributors, and sponsors
 - [XML Sitemap](https://cngpu.org/sitemap.xml): Canonical HTML URLs for all pages and cards
 
@@ -49,12 +49,12 @@ Snapshot (2026-12-09): **10 lit cards** out of **26 tracked cards** across **10 
 
 - [Homepage & Constellation](https://cngpu.org/): Interactive domestic GPU constellation with search and status filters
 - [Organizers & Contributors](https://cngpu.org/contributors.html): Organizers (spyzss, Yijie Xu), ecosystem organizations (DeepSeek, vLLM, Triton, TileLang, LMCache, 摩尔线程 Moore Threads, 华为昇腾 Ascend, 平头哥 T-Head), individual contributors, and sponsors
-- [Contributing & Lighting Criteria](https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md): All 5 entry types (cards, projects, upstream, contributors, site), lighting bar, and PR submission workflow
+- [Contributing & Lighting Criteria](https://github.com/cngpu/cngpu-data/blob/main/README.md): All 5 entry types (cards, projects, upstream, contributors, site), lighting bar, and PR submission workflow
 - [Agent Guide (AGENTS.md)](https://github.com/cngpu/cngpu.github.io/blob/main/AGENTS.md): Source-of-truth boundaries, conventions, and verification commands for AI coding agents
 - [Agent Contribution Skill](https://github.com/cngpu/cngpu.github.io/blob/main/.agents/skills/cngpu-contribute/SKILL.md): Step-by-step skill and JSON schemas (`ENTRY-SCHEMAS.md`) for adding cards, projects, upstream repos, or contributors via PR
 - [Agent PR Review & Lighting Audit Skill](https://github.com/cngpu/cngpu.github.io/blob/main/.agents/skills/cngpu-review/SKILL.md): Maintainer review workflow and `verified` lighting rubric (`LIGHTING-RUBRIC.md`) for auditing PRs
-- [Claim a Card](https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml): Open an issue to claim an unlit GPU/NPU
-- [Propose a New Card](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml): Request adding a domestic accelerator model to the constellation
+- [Claim a Card](https://github.com/cngpu/cngpu-data/issues/new/choose): Open an issue to claim an unlit GPU/NPU
+- [Propose a New Card](https://github.com/cngpu/cngpu-data/issues/new/choose): Request adding a domestic accelerator model to the constellation
 
 ## Optional
 

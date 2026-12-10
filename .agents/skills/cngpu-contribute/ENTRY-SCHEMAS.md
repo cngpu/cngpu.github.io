@@ -1,8 +1,8 @@
 # CNGPU Infra Entry Schemas
 
-Disclosed reference for [`SKILL.md`](SKILL.md). Authoritative runtime validation lives in [`scripts/validate_cards.py`](../../../scripts/validate_cards.py).
+Disclosed reference for [`SKILL.md`](SKILL.md). Canonical card/project schemas and validation live in **[`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data)** (`spec/schemas/` & `scripts/validate.py`).
 
-## 1. New Card (`data/cards.json` → `cards[]`)
+## 1. New Card (`cngpu/cngpu-data` → `cards/<id>.json` + `cards/index.json`)
 
 ```json
 {
@@ -19,7 +19,7 @@ Disclosed reference for [`SKILL.md`](SKILL.md). Authoritative runtime validation
 - `id`: `^[a-z0-9]+(-[a-z0-9]+)*$`, unique across all cards. Becomes `/cards/<id>/`, `/cards/<id>/index.md`, and `/#<id>`.
 - Place adjacent to existing cards from the same `vendor`.
 
-## 2. Community Infra Project (`data/cards.json` → `cards[].projects[]`)
+## 2. Community Infra Project (`cngpu/cngpu-data` → `cards/<id>.json` `projects[]`)
 
 ```json
 {
@@ -49,7 +49,7 @@ Disclosed reference for [`SKILL.md`](SKILL.md). Authoritative runtime validation
 - `scope`: 1–10 items.
 - `links[]`: exact keys `{"label", "url"}`, `url` must start with `https://`.
 
-## 3. Official / Upstream Reference (`data/cards.json` → `cards[].upstream[]`)
+## 3. Official / Upstream Reference (`cngpu/cngpu-data` → `cards/<id>.json` `upstream[]`)
 
 ```json
 {

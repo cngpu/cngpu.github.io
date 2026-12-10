@@ -109,7 +109,10 @@ def main() -> int:
     if args.check:
         current = out_cards.read_text(encoding="utf-8") if out_cards.is_file() else ""
         if json.loads(current or "{}").get("cards") != bundle["cards"]:
-            print("::error::data/cards.json is out of sync with cngpu/cngpu-data. Run scripts/sync_from_cngpu_data.py.")
+            print(
+                "::error::data/cards.json 与上游 cngpu/cngpu-data 不一致！请勿在 cngpu.github.io 直接手改 data/cards.json，"
+                "卡片/项目改动请提交 PR 到 https://github.com/cngpu/cngpu-data（cards/<card-id>.json）。"
+            )
             return 1
         print(f"OK: data/cards.json matches {args.repo}@{commit[:7]} ({len(bundle['cards'])} cards).")
         return 0

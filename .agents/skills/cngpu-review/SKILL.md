@@ -11,7 +11,9 @@ When the PR introduces a new `status: "verified"` project or upgrades `wip → v
 
 Fetch or inspect the PR metadata, description, and full diff (`gh pr view <num>`, `gh pr diff <num>`, or local `git diff main...HEAD`). Classify every modified file into its branch:
 
-- **Data-only PR** (`data/cards.json`, `data/contributors.json`): confirm generated files (`cards/`, `sitemap.xml`, `llms*.txt`, `<!-- SEO:* -->` blocks) are untouched unless intentionally synced and passing `--check`.
+- **Hand-edited `data/cards.json` in `cngpu.github.io`** (NOT a sync PR matching `cngpu/cngpu-data@main`): immediately flag as a **Blocker** and redirect the contributor to open the PR in [`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data) (`cards/<id>.json`).
+- **Canonical data PR in `cngpu/cngpu-data`** (`cards/<id>.json`, `errata.json`, `capabilities.json`, `baselines/`): apply [`cngpu/cngpu-data/spec/LIGHTING-RUBRIC.md`](https://github.com/cngpu/cngpu-data/blob/main/spec/LIGHTING-RUBRIC.md) and confirm `python3 scripts/validate.py` passes.
+- **Contributor-only PR** (`data/contributors.json`): confirm generated files (`cards/`, `sitemap.xml`, `llms*.txt`, `<!-- SEO:* -->` blocks) are untouched unless intentionally synced and passing `--check`.
 - **Lighting claim** (`status: "verified"` added or upgraded from `wip`): trigger [`LIGHTING-RUBRIC.md`](LIGHTING-RUBRIC.md).
 - **New card / upstream / contributor entry**: confirm correct vendor grouping, unique `id`, unique normalized `repo`, and reference-only placement for `upstream[]`.
 - **Site, template, or generator PR** (`index.html`, `contributors.html`, `style.css`, `main.js`, `contributors.js`, `scripts/`): confirm zero-dependency rules, root-relative internal links, and synchronized generated artifacts.
@@ -23,6 +25,11 @@ Fetch or inspect the PR metadata, description, and full diff (`gh pr view <num>`
 Run all checks locally against the PR branch and capture exact exit codes:
 
 ```bash
+# In cngpu/cngpu-data:
+python3 scripts/validate.py
+
+# In cngpu/cngpu.github.io:
+python3 scripts/sync_from_cngpu_data.py --check   # when data/cards.json is modified
 python3 scripts/validate_cards.py data/cards.json
 python3 -m json.tool data/contributors.json >/dev/null
 python3 scripts/build_site.py --check-build

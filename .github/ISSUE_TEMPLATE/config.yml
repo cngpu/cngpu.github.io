@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: "📦 点亮一张卡 / 新增国产卡 / 报一条坑 → 请前往 cngpu/cngpu-data"
+    url: "https://github.com/cngpu/cngpu-data/issues/new/choose"
+    about: "所有卡片名录、项目点亮、Errata 与真机 Baseline 统一维护在 cngpu/cngpu-data"

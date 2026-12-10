@@ -1,6 +1,10 @@
 name: sync-seo
 
 on:
+  repository_dispatch:
+    types: [cngpu-data-updated]
+  schedule:
+    - cron: "0 2 * * *"
   push:
     branches: [main]
     paths:
@@ -35,9 +39,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 从 cngpu/cngpu-data 同步 data/cards.json（按需）
-        if: github.event_name == 'workflow_dispatch' && inputs.sync_data != false
-        run: python3 scripts/sync_from_cngpu_data.py --ref "${{ inputs.data_ref || 'main' }}"
+        with:
+          # Prefer CNGPU_SYNC_TOKEN (PAT/App token) so bot-opened PRs trigger required validate-cards CI
+          token: ${{ secrets.CNGPU_SYNC_TOKEN || github.token }}
+      - name: 从 cngpu/cngpu-data 同步 data/cards.json
+        if: >-
+          github.event_name == 'repository_dispatch' ||
+          github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && inputs.sync_data != false)
+        run: |
+          DATA_REF="${{ github.event.client_payload.ref || inputs.data_ref || 'main' }}"
+          python3 scripts/sync_from_cngpu_data.py --ref "$DATA_REF"
       - name: 校验数据并重新生成静态 SEO / llms 产物
         run: |
           python3 scripts/validate_cards.py data/cards.json
@@ -45,7 +57,7 @@ jobs:
           python3 scripts/build_site.py --check
       - name: 推送同步分支并创建 PR（兼容 main 分支保护）
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.CNGPU_SYNC_TOKEN || github.token }}
         run: |
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
             echo "No changes to sync."
@@ -56,13 +68,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add data/cards.json data/.cngpu-data-sync.json index.html contributors.html sitemap.xml llms.txt llms-full.txt cards/
-          git commit -m "chore(seo): sync static card pages, sitemap and llms.txt"
+          git commit -m "chore(seo): sync cards.json from cngpu-data and rebuild static SEO/llms"
           git push --force origin "HEAD:$BRANCH"
           if ! gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q .; then
             gh pr create \
               --base main \
               --head "$BRANCH" \
-              --title "chore(seo): sync static card pages, sitemap and llms.txt" \
-              --body "Auto-generated static SEO pages, \`sitemap.xml\`, and \`llms*.txt\` synced from \`main\`." \
+              --title "chore(seo): sync cards.json from cngpu-data and rebuild static SEO/llms" \
+              --body "Auto-generated from \`cngpu/cngpu-data\` via \`sync-seo.yml\`. Includes synced \`data/cards.json\`, static card pages, \`sitemap.xml\`, and \`llms*.txt\`." \
               || echo "Branch $BRANCH pushed. Open PR manually: https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1"
           fi

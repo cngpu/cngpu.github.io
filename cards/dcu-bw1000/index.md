@@ -12,7 +12,7 @@
 
 ## Verified / Community Infra Projects
 
-No verified community infra projects yet. Claim this card at https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml or submit a PR via https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md.
+No verified community infra projects yet. Claim this card at https://github.com/cngpu/cngpu-data/issues/new/choose or submit a PR via https://github.com/cngpu/cngpu-data/blob/main/README.md.
 
 ## Other 海光 (Hygon) Cards
 

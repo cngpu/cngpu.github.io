@@ -1,9 +1,9 @@
 (function () {
   "use strict";
 
-  var REPO = "https://github.com/cngpu/cngpu.github.io";
-  var CLAIM_URL = REPO + "/issues/new?template=claim-card.yml";
-  var SUBMIT_URL = REPO + "/blob/main/CONTRIBUTING.md";
+  var DATA_REPO = "https://github.com/cngpu/cngpu-data";
+  var CLAIM_URL = DATA_REPO + "/issues/new/choose";
+  var SUBMIT_URL = DATA_REPO + "/blob/main/README.md";
   var STATUS_TEXT = { ready: "已点亮", wip: "适配中", dark: "待点亮" };
   var order = { ready: 0, wip: 1, dark: 2 };
 

@@ -15,7 +15,8 @@ Zero-dependency static site for **CNGPU Infra** (国产卡开源 Infra 社区, C
 - **Hand-edit sources in this site repo**: `data/contributors.json`, `index.html` / `contributors.html` (outside `<!-- SEO:* -->` markers), `style.css`, `main.js`, `contributors.js`, `404.html`, `robots.txt`, `scripts/`.
 - **Generated artifacts** (produced strictly by `scripts/sync_from_cngpu_data.py` + `scripts/build_site.py`): `data/cards.json`, `data/.cngpu-data-sync.json`, `cards/<id>/index.html`, `cards/<id>/index.md`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, and every `<!-- SEO:*:START -->` … `<!-- SEO:*:END -->` block in `index.html` and `contributors.html`.
 - **PR scope split**:
-  - Data-only PRs (`data/cards.json` / `data/contributors.json`): edit only `data/*.json` and verify with `--check-build`; `.github/workflows/sync-seo.yml` automatically syncs generated static pages, `sitemap.xml`, and `llms*.txt` after merge to `main`.
+  - Card / project / upstream / errata / baseline PRs: open in [`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data) (`cards/<id>.json`). **Do not hand-edit `data/cards.json` in `cngpu.github.io`** — CI rejects out-of-sync hand edits to `data/cards.json`.
+  - Contributor-only PRs (`data/contributors.json`): edit only `data/contributors.json` and verify with `--check-build`; `.github/workflows/sync-seo.yml` automatically syncs generated static pages after merge to `main`.
   - Site, template, or generator PRs (`index.html`, `contributors.html`, `style.css`, `scripts/build_site.py`): run `python3 scripts/build_site.py` and commit the synchronized generated outputs so `--check` passes.
 
 ## Repository conventions
