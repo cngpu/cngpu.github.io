@@ -579,3 +579,4 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 
 ### Sponsors
 - **COCO Matrix** (算力与社区赞助): Robots for all, shaped by all — 感谢 COCO Matrix 对国产卡开源 Infra 社区的支持。 — https://www.ccmtrx.com/
+- **EvoPhys** (社区赞助): EvoPhys-World：以人为中心、场景级可控的 5D 世界模型，面向世界孪生、物理交互与具身智能——感谢 EvoPhys 对国产卡开源 Infra 社区的支持。 — https://evophys.com/
