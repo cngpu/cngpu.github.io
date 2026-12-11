@@ -554,7 +554,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - URL: https://cngpu.org/cards/thead-hanguang800/ (Markdown: https://cngpu.org/cards/thead-hanguang800/index.md)
 - Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
 
-## Organizers, Contributors, Ecosystem & Sponsors
+## Organizers, Contributors, Ecosystem & Partners
 
 ### Organizers
 - **spyzss** (组织者 · 发起人): 发起 CNGPU Infra 社区，维护 s5000-infra，持续做国产 GPU 算子与推理 / 训练全栈适配。 — https://ravenembodied-blog.chengpy23.workers.dev/
@@ -577,6 +577,6 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - **Hsch22** (MTT S5000 · cycles_musa / commx_musa / deepinfer_musa / specserve_musa) — https://github.com/Hsch22
 - **sibadaaa** (海光 DCU Z100 / Z100L · z100-vllm) — https://github.com/sibadaaa
 
-### Sponsors
-- **COCO Matrix** (算力与社区赞助): Robots for all, shaped by all — 感谢 COCO Matrix 对国产卡开源 Infra 社区的支持。 — https://www.ccmtrx.com/
-- **EvoPhys** (社区赞助): EvoPhys-World：以人为中心、场景级可控的 5D 世界模型，面向世界孪生、物理交互与具身智能——感谢 EvoPhys 对国产卡开源 Infra 社区的支持。 — https://evophys.com/
+### Co-building Partners (共建伙伴)
+- **COCO Matrix** (共建伙伴): Robots for all, shaped by all — 上海的具身智能公司，让机器人在示范、尝试和人的指导中边做边学。 — https://www.ccmtrx.com/
+- **EvoPhys** (共建伙伴): 来自北京大学，做以「人」为中心的 5D 世界模型 EvoPhys-World，把一张照片变成一个能走进去、伸手改变的世界。 — https://evophys.com/
