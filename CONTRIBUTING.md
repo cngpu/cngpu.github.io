@@ -110,7 +110,7 @@ CNGPU Infra 是一个面向国产 GPU / AI 加速卡的独立开源 Infra 社区
 
 ---
 
-### 4. 加入贡献者 / 生态组织 / 赞助商（`data/contributors.json`）
+### 4. 加入贡献者 / 生态组织 / 共建伙伴（`data/contributors.json`）
 
 当你向星图合入首个社区项目（或持续维护生态仓库）时，可以在同一 PR 或单独 PR 中更新 `data/contributors.json`：
 
@@ -127,7 +127,7 @@ CNGPU Infra 是一个面向国产 GPU / AI 加速卡的独立开源 Infra 社区
 ```
 
 - `organizations[]`（开源组织与生态项目）：包含 `name`、`kind`、`summary`、`url`、`avatar`、`tags`。
-- `sponsors[]`（算力与社区赞助商）：包含 `name`、`tagline`、`summary`、`url`、`avatar`、`linkLabel`（需维护者确认）。
+- `sponsors[]`（共建伙伴公司，页面显示为「共建伙伴」）：包含 `name`、`tagline`、`summary`、`url`、`avatar`、`linkLabel`（需维护者确认）。
 - **链接规范**：所有 `url` 与 `avatar` 必须使用 `https://`，保持干净永久链接，去除一次性追踪或时效参数（如 `xsec_token`、`apptime`、`share_id` 等）。
 
 ---

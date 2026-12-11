@@ -98,7 +98,7 @@ Disclosed reference for [`SKILL.md`](SKILL.md). Canonical card/project schemas a
 ```json
 {
   "name": "Sponsor Name",
-  "tagline": "算力与社区赞助",
+  "tagline": "共建伙伴",
   "summary": "简短致谢说明。",
   "url": "https://example.com/",
   "avatar": "https://example.com/logo.png",

@@ -3,7 +3,7 @@
 
 从 data/cards.json 与 data/contributors.json 生成：
   1. 预渲染 index.html（动态 meta 描述、JSON-LD、#stats、#field、#latest 最新动态）
-  2. 预渲染 contributors.html（JSON-LD、组织者/组织/个人/赞助商网格）
+  2. 预渲染 contributors.html（JSON-LD、组织者/组织/个人/共建伙伴网格）
      （以上页面与 404.html、卡片页里对 style.css / main.js / contributors.js / favicon.svg 的引用
        统一加 ?v=<内容哈希>，绕过 Cloudflare 对静态资源的长缓存）
   3. 26 张国产卡独立详情页 cards/<id>/index.html 与 Markdown 镜像 cards/<id>/index.md
@@ -478,7 +478,7 @@ def render_contributors_ld(contrib: dict, site_date: str) -> dict:
                 "@type": "CollectionPage",
                 "name": "组织者与贡献者 | CNGPU Infra",
                 "url": f"{SITE_URL}/contributors.html",
-                "description": "CNGPU Infra 社区组织者、个人贡献者、开源生态组织与赞助商名录。",
+                "description": "CNGPU Infra 社区组织者、个人贡献者、开源生态组织与共建伙伴名录。",
                 "dateModified": site_date,
                 "inLanguage": "zh-CN",
                 "mentions": mentions,
@@ -866,7 +866,7 @@ def render_llms_txt(cards: list[dict], contrib: dict, stats: dict, site_date: st
         "",
         f"- [Full Markdown Knowledge Base]({SITE_URL}/llms-full.txt): Single-file export of all {stats['total']} cards, verified benchmarks, upstream repos, and contributors",
         f"- [Cards JSON Mirror]({SITE_URL}/data/cards.json): Generated JSON mirror synced from canonical {DATA_REPO_URL}",
-        f"- [Contributors JSON Dataset]({SITE_URL}/data/contributors.json): Organizers, ecosystem organizations, individual contributors, and sponsors",
+        f"- [Contributors JSON Dataset]({SITE_URL}/data/contributors.json): Organizers, ecosystem organizations, individual contributors, and co-building partners",
         f"- [XML Sitemap]({SITE_URL}/sitemap.xml): Canonical HTML URLs for all pages and cards",
         "",
         "## Lit Cards (Verified Open-Source Infra)",
@@ -905,7 +905,7 @@ def render_llms_txt(cards: list[dict], contrib: dict, stats: dict, site_date: st
         "## Community & Governance",
         "",
         f"- [Homepage & Constellation]({SITE_URL}/): Interactive domestic GPU constellation with search and status filters",
-        f"- [Organizers & Contributors]({SITE_URL}/contributors.html): Organizers ({orgz}), ecosystem organizations ({orgs}), individual contributors, and sponsors",
+        f"- [Organizers & Contributors]({SITE_URL}/contributors.html): Organizers ({orgz}), ecosystem organizations ({orgs}), individual contributors, and co-building partners",
         f"- [Contributing & Lighting Criteria]({SUBMIT_URL}): All 5 entry types (cards, projects, upstream, contributors, site), lighting bar, and PR submission workflow",
         f"- [Agent Guide (AGENTS.md)]({REPO_URL}/blob/main/AGENTS.md): Source-of-truth boundaries, conventions, and verification commands for AI coding agents",
         f"- [Agent Contribution Skill]({REPO_URL}/blob/main/.agents/skills/cngpu-contribute/SKILL.md): Step-by-step skill and JSON schemas (`ENTRY-SCHEMAS.md`) for adding cards, projects, upstream repos, or contributors via PR",
@@ -996,7 +996,7 @@ def render_llms_full_txt(cards: list[dict], contrib: dict, stats: dict, site_dat
                 lines.append(f"  - **{u['name']}**{scope}: {u['summary']} ({u['repo']})")
         lines.append("")
 
-    lines.extend(["## Organizers, Contributors, Ecosystem & Sponsors", ""])
+    lines.extend(["## Organizers, Contributors, Ecosystem & Partners", ""])
     lines.append("### Organizers")
     for o in contrib.get("organizers") or []:
         lines.append(f"- **{o['name']}** ({o['role']}): {o['bio']} — {o['url']}")
@@ -1009,7 +1009,7 @@ def render_llms_full_txt(cards: list[dict], contrib: dict, stats: dict, site_dat
     for p in contrib.get("individuals") or []:
         lines.append(f"- **{p['name']}** ({p['role']}) — {p['url']}")
     lines.append("")
-    lines.append("### Sponsors")
+    lines.append("### Co-building Partners (共建伙伴)")
     for s in contrib.get("sponsors") or []:
         lines.append(f"- **{s['name']}** ({s.get('tagline', '')}): {s['summary']} — {s['url']}")
     lines.append("")
