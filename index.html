@@ -11,7 +11,7 @@
   <meta name="author" content="CNGPU" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cngpu.org/" />
-  <link rel="icon" href="/favicon.svg?v=59b7f4ff07" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.svg?v=f68eaa215f" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <meta name="theme-color" content="#07080d" />
@@ -303,16 +303,16 @@
   </script>
   <!-- SEO:LD:END -->
 
-  <link rel="stylesheet" href="/style.css?v=2a5fa96c36" />
+  <link rel="stylesheet" href="/style.css?v=1f6957f2ea" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="brand" href="#top" aria-label="CNGPU Infra 首页">
-      <img src="/favicon.svg?v=59b7f4ff07" alt="" width="26" height="26" />
-      <span>CNGPU<b>Infra</b></span>
+    <a class="brand" href="#top" aria-label="琥珀核 · CNGPU 首页">
+      <img src="/brand/symbol.svg" alt="" width="24" height="26" />
+      <span class="brand-name">琥珀核</span><span class="brand-sub">CNGPU</span>
     </a>
     <nav aria-label="主导航">
       <a href="#cards">国产卡星图</a>
@@ -327,7 +327,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">CNGPU Infra · 国产卡开源 Infra 社区</p>
+        <p class="eyebrow">琥珀核 · CNGPU 国产卡开源 Infra 社区</p>
         <h1>让每一张<span class="hl">国产卡</span>，<br />都有好用的开源 Infra。</h1>
         <p class="lead">
           国产卡的算力已经摆在那里，难的是软件：常用框架装不上、缺算子、跑不快。
@@ -344,90 +344,56 @@
       <figure class="hero-emblem" aria-hidden="true">
         <svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="emRing" gradientUnits="userSpaceOnUse" x1="250" y1="250" x2="774" y2="774">
-              <stop offset="0%" stop-color="#FCC04A" />
-              <stop offset="50%" stop-color="#EA7E2E" />
-              <stop offset="100%" stop-color="#C6482A" />
-            </linearGradient>
             <radialGradient id="emGlow">
-              <stop offset="0%" stop-color="#EA7E2E" stop-opacity="0.26" />
-              <stop offset="45%" stop-color="#EA7E2E" stop-opacity="0.07" />
-              <stop offset="100%" stop-color="#EA7E2E" stop-opacity="0" />
+              <stop offset="0%" stop-color="#CE5A22" stop-opacity="0.30" />
+              <stop offset="55%" stop-color="#CE5A22" stop-opacity="0.07" />
+              <stop offset="100%" stop-color="#CE5A22" stop-opacity="0" />
             </radialGradient>
-            <path id="emTextPath" d="M 280 22 a 258 258 0 1 1 0 516 a 258 258 0 1 1 0 -516" />
           </defs>
-          <circle cx="280" cy="280" r="240" fill="url(#emGlow)" />
-          <g class="em-spin">
-            <circle cx="280" cy="280" r="268" fill="none" stroke="#F0D8A2" stroke-opacity="0.14" />
-            <text font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="3" fill="#F0D8A2" fill-opacity="0.42">
-              <textPath href="#emTextPath">CNGPU INFRA · 国产卡开源星图 · REAL SILICON · OPEN CODE · ONE CARD AT A TIME · CNGPU INFRA · 国产卡开源星图 · REAL SILICON · OPEN CODE · ONE CARD AT A TIME ·</textPath>
-            </text>
-          </g>
-          <g class="em-ticks" fill="none" stroke="#F0D8A2">
-            <circle cx="280" cy="280" r="232" stroke-opacity="0.25" stroke-width="7" stroke-dasharray="1.2 19.046" />
-            <circle cx="280" cy="280" r="232" stroke-opacity="0.55" stroke-width="14" stroke-dasharray="2 58.738" />
-          </g>
-          <circle cx="280" cy="280" r="221" fill="none" stroke="#F0D8A2" stroke-opacity="0.18" />
-          <g font-family="'Noto Serif SC','Noto Serif CJK SC','Songti SC',serif" font-size="15" fill="#F0D8A2" fill-opacity="0.62" text-anchor="middle" dominant-baseline="central">
-            <text x="280" y="74">子</text>
-            <text x="280" y="486">午</text>
-            <text x="486" y="280">卯</text>
-            <text x="74" y="280">酉</text>
-          </g>
-          <g class="em-orbit">
-            <circle cx="280" cy="280" r="182" fill="none" stroke="#F0D8A2" stroke-opacity="0.18" stroke-dasharray="2 7" />
-            <g id="em-stars"></g>
-          </g>
-          <g class="em-core" transform="translate(24 24) scale(0.5)">
-            <g fill="none" stroke="url(#emRing)" stroke-width="88" stroke-linecap="round">
-              <path d="M 732.9 586.0 A 233.0 233.0 0 0 1 586.0 732.9" />
-              <path d="M 438.0 732.9 A 233.0 233.0 0 0 1 291.1 586.0" />
-              <path d="M 291.1 438.0 A 233.0 233.0 0 0 1 438.0 291.1" />
-              <path d="M 586.0 291.1 A 233.0 233.0 0 0 1 732.9 438.0" />
-            </g>
-            <g fill="#F0D8A2">
-              <rect x="503" y="188" width="18" height="202" rx="9" />
-              <rect x="503" y="634" width="18" height="202" rx="9" />
-              <rect x="188" y="503" width="202" height="18" rx="9" />
-              <rect x="634" y="503" width="202" height="18" rx="9" />
-              <rect x="436" y="436" width="152" height="152" rx="28" />
-            </g>
-            <rect x="464" y="464" width="96" height="96" rx="14" fill="#0B0A0D" />
-            <rect x="488" y="488" width="48" height="48" rx="10" fill="#F7F1E5" />
-          </g>
+          <circle cx="280" cy="280" r="252" fill="url(#emGlow)" />
+          <circle cx="280" cy="280" r="236" fill="none" stroke="#F6C75A" stroke-opacity="0.16" />
+          <circle cx="280" cy="280" r="206" fill="none" stroke="#F6C75A" stroke-opacity="0.08" stroke-dasharray="2 9" />
+          <g id="em-stars"></g>
+          <image class="em-logo" href="/brand/symbol.svg" x="123" y="97" width="314" height="340" />
         </svg>
       </figure>
       <p class="hero-vert" aria-hidden="true">一卡一卡　点亮国产算力<span class="seal">亮</span></p>
-      <a class="scroll-hint" href="#primer" aria-label="向下滚动"><span></span></a>
+      <a class="scroll-hint" href="#kit" aria-label="向下滚动"><span></span></a>
     </section>
 
-    <!-- PRIMER -->
-    <section class="primer" id="primer">
-      <div class="section-head">
-        <p class="eyebrow"><i class="no">壹</i>Start Here</p>
-        <h2>三个词，看懂这张星图</h2>
-        <p class="sub">不用懂 CUDA，也能看明白我们在做什么。</p>
+    <!-- KIT -->
+    <section class="kit" id="kit">
+      <div class="kit-copy">
+        <p class="eyebrow"><i class="no">壹</i>cngpu-kit</p>
+        <h2>拿到卡的第一天，<br />就能跑起来。</h2>
+        <p class="kit-lead">社区把踩过的坑和现成的轮子，收进了一个命令行。纯 Python、零依赖，交给你常用的 AI 编程助手也能直接用。</p>
+        <dl class="kit-points">
+          <div><dt>查轮子</dt><dd>想做某件事，这张卡上有哪些现成的算子和库，怎么装、怎么验证。</dd></div>
+          <div><dt>查坑、修坑</dt><dd>已知的驱动和编译器问题还在不在；在的话，直接给出能执行的修法。</dd></div>
+          <div><dt>守基线</dt><dd>改完之后，性能和精度有没有掉。每条命令都能输出 JSON。</dd></div>
+        </dl>
+        <a class="btn ghost" href="https://github.com/cngpu/cngpu-kit" target="_blank" rel="noopener">在 GitHub 查看 cngpu-kit ↗</a>
       </div>
-      <div class="terms">
-        <article class="term frame">
-          <span class="glyph" aria-hidden="true">卡</span>
-          <h3>国产卡<small>GPU / NPU</small></h3>
-          <p>中国厂商造的 GPU 和 AI 加速卡，比如摩尔线程、华为昇腾、海光、寒武纪。硬件已经能训练和推理大模型。</p>
-          <span class="hint">MUSA · CANN · DTK · Neuware …</span>
-        </article>
-        <article class="term frame">
-          <span class="glyph" aria-hidden="true">码</span>
-          <h3>开源 Infra<small>software stack</small></h3>
-          <p>让模型在卡上真正跑起来的那层软件：最底层的计算函数（算子）、推理框架、多卡通信、环境诊断工具。卡再强，这一层不通也白搭。</p>
-          <span class="hint">kernels → vLLM / SGLang → 多卡通信 → doctor</span>
-        </article>
-        <article class="term frame">
-          <span class="glyph" aria-hidden="true">亮</span>
-          <h3>点亮<small>status: verified</small></h3>
-          <p>一张卡上只要有一个开源项目在真卡上跑通、数据公开、并通过社区审核，它在星图上就会亮起来。</p>
-          <span class="hint">开源协议 ✓　复现步骤 ✓　真机数据 ✓</span>
-        </article>
-      </div>
+      <figure class="kit-shot" aria-label="cngpu-kit 在 MTT S5000 上的终端示例">
+        <div class="kit-term">
+          <div class="kit-bar"><span>~/cngpu-kit</span><span>MTT S5000 · MUSA 5.2.0</span></div>
+<pre><code><span class="p">$</span> pip install -e .
+<span class="c"># 纯 Python，零依赖</span>
+
+<span class="p">$</span> cngpu cap search "batch camera"
+<span class="o">s5000-batch-camera</span>   <span class="d">cngpu/s5000-sim-lab</span>   <span class="n">118,896 FPS</span>
+
+<span class="p">$</span> cngpu selftest
+<span class="d">21 条已知问题 · 14.6 s</span>
+<span class="o">present</span> <span class="n">9</span>   <span class="o">absent</span> <span class="n">0</span>   <span class="o">skipped</span> <span class="n">10</span>   <span class="o">inconclusive</span> <span class="n">2</span>
+
+<span class="p">$</span> cngpu fix show S5000-LLM-001
+<span class="o">env</span>  <span class="n">S5000_OPT_ENABLE=1</span>
+
+<span class="p">$</span> cngpu guard <span class="c"># 改完对照基线</span>
+<span class="cur"></span></code></pre>
+        </div>
+      </figure>
     </section>
 
     <!-- BUBBLES -->
@@ -449,32 +415,32 @@
       </div>
 
       <div class="field" id="field" role="group" aria-label="国产卡星图"><!-- SEO:FIELD:START -->
-        <a class="bubble dark in" href="/cards/thead-hanguang800/" aria-label="平头哥 含光 800：待点亮，查看详情" style="--size:116px;--dur:5.87s;--delay:-0.56s;--amp:-6.9px" data-status="dark" data-search="平头哥 t-head 含光 800 npu · 推理 待点亮"><span class="v">平头哥</span><span class="m">含光 800</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/kunlunxin-p800/" aria-label="昆仑芯 P800：待点亮，查看详情" style="--size:127px;--dur:6.84s;--delay:-2.01s;--amp:-9.4px" data-status="dark" data-search="昆仑芯 kunlunxin p800 xpu-p 待点亮"><span class="v">昆仑芯</span><span class="m">P800</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/enflame-t20/" aria-label="燧原 云燧 T20：待点亮，查看详情" style="--size:115px;--dur:5.73s;--delay:-0.34s;--amp:-6.6px" data-status="dark" data-search="燧原 enflame 云燧 t20 topsrider · gcu 待点亮"><span class="v">燧原</span><span class="m">云燧 T20</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/iluvatar-bi150/" aria-label="天数智芯 天垓 150：待点亮，查看详情" style="--size:153px;--dur:9.05s;--delay:-5.32s;--amp:-14.9px" data-status="dark" data-search="天数智芯 iluvatar corex 天垓 150 corex sdk 待点亮"><span class="v">天数智芯</span><span class="m">天垓 150</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/metax-n260/" aria-label="沐曦 曦思 N260：待点亮，查看详情" style="--size:117px;--dur:5.93s;--delay:-0.65s;--amp:-7.1px" data-status="dark" data-search="沐曦 metax 曦思 n260 mxmaca · 推理卡 待点亮"><span class="v">沐曦</span><span class="m">曦思 N260</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/dcu-k100/" aria-label="海光 DCU K100：待点亮，查看详情" style="--size:134px;--dur:7.45s;--delay:-2.93s;--amp:-10.9px" data-status="dark" data-search="海光 hygon dcu k100 dtk · 类 rocm 待点亮"><span class="v">海光</span><span class="m">DCU K100</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/mlu370/" aria-label="寒武纪 MLU370：待点亮，查看详情" style="--size:133px;--dur:7.31s;--delay:-2.71s;--amp:-10.5px" data-status="dark" data-search="寒武纪 cambricon mlu370 neuware · mluarch03 待点亮"><span class="v">寒武纪</span><span class="m">MLU370</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/ascend-910a/" aria-label="华为昇腾 Ascend 910A：待点亮，查看详情" style="--size:112px;--dur:5.53s;--delay:-0.05s;--amp:-6.1px" data-status="dark" data-search="华为昇腾 huawei ascend ascend 910a cann · atlas a1 待点亮 torch_npu 昇腾官方的 pytorch 适配插件（torchnpu），让 pytorch 直接调用昇腾 npu，是昇腾上 pytorch 生态的底座。 pytorch 后端"><span class="v">华为昇腾</span><span class="m">Ascend 910A</span><span class="tag">待点亮</span></a>
-        <a class="bubble ready in" href="/cards/thead-zhenwu-m890/" aria-label="平头哥 真武 M890：已点亮，查看详情" style="--dur:5.64s;--delay:-0.20s;--amp:-6.3px" data-status="ready" data-search="平头哥 t-head 真武 m890 sail · ppu_15 已点亮 vllm-sail vllm 社区维护的真武 ppu 硬件插件，已收进 vllm 官方组织，装上即可用 vllm 标准接口部署。 推理服务 量化 vllm vllm-project actlize cutlass 3.6.0 的 ppu 重制版，m890（ppu_15）与 810e 共用这套 gemm 模板。 算子模板 gemm pytorch-for-sail 真武 ppu 版 pytorch，与 810e 共用同一套 sail 软件栈。 pytorch 后端 sail-train-recipes (verl / slime) flytiger 生态公开的 8× m890 共置 megatron 训练 + sglang rollout grpo 配方（verl #29 / slime #22）。 rl 训练 miles-for-sail miles 强化学习框架的真武 sail 适配分支与上游 pr #4992。 rl roll 阿里开源 rl 框架，支持真武 ppu hggc 运行时与 sdk 2.2.0 适配。 rl mooncake (use_barex) 上游已合入 accl-barex 传输后端（#1045），配合 vllm-sail / sglang-for-sail 支撑跨节点 pd 分离。 kv cache pd 分离 gpuworks (ppu pd) 开源多卡/跨节点 pd 分离部署配方，包含 vllm/sglang 在 ppu 上的 mooncake roce 与同机 ipc 集成。 pd 分离 推理服务"><span class="v">平头哥</span><span class="m">真武 M890</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble ready in" href="/cards/dcu-z100l/" aria-label="海光 DCU Z100L：已点亮，查看详情" style="--dur:8.38s;--delay:-4.32s;--amp:-13.2px" data-status="ready" data-search="海光 hygon dcu z100l dtk · 类 rocm 已点亮 z100-vllm 专为海光 dcu z100/z100l（gfx906）优化的 llm 推理引擎：mtp 投机解码、full decode 图捕获、int8 kv 与前缀缓存。 推理加速 融合算子 投机解码 kv cache vllm pytorch sibadaaa"><span class="v">海光</span><span class="m">DCU Z100L</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble ready in" href="/cards/atlas-300i-duo/" aria-label="华为昇腾 Atlas 300I Duo：已点亮，查看详情" style="--dur:8.84s;--delay:-5.01s;--amp:-14.3px" data-status="ready" data-search="华为昇腾 huawei ascend atlas 300i duo cann · 推理卡 已点亮 vllm-ascend vllm 社区维护的昇腾硬件插件，也是 vllm 官方推荐的昇腾接入方式，装上插件后用 vllm 的标准接口部署。 推理服务 vllm vllm-project"><span class="v">华为昇腾</span><span class="m">Atlas 300I Duo</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble ready in" href="/cards/ascend-910c/" aria-label="华为昇腾 Ascend 910C：已点亮，查看详情" style="--dur:9.11s;--delay:-5.42s;--amp:-15.0px" data-status="ready" data-search="华为昇腾 huawei ascend ascend 910c cann · atlas a3 已点亮 vllm-ascend vllm 社区维护的昇腾硬件插件，也是 vllm 官方推荐的昇腾接入方式，装上插件后用 vllm 的标准接口部署。 推理服务 vllm vllm-project triton-ascend triton 语言与编译器的昇腾后端，vllm、sglang、flaggems 里的关键 triton 算子已完成适配。 内核 dsl triton triton-lang tilelang-ascend tilelang 的昇腾专用版本，用 python 写高性能昇腾内核，自带 flash attention / sparse flash attention 示例。 内核 dsl attention tilelang tile-ai lmcache-ascend lmcache 的昇腾插件，在昇腾上做 kv cache 卸载与复用，配合 vllm 使用。 kv cache lmcache vllm lmcache torch_npu 昇腾官方的 pytorch 适配插件（torchnpu），让 pytorch 直接调用昇腾 npu，是昇腾上 pytorch 生态的底座。 pytorch 后端"><span class="v">华为昇腾</span><span class="m">Ascend 910C</span><span class="tag">已点亮 · 4 个项目</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble ready in" href="/cards/mtt-s4000/" aria-label="摩尔线程 MTT S4000：已点亮，查看详情" style="--dur:7.72s;--delay:-3.32s;--amp:-11.5px" data-status="ready" data-search="摩尔线程 moore threads mtt s4000 musa · mp_22 · 48 gb 已点亮 s4000-infra 摩尔线程 mtt s4000（mp_22）全栈开源 infra：含 vllm 36.2× 修复、w4a16/w8a16 解码、128k int8 kv、投机解码验证、wan2.2 int8 dit、无 rt 核多卡路径追踪、多进程加固 ipc 通信、kv 卸载与 vmm 休眠。 推理加速 量化算子 集合通信 融合算子 kv cache 视频 dit 光线追踪 rl 微基准画像 诊断工具 vllm pytorch mccl lx6800 torch_musa pytorch 的 musa 后端，摩尔线程 gpu 上几乎所有上层框架都建在它之上。 pytorch 后端 torchada torch_musa 的 cuda 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 gpu 上。 cuda 兼容 vllm-musa vllm 的官方 musa 版本，附新模型镜像和部署配方。 推理服务 mutlass musa 版 cutlass：线性代数模板库，写自定义 gemm 类算子的基础。 算子模板 tilelang_musa tilelang 的 musa 深度适配版，改了编译流水线以面向 musa 工具链，用来写高性能内核。 内核 dsl mt-deepep deepep 的 musa 版本：moe 专家并行的高效通信库。 专家并行 mccl musa 多卡集合通信库（对应 nccl）：all-reduce、all-gather、reduce-scatter 等。 集合通信"><span class="v">摩尔线程</span><span class="m">MTT S4000</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble ready in" href="/cards/mtt-s5000/" aria-label="摩尔线程 MTT S5000：已点亮，查看详情" style="--dur:8.13s;--delay:-3.94s;--amp:-12.6px" data-status="ready" data-search="摩尔线程 moore threads mtt s5000 musa · mp_31 · 80 gb 已点亮 s5000-infra mtt s5000 的大模型推理 / rl / 训练全栈 infra：涵盖 vllm/sglang 推理加速、kv/ipc/vmm、纯 c++/llvm ir bf16 与 blockwise fp8 gemm、fa256 反向及块稀疏注意力算子。 推理加速 融合算子 kv cache 专家并行 rl 训练算子 诊断工具 gemm flashattention 稀疏注意力 vllm sglang mooncake mt-deepep veomni pytorch (torch_musa) mate spyzss joeyxuquant11 s5000-sim-lab mtt s5000 开源 gpu 机器人仿真与具身强化学习全栈（warp-musa → mujoco_warp → mjlab）：零 egl 批量视觉、8 卡 mccl rl、预构建 wheel 与无头 3d 可视化。 具身仿真 gpu 物理 强化学习 批量视觉 多卡通信 3d 可视化 warp mujoco warp mjlab rsl-rl viser blender cycles spyzss cycles_musa mtt s5000（mp_31，80 gib，musa 5.2.0）零修改运行官方 blender 4.5.3 lts / 5.1.x cycles gpu wavefront 路径追踪渲染栈：含非侵入 musa 核构建、libcuda 驱动垫片、零 spill smem bvh 栈与 12 项 mcc 5.2 修复。 仿真渲染 光线追踪 cuda 兼容 融合算子 编译器适配 多进程并发 blender 4.5.3 lts blender 5.1.x cycles hsch22 commx_musa mtt s5000（mp_31，60 mps，80 gib，musa 5.2+ / mccl 2.30.4）多机通信运行时：涵盖 mt2 融合 tp/sp、零 mp copy engine 重叠、&gt;2 gib zero-3 多轨环形、gdaki gin rdma、驱动级指针护栏与看门狗治理。 集合通信 多机扩展 通信融合 计算通信重叠 rdma 专家并行 容错诊断 pytorch (torch_musa) mccl zero-3 / fsdp hsch22 deepinfer_musa mtt s5000（mp_31，60 mps，80 gib）通用 mxfp4 tce moe 与 mooncake pd 分离推理框架：无损 e8m0 因子分解、mp31 fp4×fp8 mubin、musa_userq=auto 死锁护栏与冻结评测，旗舰实测 deepseek-v4.1-flash。 推理加速 mxfp4 / fp8 moe 算子 pd 分离 前缀缓存 投机采样 基准评测 sglang mate mooncake pytorch (torch_musa) hsch22 specserve_musa mtt s5000（mp_31，60 mps，80 gib）多机万亿 moe 与投机采样加速库：自适应 16 卡 tp-ar、mp31 原生 c++ wmma 路由/fp64 rope 融合核、fa3 隔离护栏与 o_direct 三池 nvme 缓存，实测 ergo 1.1t。 推理加速 集合通信 融合算子 投机采样 kv cache nvme 卸载 混合注意力 sglang mate mccl pytorch (torch_musa) hsch22 cngpu-kit 面向 ai agent 的国产 gpu 统一 cli + skill.md 底座（零外部依赖纯 python，mtt s5000 为首个完整卡包）：整合 19 项可复用轮子发现（cap）、21 条已知坑可执行 4 态矩阵（selftest）与修复（fix），支持 s5000_opt 委托与 cngpu.yaml 聚合。 agent 工具链 能力发现 诊断工具 回归矩阵 性能剖析 elf 审计 基准评测 知识库 musa pytorch (torch_musa) vllm sglang warp blender cycles mccl spyzss torch_musa pytorch 的 musa 后端，摩尔线程 gpu 上几乎所有上层框架都建在它之上。 pytorch 后端 torchada torch_musa 的 cuda 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 gpu 上。 cuda 兼容 vllm-musa vllm 的官方 musa 版本，附新模型镜像和部署配方。 推理服务 sglang sglang 上游推理引擎（含 musa 后端支持），提供 radixattention 前缀缓存与 hicache 分层卸载。 推理服务 mate musa ai tensor engine：面向 s5000 的 attention / gemm 算子库，兼容 flash_attn_3、flash_mla、deep-gemm、flashinfer 等接口。 attention gemm mutlass musa 版 cutlass：线性代数模板库，写自定义 gemm 类算子的基础。 算子模板 triton_musa triton 编译器与语言的官方 musa 后端，把 python 编写的 triton 内核编译到摩尔线程 gpu。 内核 dsl tilelang_musa tilelang 的 musa 深度适配版，改了编译流水线以面向 musa 工具链，用来写高性能内核。 内核 dsl mt-deepep deepep 的 musa 版本：moe 专家并行的高效通信库。 专家并行 mccl musa 多卡集合通信库（对应 nccl）：all-reduce、all-gather、reduce-scatter 等。 集合通信 mtucx ucx 的官方 musa 后端：支持 musa_copy / musa_ipc 传输与 musa 5.3 cross-os fabric vmm 点对点内存通信。 点对点通信 rdma mixl nixl 的官方 musa 后端：基于 mtucx 面向 pd 分离推理与异构存储的 kv cache 点对点传输引擎。 kv cache 传输 pd 分离 mt-transformerengine 基于 transformerengine 与 torch_musa 的训练加速库，提供 deepseek-v3 同款 fp8 block-scaling 训练方案。 fp8 训练 megatron-musa-titan 基于 megatron-lm 的万卡级 1t+ 参数预训练与 rl 训练 infra，rl 用 sglang 做 rollout。 大规模训练 rl"><span class="v">摩尔线程</span><span class="m">MTT S5000</span><span class="tag">已点亮 · 7 个项目</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble ready in" href="/cards/ascend-910b/" aria-label="华为昇腾 Ascend 910B：已点亮，查看详情" style="--dur:8.24s;--delay:-4.10s;--amp:-12.8px" data-status="ready" data-search="华为昇腾 huawei ascend ascend 910b cann · atlas a2 已点亮 vllm-ascend vllm 社区维护的昇腾硬件插件，也是 vllm 官方推荐的昇腾接入方式，装上插件后用 vllm 的标准接口部署。 推理服务 vllm vllm-project triton-ascend triton 语言与编译器的昇腾后端，vllm、sglang、flaggems 里的关键 triton 算子已完成适配。 内核 dsl triton triton-lang tilelang-ascend tilelang 的昇腾专用版本，用 python 写高性能昇腾内核，自带 flash attention / sparse flash attention 示例。 内核 dsl attention tilelang tile-ai lmcache-ascend lmcache 的昇腾插件，在昇腾上做 kv cache 卸载与复用，配合 vllm 使用。 kv cache lmcache vllm lmcache torch_npu 昇腾官方的 pytorch 适配插件（torchnpu），让 pytorch 直接调用昇腾 npu，是昇腾上 pytorch 生态的底座。 pytorch 后端"><span class="v">华为昇腾</span><span class="m">Ascend 910B</span><span class="tag">已点亮 · 4 个项目</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble ready in" href="/cards/ascend-950/" aria-label="华为昇腾 Ascend 950：已点亮，查看详情" style="--dur:9.28s;--delay:-5.68s;--amp:-15.5px" data-status="ready" data-search="华为昇腾 huawei ascend ascend 950 cann · 950pr / 950dt 已点亮 deepinfer 支撑 deepseek 线上服务的推理框架开源版，2026-12 起放出昇腾 950 的生产推理路径，当前支持 deepseek-v4.1-flash 离线推理。 推理框架 专家并行 确定性推理 cann 9.3 deepseek-ai flashmla deepseek 的注意力算子库，支撑 v4.1 在 nvidia 与昇腾上的推理；昇腾 950 上提供稀疏 prefill / decode 和融合 norm+rope+attention 算子。 attention 稀疏注意力  deepseek-ai deepgemm-ascend deepgemm 的昇腾版，api 与包名完全兼容，支持 bf16 / fp8 / fp4 gemm、mqa logits 和 megamoe。 gemm moe  deepseek-ai tilekernels deepseek 用 tilelang 写的算子库，2026-09 起带昇腾后端，运行时自动选择，需要 ascend 950 + cann 9.3。 融合算子 tilelang deepseek-ai deepselect deepseek 稀疏注意力（dsa）与采样器用的高性能 topk 算子，同时支持 cuda 和昇腾。 topk 采样  deepseek-ai vllm-ascend vllm 社区维护的昇腾硬件插件，也是 vllm 官方推荐的昇腾接入方式，装上插件后用 vllm 的标准接口部署。 推理服务 vllm vllm-project triton-ascend triton 语言与编译器的昇腾后端，vllm、sglang、flaggems 里的关键 triton 算子已完成适配。 内核 dsl triton triton-lang lmcache-ascend lmcache 的昇腾插件，在昇腾上做 kv cache 卸载与复用，配合 vllm 使用。 kv cache lmcache vllm lmcache torch_npu 昇腾官方的 pytorch 适配插件（torchnpu），让 pytorch 直接调用昇腾 npu，是昇腾上 pytorch 生态的底座。 pytorch 后端"><span class="v">华为昇腾</span><span class="m">Ascend 950</span><span class="tag">已点亮 · 8 个项目</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble ready in" href="/cards/dcu-z100/" aria-label="海光 DCU Z100：已点亮，查看详情" style="--dur:7.84s;--delay:-3.51s;--amp:-11.9px" data-status="ready" data-search="海光 hygon dcu z100 dtk · 类 rocm 已点亮 z100-vllm 专为海光 dcu z100/z100l（gfx906）优化的 llm 推理引擎：mtp 投机解码、full decode 图捕获、int8 kv 与前缀缓存。 推理加速 融合算子 投机解码 kv cache vllm pytorch sibadaaa"><span class="v">海光</span><span class="m">DCU Z100</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble ready in" href="/cards/thead-zhenwu-810e/" aria-label="平头哥 真武 810E：已点亮，查看详情" style="--dur:6.53s;--delay:-1.55s;--amp:-8.6px" data-status="ready" data-search="平头哥 t-head 真武 810e sail · ppu_10 · 98 gb 已点亮 zw810e-infra 面向真武 810e（ppu_10）补齐官方生态之外的七大能力：lmcache kv 卸载、veomni/wan2.2 多模态训练核、w4a16/确定性、mooncake tent barex、multi-lora、profile/audit 与 dit w8a8 int8 推理。 kv cache 训练算子 量化 通信 multi-lora 诊断工具 视频推理 lmcache veomni wan2.2 vllm mooncake pytorch spyzss vllm-sail vllm 社区维护的真武 ppu 硬件插件，已收进 vllm 官方组织，装上即可用 vllm 标准接口部署。 推理服务 量化 vllm vllm-project pytorch-for-sail 真武 ppu 版 pytorch。设备接口仍放在 torch.cuda 命名空间下，用 sailify 转换设备代码再由 hgcc 编译。 pytorch 后端 sglang-for-sail sglang 的真武 ppu 分支，带 ppu 专用算子和调好参数的 moe 路径。 推理服务 triton-for-sail triton 语言与编译器的 ppu 后端，tl.dot 编译到 ppu 的 mma 指令，支持 fp16 / fp8。 内核 dsl tilelang-for-sail tilelang 的 ppu 版本，用 python 写高性能 ppu 内核。 内核 dsl sailify 把 cuda 源码自动翻译成 ppu 的 hggc 代码，一条命令转换整个项目，是 sail 做 cuda 兼容的关键工具。 cuda 兼容 actlize nvidia cutlass 3.6.0 的 ppu 重制版，覆盖 810e 与 m890 两种架构，支持 fp16 / bf16 / tf32 / int8 张量运算。 算子模板 gemm deepgemm-for-sail deepseek deepgemm 的 ppu 移植版，矩阵乘算子库。 gemm flashmla-for-sail deepseek flashmla 的 ppu 移植版，多头潜在注意力算子。 attention flash-attention-for-sail flashattention 的 ppu 移植版。 attention pccl ppu 集合通信库（对应 nccl），支持 pcie、icnlink、icnswitch 互联和 rdma / tcp 网络。 集合通信 moonep-for-sail moonep 的 ppu 版：用动态冗余专家把 moe 各 rank 的 token 负载做到完全均衡，集成 pccl。 专家并行 qlean-for-sail 模型权重量化与格式转换工具，bf16 / fp8 / mxfp4 / int4 可互转，目标格式含 int8 w8a8、fp8 和 mxfp4。 量化 sailbandwidth 真武 ppu 的带宽测量工具。 诊断工具 hggc-samples ppu 的 hggc 编程示例，上手写自定义算子从这里开始。 上手示例 mooncake (use_barex) 上游已合入 accl-barex 传输后端（#1045），阿里云文档与 flitai-io/gpuworks 均已公开 810e mooncake + barex pd 分离方案。 kv cache pd 分离 roll 阿里开源 rl 框架，已合入 ppu hggc 运行时与 sdk 2.2.0 适配（#172/#489/#518）；另有 flytiger-eco 公开 verl/slime/miles 的 sail 适配。 rl"><span class="v">平头哥</span><span class="m">真武 810E</span><span class="tag">已点亮 · 2 个项目</span><span class="go">点击查看 infra →</span></a>
-        <a class="bubble dark in" href="/cards/mtt-s80/" aria-label="摩尔线程 MTT S80：待点亮，查看详情" style="--size:115px;--dur:5.72s;--delay:-0.33s;--amp:-6.6px" data-status="dark" data-search="摩尔线程 moore threads mtt s80 musa · 消费级 待点亮"><span class="v">摩尔线程</span><span class="m">MTT S80</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/mlu590/" aria-label="寒武纪 MLU590：待点亮，查看详情" style="--size:143px;--dur:8.17s;--delay:-4.01s;--amp:-12.7px" data-status="dark" data-search="寒武纪 cambricon mlu590 neuware · mluarch 待点亮"><span class="v">寒武纪</span><span class="m">MLU590</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/dcu-bw1000/" aria-label="海光 DCU BW1000：待点亮，查看详情" style="--size:120px;--dur:6.15s;--delay:-0.98s;--amp:-7.6px" data-status="dark" data-search="海光 hygon dcu bw1000 dtk · 类 rocm 待点亮"><span class="v">海光</span><span class="m">DCU BW1000</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/metax-c500/" aria-label="沐曦 曦云 C500：待点亮，查看详情" style="--size:116px;--dur:5.88s;--delay:-0.57s;--amp:-7.0px" data-status="dark" data-search="沐曦 metax 曦云 c500 mxmaca 待点亮"><span class="v">沐曦</span><span class="m">曦云 C500</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/biren-br100/" aria-label="壁仞 BR100：待点亮，查看详情" style="--size:137px;--dur:7.72s;--delay:-3.32s;--amp:-11.5px" data-status="dark" data-search="壁仞 biren br100 birensupa 待点亮"><span class="v">壁仞</span><span class="m">BR100</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/iluvatar-mr100/" aria-label="天数智芯 智铠 100：待点亮，查看详情" style="--size:150px;--dur:8.77s;--delay:-4.90s;--amp:-14.2px" data-status="dark" data-search="天数智芯 iluvatar corex 智铠 100 corex sdk · 推理卡 待点亮"><span class="v">天数智芯</span><span class="m">智铠 100</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/enflame-i20/" aria-label="燧原 云燧 i20：待点亮，查看详情" style="--size:123px;--dur:6.43s;--delay:-1.39s;--amp:-8.3px" data-status="dark" data-search="燧原 enflame 云燧 i20 topsrider · 推理卡 待点亮"><span class="v">燧原</span><span class="m">云燧 i20</span><span class="tag">待点亮</span></a>
-        <a class="bubble dark in" href="/cards/kunlunxin-r200/" aria-label="昆仑芯 R200：待点亮，查看详情" style="--size:151px;--dur:8.88s;--delay:-5.07s;--amp:-14.5px" data-status="dark" data-search="昆仑芯 kunlunxin r200 xpu-r 待点亮"><span class="v">昆仑芯</span><span class="m">R200</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/thead-hanguang800/" aria-label="平头哥 含光 800：待点亮，查看详情" style="--size:116px" data-status="dark" data-search="平头哥 t-head 含光 800 npu · 推理 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">平头哥</span><span class="m">含光 800</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/kunlunxin-p800/" aria-label="昆仑芯 P800：待点亮，查看详情" style="--size:127px" data-status="dark" data-search="昆仑芯 kunlunxin p800 xpu-p 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">昆仑芯</span><span class="m">P800</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/enflame-t20/" aria-label="燧原 云燧 T20：待点亮，查看详情" style="--size:115px" data-status="dark" data-search="燧原 enflame 云燧 t20 topsrider · gcu 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">燧原</span><span class="m">云燧 T20</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/iluvatar-bi150/" aria-label="天数智芯 天垓 150：待点亮，查看详情" style="--size:153px" data-status="dark" data-search="天数智芯 iluvatar corex 天垓 150 corex sdk 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">天数智芯</span><span class="m">天垓 150</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/metax-n260/" aria-label="沐曦 曦思 N260：待点亮，查看详情" style="--size:117px" data-status="dark" data-search="沐曦 metax 曦思 n260 mxmaca · 推理卡 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">沐曦</span><span class="m">曦思 N260</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/dcu-k100/" aria-label="海光 DCU K100：待点亮，查看详情" style="--size:134px" data-status="dark" data-search="海光 hygon dcu k100 dtk · 类 rocm 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">海光</span><span class="m">DCU K100</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/mlu370/" aria-label="寒武纪 MLU370：待点亮，查看详情" style="--size:133px" data-status="dark" data-search="寒武纪 cambricon mlu370 neuware · mluarch03 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">寒武纪</span><span class="m">MLU370</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/ascend-910a/" aria-label="华为昇腾 Ascend 910A：待点亮，查看详情" style="--size:112px" data-status="dark" data-search="华为昇腾 huawei ascend ascend 910a cann · atlas a1 待点亮 torch_npu 昇腾官方的 pytorch 适配插件（torchnpu），让 pytorch 直接调用昇腾 npu，是昇腾上 pytorch 生态的底座。 pytorch 后端"><i class="spark" aria-hidden="true"></i><span class="v">华为昇腾</span><span class="m">Ascend 910A</span><span class="tag">待点亮</span></a>
+        <a class="bubble ready" href="/cards/thead-zhenwu-m890/" aria-label="平头哥 真武 M890：已点亮，查看详情" style="" data-status="ready" data-search="平头哥 t-head 真武 m890 sail · ppu_15 已点亮 vllm-sail vllm 社区维护的真武 ppu 硬件插件，已收进 vllm 官方组织，装上即可用 vllm 标准接口部署。 推理服务 量化 vllm vllm-project actlize cutlass 3.6.0 的 ppu 重制版，m890（ppu_15）与 810e 共用这套 gemm 模板。 算子模板 gemm pytorch-for-sail 真武 ppu 版 pytorch，与 810e 共用同一套 sail 软件栈。 pytorch 后端 sail-train-recipes (verl / slime) flytiger 生态公开的 8× m890 共置 megatron 训练 + sglang rollout grpo 配方（verl #29 / slime #22）。 rl 训练 miles-for-sail miles 强化学习框架的真武 sail 适配分支与上游 pr #4992。 rl roll 阿里开源 rl 框架，支持真武 ppu hggc 运行时与 sdk 2.2.0 适配。 rl mooncake (use_barex) 上游已合入 accl-barex 传输后端（#1045），配合 vllm-sail / sglang-for-sail 支撑跨节点 pd 分离。 kv cache pd 分离 gpuworks (ppu pd) 开源多卡/跨节点 pd 分离部署配方，包含 vllm/sglang 在 ppu 上的 mooncake roce 与同机 ipc 集成。 pd 分离 推理服务"><i class="spark" aria-hidden="true"></i><span class="v">平头哥</span><span class="m">真武 M890</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble ready" href="/cards/dcu-z100l/" aria-label="海光 DCU Z100L：已点亮，查看详情" style="" data-status="ready" data-search="海光 hygon dcu z100l dtk · 类 rocm 已点亮 z100-vllm 专为海光 dcu z100/z100l（gfx906）优化的 llm 推理引擎：mtp 投机解码、full decode 图捕获、int8 kv 与前缀缓存。 推理加速 融合算子 投机解码 kv cache vllm pytorch sibadaaa"><i class="spark" aria-hidden="true"></i><span class="v">海光</span><span class="m">DCU Z100L</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble ready" href="/cards/atlas-300i-duo/" aria-label="华为昇腾 Atlas 300I Duo：已点亮，查看详情" style="" data-status="ready" data-search="华为昇腾 huawei ascend atlas 300i duo cann · 推理卡 已点亮 vllm-ascend vllm 社区维护的昇腾硬件插件，也是 vllm 官方推荐的昇腾接入方式，装上插件后用 vllm 的标准接口部署。 推理服务 vllm vllm-project"><i class="spark" aria-hidden="true"></i><span class="v">华为昇腾</span><span class="m">Atlas 300I Duo</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble ready" href="/cards/ascend-910c/" aria-label="华为昇腾 Ascend 910C：已点亮，查看详情" style="" data-status="ready" data-search="华为昇腾 huawei ascend ascend 910c cann · atlas a3 已点亮 vllm-ascend vllm 社区维护的昇腾硬件插件，也是 vllm 官方推荐的昇腾接入方式，装上插件后用 vllm 的标准接口部署。 推理服务 vllm vllm-project triton-ascend triton 语言与编译器的昇腾后端，vllm、sglang、flaggems 里的关键 triton 算子已完成适配。 内核 dsl triton triton-lang tilelang-ascend tilelang 的昇腾专用版本，用 python 写高性能昇腾内核，自带 flash attention / sparse flash attention 示例。 内核 dsl attention tilelang tile-ai lmcache-ascend lmcache 的昇腾插件，在昇腾上做 kv cache 卸载与复用，配合 vllm 使用。 kv cache lmcache vllm lmcache torch_npu 昇腾官方的 pytorch 适配插件（torchnpu），让 pytorch 直接调用昇腾 npu，是昇腾上 pytorch 生态的底座。 pytorch 后端"><i class="spark" aria-hidden="true"></i><span class="v">华为昇腾</span><span class="m">Ascend 910C</span><span class="tag">已点亮 · 4 个项目</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble ready" href="/cards/mtt-s4000/" aria-label="摩尔线程 MTT S4000：已点亮，查看详情" style="" data-status="ready" data-search="摩尔线程 moore threads mtt s4000 musa · mp_22 · 48 gb 已点亮 s4000-infra 摩尔线程 mtt s4000（mp_22）全栈开源 infra：含 vllm 36.2× 修复、w4a16/w8a16 解码、128k int8 kv、投机解码验证、wan2.2 int8 dit、无 rt 核多卡路径追踪、多进程加固 ipc 通信、kv 卸载与 vmm 休眠。 推理加速 量化算子 集合通信 融合算子 kv cache 视频 dit 光线追踪 rl 微基准画像 诊断工具 vllm pytorch mccl lx6800 torch_musa pytorch 的 musa 后端，摩尔线程 gpu 上几乎所有上层框架都建在它之上。 pytorch 后端 torchada torch_musa 的 cuda 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 gpu 上。 cuda 兼容 vllm-musa vllm 的官方 musa 版本，附新模型镜像和部署配方。 推理服务 mutlass musa 版 cutlass：线性代数模板库，写自定义 gemm 类算子的基础。 算子模板 tilelang_musa tilelang 的 musa 深度适配版，改了编译流水线以面向 musa 工具链，用来写高性能内核。 内核 dsl mt-deepep deepep 的 musa 版本：moe 专家并行的高效通信库。 专家并行 mccl musa 多卡集合通信库（对应 nccl）：all-reduce、all-gather、reduce-scatter 等。 集合通信"><i class="spark" aria-hidden="true"></i><span class="v">摩尔线程</span><span class="m">MTT S4000</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble ready" href="/cards/mtt-s5000/" aria-label="摩尔线程 MTT S5000：已点亮，查看详情" style="" data-status="ready" data-search="摩尔线程 moore threads mtt s5000 musa · mp_31 · 80 gb 已点亮 s5000-infra mtt s5000 的大模型推理 / rl / 训练全栈 infra：涵盖 vllm/sglang 推理加速、kv/ipc/vmm、纯 c++/llvm ir bf16 与 blockwise fp8 gemm、fa256 反向及块稀疏注意力算子。 推理加速 融合算子 kv cache 专家并行 rl 训练算子 诊断工具 gemm flashattention 稀疏注意力 vllm sglang mooncake mt-deepep veomni pytorch (torch_musa) mate spyzss joeyxuquant11 s5000-sim-lab mtt s5000 开源 gpu 机器人仿真与具身强化学习全栈（warp-musa → mujoco_warp → mjlab）：零 egl 批量视觉、8 卡 mccl rl、预构建 wheel 与无头 3d 可视化。 具身仿真 gpu 物理 强化学习 批量视觉 多卡通信 3d 可视化 warp mujoco warp mjlab rsl-rl viser blender cycles spyzss cycles_musa mtt s5000（mp_31，80 gib，musa 5.2.0）零修改运行官方 blender 4.5.3 lts / 5.1.x cycles gpu wavefront 路径追踪渲染栈：含非侵入 musa 核构建、libcuda 驱动垫片、零 spill smem bvh 栈与 12 项 mcc 5.2 修复。 仿真渲染 光线追踪 cuda 兼容 融合算子 编译器适配 多进程并发 blender 4.5.3 lts blender 5.1.x cycles hsch22 commx_musa mtt s5000（mp_31，60 mps，80 gib，musa 5.2+ / mccl 2.30.4）多机通信运行时：涵盖 mt2 融合 tp/sp、零 mp copy engine 重叠、&gt;2 gib zero-3 多轨环形、gdaki gin rdma、驱动级指针护栏与看门狗治理。 集合通信 多机扩展 通信融合 计算通信重叠 rdma 专家并行 容错诊断 pytorch (torch_musa) mccl zero-3 / fsdp hsch22 deepinfer_musa mtt s5000（mp_31，60 mps，80 gib）通用 mxfp4 tce moe 与 mooncake pd 分离推理框架：无损 e8m0 因子分解、mp31 fp4×fp8 mubin、musa_userq=auto 死锁护栏与冻结评测，旗舰实测 deepseek-v4.1-flash。 推理加速 mxfp4 / fp8 moe 算子 pd 分离 前缀缓存 投机采样 基准评测 sglang mate mooncake pytorch (torch_musa) hsch22 specserve_musa mtt s5000（mp_31，60 mps，80 gib）多机万亿 moe 与投机采样加速库：自适应 16 卡 tp-ar、mp31 原生 c++ wmma 路由/fp64 rope 融合核、fa3 隔离护栏与 o_direct 三池 nvme 缓存，实测 ergo 1.1t。 推理加速 集合通信 融合算子 投机采样 kv cache nvme 卸载 混合注意力 sglang mate mccl pytorch (torch_musa) hsch22 cngpu-kit 面向 ai agent 的国产 gpu 统一 cli + skill.md 底座（零外部依赖纯 python，mtt s5000 为首个完整卡包）：整合 19 项可复用轮子发现（cap）、21 条已知坑可执行 4 态矩阵（selftest）与修复（fix），支持 s5000_opt 委托与 cngpu.yaml 聚合。 agent 工具链 能力发现 诊断工具 回归矩阵 性能剖析 elf 审计 基准评测 知识库 musa pytorch (torch_musa) vllm sglang warp blender cycles mccl spyzss torch_musa pytorch 的 musa 后端，摩尔线程 gpu 上几乎所有上层框架都建在它之上。 pytorch 后端 torchada torch_musa 的 cuda 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 gpu 上。 cuda 兼容 vllm-musa vllm 的官方 musa 版本，附新模型镜像和部署配方。 推理服务 sglang sglang 上游推理引擎（含 musa 后端支持），提供 radixattention 前缀缓存与 hicache 分层卸载。 推理服务 mate musa ai tensor engine：面向 s5000 的 attention / gemm 算子库，兼容 flash_attn_3、flash_mla、deep-gemm、flashinfer 等接口。 attention gemm mutlass musa 版 cutlass：线性代数模板库，写自定义 gemm 类算子的基础。 算子模板 triton_musa triton 编译器与语言的官方 musa 后端，把 python 编写的 triton 内核编译到摩尔线程 gpu。 内核 dsl tilelang_musa tilelang 的 musa 深度适配版，改了编译流水线以面向 musa 工具链，用来写高性能内核。 内核 dsl mt-deepep deepep 的 musa 版本：moe 专家并行的高效通信库。 专家并行 mccl musa 多卡集合通信库（对应 nccl）：all-reduce、all-gather、reduce-scatter 等。 集合通信 mtucx ucx 的官方 musa 后端：支持 musa_copy / musa_ipc 传输与 musa 5.3 cross-os fabric vmm 点对点内存通信。 点对点通信 rdma mixl nixl 的官方 musa 后端：基于 mtucx 面向 pd 分离推理与异构存储的 kv cache 点对点传输引擎。 kv cache 传输 pd 分离 mt-transformerengine 基于 transformerengine 与 torch_musa 的训练加速库，提供 deepseek-v3 同款 fp8 block-scaling 训练方案。 fp8 训练 megatron-musa-titan 基于 megatron-lm 的万卡级 1t+ 参数预训练与 rl 训练 infra，rl 用 sglang 做 rollout。 大规模训练 rl"><i class="spark" aria-hidden="true"></i><span class="v">摩尔线程</span><span class="m">MTT S5000</span><span class="tag">已点亮 · 7 个项目</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble ready" href="/cards/ascend-910b/" aria-label="华为昇腾 Ascend 910B：已点亮，查看详情" style="" data-status="ready" data-search="华为昇腾 huawei ascend ascend 910b cann · atlas a2 已点亮 vllm-ascend vllm 社区维护的昇腾硬件插件，也是 vllm 官方推荐的昇腾接入方式，装上插件后用 vllm 的标准接口部署。 推理服务 vllm vllm-project triton-ascend triton 语言与编译器的昇腾后端，vllm、sglang、flaggems 里的关键 triton 算子已完成适配。 内核 dsl triton triton-lang tilelang-ascend tilelang 的昇腾专用版本，用 python 写高性能昇腾内核，自带 flash attention / sparse flash attention 示例。 内核 dsl attention tilelang tile-ai lmcache-ascend lmcache 的昇腾插件，在昇腾上做 kv cache 卸载与复用，配合 vllm 使用。 kv cache lmcache vllm lmcache torch_npu 昇腾官方的 pytorch 适配插件（torchnpu），让 pytorch 直接调用昇腾 npu，是昇腾上 pytorch 生态的底座。 pytorch 后端"><i class="spark" aria-hidden="true"></i><span class="v">华为昇腾</span><span class="m">Ascend 910B</span><span class="tag">已点亮 · 4 个项目</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble ready" href="/cards/ascend-950/" aria-label="华为昇腾 Ascend 950：已点亮，查看详情" style="" data-status="ready" data-search="华为昇腾 huawei ascend ascend 950 cann · 950pr / 950dt 已点亮 deepinfer 支撑 deepseek 线上服务的推理框架开源版，2026-12 起放出昇腾 950 的生产推理路径，当前支持 deepseek-v4.1-flash 离线推理。 推理框架 专家并行 确定性推理 cann 9.3 deepseek-ai flashmla deepseek 的注意力算子库，支撑 v4.1 在 nvidia 与昇腾上的推理；昇腾 950 上提供稀疏 prefill / decode 和融合 norm+rope+attention 算子。 attention 稀疏注意力  deepseek-ai deepgemm-ascend deepgemm 的昇腾版，api 与包名完全兼容，支持 bf16 / fp8 / fp4 gemm、mqa logits 和 megamoe。 gemm moe  deepseek-ai tilekernels deepseek 用 tilelang 写的算子库，2026-09 起带昇腾后端，运行时自动选择，需要 ascend 950 + cann 9.3。 融合算子 tilelang deepseek-ai deepselect deepseek 稀疏注意力（dsa）与采样器用的高性能 topk 算子，同时支持 cuda 和昇腾。 topk 采样  deepseek-ai vllm-ascend vllm 社区维护的昇腾硬件插件，也是 vllm 官方推荐的昇腾接入方式，装上插件后用 vllm 的标准接口部署。 推理服务 vllm vllm-project triton-ascend triton 语言与编译器的昇腾后端，vllm、sglang、flaggems 里的关键 triton 算子已完成适配。 内核 dsl triton triton-lang lmcache-ascend lmcache 的昇腾插件，在昇腾上做 kv cache 卸载与复用，配合 vllm 使用。 kv cache lmcache vllm lmcache torch_npu 昇腾官方的 pytorch 适配插件（torchnpu），让 pytorch 直接调用昇腾 npu，是昇腾上 pytorch 生态的底座。 pytorch 后端"><i class="spark" aria-hidden="true"></i><span class="v">华为昇腾</span><span class="m">Ascend 950</span><span class="tag">已点亮 · 8 个项目</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble ready" href="/cards/dcu-z100/" aria-label="海光 DCU Z100：已点亮，查看详情" style="" data-status="ready" data-search="海光 hygon dcu z100 dtk · 类 rocm 已点亮 z100-vllm 专为海光 dcu z100/z100l（gfx906）优化的 llm 推理引擎：mtp 投机解码、full decode 图捕获、int8 kv 与前缀缓存。 推理加速 融合算子 投机解码 kv cache vllm pytorch sibadaaa"><i class="spark" aria-hidden="true"></i><span class="v">海光</span><span class="m">DCU Z100</span><span class="tag">已点亮</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble ready" href="/cards/thead-zhenwu-810e/" aria-label="平头哥 真武 810E：已点亮，查看详情" style="" data-status="ready" data-search="平头哥 t-head 真武 810e sail · ppu_10 · 98 gb 已点亮 zw810e-infra 面向真武 810e（ppu_10）补齐官方生态之外的七大能力：lmcache kv 卸载、veomni/wan2.2 多模态训练核、w4a16/确定性、mooncake tent barex、multi-lora、profile/audit 与 dit w8a8 int8 推理。 kv cache 训练算子 量化 通信 multi-lora 诊断工具 视频推理 lmcache veomni wan2.2 vllm mooncake pytorch spyzss vllm-sail vllm 社区维护的真武 ppu 硬件插件，已收进 vllm 官方组织，装上即可用 vllm 标准接口部署。 推理服务 量化 vllm vllm-project pytorch-for-sail 真武 ppu 版 pytorch。设备接口仍放在 torch.cuda 命名空间下，用 sailify 转换设备代码再由 hgcc 编译。 pytorch 后端 sglang-for-sail sglang 的真武 ppu 分支，带 ppu 专用算子和调好参数的 moe 路径。 推理服务 triton-for-sail triton 语言与编译器的 ppu 后端，tl.dot 编译到 ppu 的 mma 指令，支持 fp16 / fp8。 内核 dsl tilelang-for-sail tilelang 的 ppu 版本，用 python 写高性能 ppu 内核。 内核 dsl sailify 把 cuda 源码自动翻译成 ppu 的 hggc 代码，一条命令转换整个项目，是 sail 做 cuda 兼容的关键工具。 cuda 兼容 actlize nvidia cutlass 3.6.0 的 ppu 重制版，覆盖 810e 与 m890 两种架构，支持 fp16 / bf16 / tf32 / int8 张量运算。 算子模板 gemm deepgemm-for-sail deepseek deepgemm 的 ppu 移植版，矩阵乘算子库。 gemm flashmla-for-sail deepseek flashmla 的 ppu 移植版，多头潜在注意力算子。 attention flash-attention-for-sail flashattention 的 ppu 移植版。 attention pccl ppu 集合通信库（对应 nccl），支持 pcie、icnlink、icnswitch 互联和 rdma / tcp 网络。 集合通信 moonep-for-sail moonep 的 ppu 版：用动态冗余专家把 moe 各 rank 的 token 负载做到完全均衡，集成 pccl。 专家并行 qlean-for-sail 模型权重量化与格式转换工具，bf16 / fp8 / mxfp4 / int4 可互转，目标格式含 int8 w8a8、fp8 和 mxfp4。 量化 sailbandwidth 真武 ppu 的带宽测量工具。 诊断工具 hggc-samples ppu 的 hggc 编程示例，上手写自定义算子从这里开始。 上手示例 mooncake (use_barex) 上游已合入 accl-barex 传输后端（#1045），阿里云文档与 flitai-io/gpuworks 均已公开 810e mooncake + barex pd 分离方案。 kv cache pd 分离 roll 阿里开源 rl 框架，已合入 ppu hggc 运行时与 sdk 2.2.0 适配（#172/#489/#518）；另有 flytiger-eco 公开 verl/slime/miles 的 sail 适配。 rl"><i class="spark" aria-hidden="true"></i><span class="v">平头哥</span><span class="m">真武 810E</span><span class="tag">已点亮 · 2 个项目</span><span class="go">点击查看 infra →</span></a>
+        <a class="bubble dark" href="/cards/mtt-s80/" aria-label="摩尔线程 MTT S80：待点亮，查看详情" style="--size:115px" data-status="dark" data-search="摩尔线程 moore threads mtt s80 musa · 消费级 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">摩尔线程</span><span class="m">MTT S80</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/mlu590/" aria-label="寒武纪 MLU590：待点亮，查看详情" style="--size:143px" data-status="dark" data-search="寒武纪 cambricon mlu590 neuware · mluarch 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">寒武纪</span><span class="m">MLU590</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/dcu-bw1000/" aria-label="海光 DCU BW1000：待点亮，查看详情" style="--size:120px" data-status="dark" data-search="海光 hygon dcu bw1000 dtk · 类 rocm 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">海光</span><span class="m">DCU BW1000</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/metax-c500/" aria-label="沐曦 曦云 C500：待点亮，查看详情" style="--size:116px" data-status="dark" data-search="沐曦 metax 曦云 c500 mxmaca 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">沐曦</span><span class="m">曦云 C500</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/biren-br100/" aria-label="壁仞 BR100：待点亮，查看详情" style="--size:137px" data-status="dark" data-search="壁仞 biren br100 birensupa 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">壁仞</span><span class="m">BR100</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/iluvatar-mr100/" aria-label="天数智芯 智铠 100：待点亮，查看详情" style="--size:150px" data-status="dark" data-search="天数智芯 iluvatar corex 智铠 100 corex sdk · 推理卡 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">天数智芯</span><span class="m">智铠 100</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/enflame-i20/" aria-label="燧原 云燧 i20：待点亮，查看详情" style="--size:123px" data-status="dark" data-search="燧原 enflame 云燧 i20 topsrider · 推理卡 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">燧原</span><span class="m">云燧 i20</span><span class="tag">待点亮</span></a>
+        <a class="bubble dark" href="/cards/kunlunxin-r200/" aria-label="昆仑芯 R200：待点亮，查看详情" style="--size:151px" data-status="dark" data-search="昆仑芯 kunlunxin r200 xpu-r 待点亮"><i class="spark" aria-hidden="true"></i><span class="v">昆仑芯</span><span class="m">R200</span><span class="tag">待点亮</span></a>
       <!-- SEO:FIELD:END --></div>
       <p class="empty" id="empty" hidden>没找到这张卡，<a href="#join">欢迎提议把它加进来</a>。</p>
       <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
@@ -540,7 +506,7 @@
   </main>
 
   <footer>
-    <p class="motto"><img src="/favicon.svg?v=59b7f4ff07" alt="" width="28" height="28" />一卡一卡，点亮国产算力</p>
+    <p class="motto"><img src="/brand/symbol.svg" alt="" width="26" height="28" />一卡一卡，点亮国产算力</p>
     <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/contributors.html">贡献者</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
     <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
   </footer>
@@ -552,6 +518,6 @@
     </div>
   </div>
 
-  <script src="/main.js?v=1336f73874" defer></script>
+  <script src="/main.js?v=47d47ddc2a" defer></script>
 </body>
 </html>
