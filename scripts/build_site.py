@@ -170,9 +170,6 @@ def render_bubbles_html(cards: list[dict]) -> str:
         styles = []
         if st != "ready":
             styles.append(f"--size:{round(112 + r * 46)}px")
-        styles.append(f"--dur:{5.5 + r * 4:.2f}s")
-        styles.append(f"--delay:{-r * 6:.2f}s")
-        styles.append(f"--amp:{-(6 + r * 10):.1f}px")
 
         search_tokens = [c["vendor"], c["vendorEn"], c["model"], c["arch"], STATUS_TEXT[st]]
         for p in c.get("projects") or []:
@@ -195,9 +192,10 @@ def render_bubbles_html(cards: list[dict]) -> str:
         href = f"/cards/{urllib.parse.quote(c['id'])}/"
 
         parts.append(
-            f'<a class="bubble {st} in" href="{href}" '
+            f'<a class="bubble {st}" href="{href}" '
             f'aria-label="{esc(c["vendor"] + " " + c["model"] + "：" + STATUS_TEXT[st] + "，查看详情")}" '
             f'style="{";".join(styles)}" data-status="{st}" data-search="{esc(search_str)}">'
+            '<i class="spark" aria-hidden="true"></i>'
             f'<span class="v">{esc(c["vendor"])}</span>'
             f'<span class="m">{esc(c["model"])}</span>'
             f'<span class="tag">{esc(tag_text)}</span>'
@@ -720,9 +718,9 @@ def render_card_page_html(card: dict, all_cards: list[dict], site_date: str) -> 
   <div class="bg-glow" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="brand" href="/" aria-label="CNGPU Infra 首页">
-      <img src="/favicon.svg" alt="" width="26" height="26" />
-      <span>CNGPU<b>Infra</b></span>
+    <a class="brand" href="/" aria-label="琥珀核 · CNGPU 首页">
+      <img src="/brand/symbol.svg" alt="" width="24" height="26" />
+      <span class="brand-name">琥珀核</span><span class="brand-sub">CNGPU</span>
     </a>
     <nav aria-label="主导航">
       <a href="/#cards">国产卡星图</a>
