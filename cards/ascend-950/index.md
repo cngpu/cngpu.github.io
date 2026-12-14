@@ -96,7 +96,7 @@
 - [华为昇腾 Ascend 910B (已点亮)](https://cngpu.org/cards/ascend-910b/index.md)
 - [华为昇腾 Ascend 910C (已点亮)](https://cngpu.org/cards/ascend-910c/index.md)
 - [华为昇腾 Atlas 300I Duo (已点亮)](https://cngpu.org/cards/atlas-300i-duo/index.md)
-- [华为昇腾 Ascend 910A (待点亮)](https://cngpu.org/cards/ascend-910a/index.md)
+- [华为昇腾 Ascend 910A (适配中)](https://cngpu.org/cards/ascend-910a/index.md)
 
 ## Related Machine-Readable Endpoints
 

@@ -26,10 +26,13 @@ Snapshot (2026-12-09): **10 lit cards** out of **26 tracked cards** across **10 
 - [平头哥 真武 810E (T-Head · SAIL · ppu_10 · 98 GB)](https://cngpu.org/cards/thead-zhenwu-810e/index.md): 2 verified project(s) (zw810e-infra, vllm-sail); frameworks: LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch. HTML: https://cngpu.org/cards/thead-zhenwu-810e/
 - [平头哥 真武 M890 (T-Head · SAIL · ppu_15)](https://cngpu.org/cards/thead-zhenwu-m890/index.md): 1 verified project(s) (vllm-sail); frameworks: vLLM. HTML: https://cngpu.org/cards/thead-zhenwu-m890/
 
+## Work-in-Progress Cards
+
+- [华为昇腾 Ascend 910A (CANN · Atlas A1)](https://cngpu.org/cards/ascend-910a/index.md)
+
 ## Unlit Cards (Open for Community Claims)
 
 - [摩尔线程 MTT S80 (Moore Threads · MUSA · 消费级)](https://cngpu.org/cards/mtt-s80/index.md)
-- [华为昇腾 Ascend 910A (Huawei Ascend · CANN · Atlas A1)](https://cngpu.org/cards/ascend-910a/index.md) (1 upstream reference repo(s))
 - [寒武纪 MLU590 (Cambricon · Neuware · MLUarch)](https://cngpu.org/cards/mlu590/index.md)
 - [寒武纪 MLU370 (Cambricon · Neuware · MLUarch03)](https://cngpu.org/cards/mlu370/index.md)
 - [海光 DCU BW1000 (Hygon · DTK · 类 ROCm)](https://cngpu.org/cards/dcu-bw1000/index.md)

@@ -6,13 +6,35 @@
 - **Vendor**: 华为昇腾 (Huawei Ascend)
 - **Model**: Ascend 910A
 - **Architecture / Stack**: CANN · Atlas A1
-- **Community Status**: 待点亮 (Unlit (Open to Claim))
+- **Community Status**: 适配中 (Work in Progress)
 - **Canonical Page**: https://cngpu.org/cards/ascend-910a/
 - **Last Updated**: 2026-12-09
 
 ## Verified / Community Infra Projects
 
-No verified community infra projects yet. Claim this card at https://github.com/cngpu/cngpu-data/issues/new/choose or submit a PR via https://github.com/cngpu/cngpu-data/blob/main/README.md.
+### qwen-image-ascend [wip]
+
+- **Repository**: https://github.com/sentcat7/qwen-image-ascend
+- **Maintainers**: [@sentcat7](https://github.com/sentcat7)
+- **Scope**: 图片生成, 参考图编辑, 模型适配
+- **Frameworks**: PyTorch, torch_npu, Diffusers
+- **Summary**: Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及可选双卡编码器部署，包含依赖校验和实测记录。
+- **Verified Benchmarks & Highlights**:
+  - DiT 使用 NPU fp16，文本/视觉编码器可使用独立 NPU，VAE 使用 CPU fp32
+  - 已记录真实硬件运行结果；尚未完成干净环境重装验收，不声明全部配置开箱即用
+- **Further Reading**: [部署环境与依赖](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/ENVIRONMENT.md), [现网同步及实测边界](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/LIVE_SYNC.md), [历史性能测试](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/BENCHMARKS.md)
+
+### minimax-h3-ascend [wip]
+
+- **Repository**: https://github.com/sentcat7/minimax-h3-ascend
+- **Maintainers**: [@sentcat7](https://github.com/sentcat7)
+- **Scope**: 视频生成, 模型适配, 自定义算子
+- **Frameworks**: SGLang, PyTorch, torch_npu
+- **Summary**: MiniMax-H3 的昇腾 910A 视频生成适配，提供 TP8 适配代码、自定义算子构建、启动脚本与实测记录；依赖来源仍待补全。
+- **Verified Benchmarks & Highlights**:
+  - 面向 8 卡 TP8 fp16 推理，记录文生视频及首尾帧生成部署方法
+  - 当前适配文档限定请求时长 4–10 秒；所需 SGLang fork 的公共来源及精确提交尚未追溯完成
+- **Further Reading**: [依赖来源及复现缺口](https://github.com/sentcat7/minimax-h3-ascend/blob/main/docs/DEPENDENCY_PROVENANCE.md), [部署与接口](https://github.com/sentcat7/minimax-h3-ascend/blob/main/docs/API.md), [真实硬件测试记录](https://github.com/sentcat7/minimax-h3-ascend/blob/main/docs/BENCHMARKS.md)
 
 ## Official / Upstream Reference Repositories (Informational)
 

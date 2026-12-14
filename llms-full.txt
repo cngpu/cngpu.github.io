@@ -9,7 +9,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Tracked domestic GPU / AI accelerator models: **26**
 - Lit cards (with at least 1 verified real-hardware open-source project): **10**
 - Deduplicated verified community repositories: **20**
-- Unlit cards open to claim: **16**
+- Unlit cards open to claim: **15**
 - Hardware vendors represented: **10**
 
 ## Quick Support Matrix (Lit Cards)
@@ -332,9 +332,29 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 
 - Vendor: 华为昇腾 (Huawei Ascend)
 - Architecture: CANN · Atlas A1
-- Status: 待点亮 (Unlit (Open to Claim))
+- Status: 适配中 (Work in Progress)
 - URL: https://cngpu.org/cards/ascend-910a/ (Markdown: https://cngpu.org/cards/ascend-910a/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
+- Community Projects:
+  - **qwen-image-ascend** (wip) — https://github.com/sentcat7/qwen-image-ascend
+    - Summary: Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及可选双卡编码器部署，包含依赖校验和实测记录。
+    - Scope: 图片生成, 参考图编辑, 模型适配
+    - Frameworks: PyTorch, torch_npu, Diffusers
+    - Maintainers: @sentcat7
+    - Benchmark / Highlight: DiT 使用 NPU fp16，文本/视觉编码器可使用独立 NPU，VAE 使用 CPU fp32
+    - Benchmark / Highlight: 已记录真实硬件运行结果；尚未完成干净环境重装验收，不声明全部配置开箱即用
+    - Link (部署环境与依赖): https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/ENVIRONMENT.md
+    - Link (现网同步及实测边界): https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/LIVE_SYNC.md
+    - Link (历史性能测试): https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/BENCHMARKS.md
+  - **minimax-h3-ascend** (wip) — https://github.com/sentcat7/minimax-h3-ascend
+    - Summary: MiniMax-H3 的昇腾 910A 视频生成适配，提供 TP8 适配代码、自定义算子构建、启动脚本与实测记录；依赖来源仍待补全。
+    - Scope: 视频生成, 模型适配, 自定义算子
+    - Frameworks: SGLang, PyTorch, torch_npu
+    - Maintainers: @sentcat7
+    - Benchmark / Highlight: 面向 8 卡 TP8 fp16 推理，记录文生视频及首尾帧生成部署方法
+    - Benchmark / Highlight: 当前适配文档限定请求时长 4–10 秒；所需 SGLang fork 的公共来源及精确提交尚未追溯完成
+    - Link (依赖来源及复现缺口): https://github.com/sentcat7/minimax-h3-ascend/blob/main/docs/DEPENDENCY_PROVENANCE.md
+    - Link (部署与接口): https://github.com/sentcat7/minimax-h3-ascend/blob/main/docs/API.md
+    - Link (真实硬件测试记录): https://github.com/sentcat7/minimax-h3-ascend/blob/main/docs/BENCHMARKS.md
 - Official / Upstream Reference Repositories:
   - **torch_npu** [PyTorch 后端]: 昇腾官方的 PyTorch 适配插件（TorchNPU），让 PyTorch 直接调用昇腾 NPU，是昇腾上 PyTorch 生态的底座。 (https://github.com/Ascend/pytorch)
 
