@@ -8,7 +8,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 
 - Tracked domestic GPU / AI accelerator models: **27**
 - Lit cards (with at least 1 verified real-hardware open-source project): **11**
-- Deduplicated verified community repositories: **21**
+- Deduplicated verified community repositories: **22**
 - Unlit cards open to claim: **15**
 - Hardware vendors represented: **10**
 
@@ -17,7 +17,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 | Vendor | Model | Arch / Stack | Verified Community Projects | Key Frameworks | Detail URL |
 | --- | --- | --- | --- | --- | --- |
 | 摩尔线程 (Moore Threads) | MTT S5000 | MUSA · mp_31 · 80 GB | [s5000-infra](https://github.com/cngpu/s5000-infra), [s5000-sim-lab](https://github.com/cngpu/s5000-sim-lab), [cycles_musa](https://github.com/Hsch22/cycles_musa), [commx_musa](https://github.com/Hsch22/commx_musa), [deepinfer_musa](https://github.com/Hsch22/deepinfer_musa), [specserve_musa](https://github.com/Hsch22/specserve_musa), [cngpu-kit](https://github.com/cngpu/cngpu-kit) | vLLM, SGLang, Mooncake, MT-DeepEP, VeOmni, PyTorch (torch_musa), MATE, Warp, MuJoCo Warp, MjLab, RSL-RL, Viser, Blender Cycles, Blender 4.5.3 LTS, Blender 5.1.x, Cycles, MCCL, ZeRO-3 / FSDP, MUSA | https://cngpu.org/cards/mtt-s5000/ |
-| 摩尔线程 (Moore Threads) | MTT S4000 | MUSA · mp_22 · 48 GB | [s4000-infra](https://github.com/lx6800/s4000-infra) | vLLM, PyTorch, MCCL | https://cngpu.org/cards/mtt-s4000/ |
+| 摩尔线程 (Moore Threads) | MTT S4000 | MUSA · mp_22 · 48 GB | [s4000-infra](https://github.com/lx6800/s4000-infra), [project-maya](https://github.com/Enoch2090/project-maya) | vLLM, PyTorch, MCCL, Strata / Maya, MUSA 5.2, GGUF | https://cngpu.org/cards/mtt-s4000/ |
 | 华为昇腾 (Huawei Ascend) | Ascend 910B | CANN · Atlas A2 | [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [tilelang-ascend](https://github.com/tile-ai/tilelang-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | vLLM, Triton, TileLang, LMCache | https://cngpu.org/cards/ascend-910b/ |
 | 华为昇腾 (Huawei Ascend) | Ascend 910C | CANN · Atlas A3 | [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [tilelang-ascend](https://github.com/tile-ai/tilelang-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | vLLM, Triton, TileLang, LMCache | https://cngpu.org/cards/ascend-910c/ |
 | 华为昇腾 (Huawei Ascend) | Ascend 950 | CANN · 950PR / 950DT | [DeepInfer](https://github.com/deepseek-ai/DeepInfer), [FlashMLA](https://github.com/deepseek-ai/FlashMLA), [DeepGEMM-Ascend](https://github.com/deepseek-ai/DeepGEMM-Ascend), [TileKernels](https://github.com/deepseek-ai/TileKernels), [DeepSelect](https://github.com/deepseek-ai/DeepSelect), [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | CANN 9.3, TileLang, vLLM, Triton, LMCache | https://cngpu.org/cards/ascend-950/ |
@@ -169,6 +169,23 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
     - Benchmark / Highlight: 原生 MUSA VMM sleep_mode（16 GiB 7.41 ms 休眠释放 15.90 GiB、28.99 ms 唤醒、0 图重捕获）+ mp_22 Roofline 画像（24 MB L2 780.5 GB/s、GDDR6 699.9 GB/s、BF16 77.35 TFLOPS、PCIe DMA 100% 重叠 vs MCCL 0.5%–3.6%）
     - Link (技术长文：解剖摩尔线程 MTT S4000): https://github.com/lx6800/s4000-infra/blob/main/docs/DISSECTING_MTT_S4000.md
     - Link (8×S4000 排障与架构边界手册): https://github.com/lx6800/s4000-infra/blob/main/docs/TROUBLESHOOTING.md
+  - **project-maya** (verified, verified 2026-12-15) — https://github.com/Enoch2090/project-maya
+    - Summary: Project Maya（Strata 引擎）的 MUSA 移植：在 MTT S4000 上跑通并优化 GLM-5.3-Flash 与 Qwen3.8-Flash-Next，含原生量化算子与稀疏注意力重写；Qwen3.8 达 40 tok/s decode、2,090 tok/s prefill。
+    - Scope: 推理加速, 量化算子, 融合算子, 稀疏注意力, 专家缓存, 投机解码, 微基准画像, 诊断工具
+    - Frameworks: Strata / Maya, MUSA 5.2, GGUF
+    - Maintainers: @Enoch2090
+    - Benchmark / Highlight: Qwen3.8-Flash-Next（Q5_K_M+Q6_K 混合 105 GB，2×S4000，32K 输入 + 128 token 贪心，`--serve` 后缀草稿 17 窗口、107/109 接受）：decode 25.1 → 40.0 tok/s（24.96-25.02 ms/token，单次最好 40.31），prefill 977 → 2,086-2,093 tok/s（15.66-15.70 s）
+    - Benchmark / Highlight: 质量与一致性：PPL 7.066（基线 7.061，+0.005 在 ±0.02 门内），128 token 输出流与基线 `/tmp/det1.out` 逐 token 相同；kernel 级逐位或给出 max|d|（norm 640 为 1 ulp、inject 为 1.6e-5 of scale）
+    - Benchmark / Highlight: 根因：mp_22 上带符号 `__dp4a(int)` 为 int4 构造加 `__musa_dot8_s32`（3.68 lane-ops/cycle/SM），无符号 `__dp4a` 直通 `__musa_dot8_u32`（46.7）；沿用 GLM 轮次 R54/R57/R58/R60 的 `dp4a_bias` 恒等式扩到 Q5_K、IQ4_NL、shared expert 与输出头，dense 8.75 → 5.4 ms/token、专家 4.95 → 2.9 ms/token
+    - Benchmark / Highlight: 预填充 QSA 稀疏注意力改 dense shared-prefix GEMM：实测 158,720 个 query 的 top-2051 等于 cells 0..2047 加至多 3 个 tail cell，qsa attn 10,632 → 781 ms（13.6×）；indexer scores 改稠密 FP32 GEMM 1,043 → 337 ms；扁平网格 int64 除法修复共减 1.2 s
+    - Benchmark / Highlight: 共享专家与 HC/router：shared expert IQ4_NL 一次解码复用 8 列（1.200 → 0.352 ms/层），Q6_K 形状分派与 HOIST（32K -1.24 ms/token），`resident_plan` 并行建表（4.94 → 2.71 ms/窗），HC+router+plan+PLE 42.56 → 35.07 ms/窗
+    - Benchmark / Highlight: GLM-5.3-Flash（4×S4000，DFlash2 草稿器 `--spec 5`）：decode 20.8 tok/s（短提示）、128K 16.5 tok/s；prefill 128K 1,091 tok/s、32K 845 tok/s
+    - Benchmark / Highlight: 平台定位与修复：窗口图约 550 节点上限（改 ≤10 层分段捕获）、`route` 在 128 线程物理 warp 下提前退出导致图内死锁（改 32-lane block）、commit 嵌套捕获被拒、`__HIPCC__` 使 tensor-core 分支被编译掉、`wall_clock64` 实测 45.72 ns/tick
+    - Benchmark / Highlight: 23 个独立微基准在 `research/mp22/`；完整记录含构建与复现命令、否定方向表与开关表：`docs/musa/QWEN4EXP_SPEEDUP_2026-12-15.md`
+    - Link (Qwen3.8-Flash-Next on MUSA 全记录（构建、复现、开关、否定方向）): https://github.com/Enoch2090/project-maya/blob/main/docs/musa/QWEN4EXP_SPEEDUP_2026-12-15.md
+    - Link (GLM 轮次记录（MUSA 平台事实与优化轮次）): https://github.com/Enoch2090/project-maya/blob/main/docs/musa/perf/ROUNDS.md
+    - Link (GLM-5.3-Flash 在 4×S4000 上的部署与实测): https://github.com/Enoch2090/project-maya/blob/main/docs/MUSA_MAYA.md
+    - Link (微基准源码（research/mp22）): https://github.com/Enoch2090/project-maya/tree/main/research/mp22
 - Official / Upstream Reference Repositories:
   - **torch_musa** [PyTorch 后端]: PyTorch 的 MUSA 后端，摩尔线程 GPU 上几乎所有上层框架都建在它之上。 (https://github.com/MooreThreads/torch_musa)
   - **torchada** [CUDA 兼容]: torch_musa 的 CUDA 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 GPU 上。 (https://github.com/MooreThreads/torchada)
@@ -619,6 +636,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - **Hsch22** (MTT S5000 · cycles_musa / commx_musa / deepinfer_musa / specserve_musa) — https://github.com/Hsch22
 - **sibadaaa** (海光 DCU Z100 / Z100L · z100-vllm) — https://github.com/sibadaaa
 - **tyui99** (海光 DCU K500SM_AI · k100-omni-asr) — https://github.com/tyui99
+- **Enoch2090** (MTT S4000 · project-maya) — https://github.com/Enoch2090
 
 ### Co-building Partners (共建伙伴)
 - **COCO Matrix** (共建伙伴): Robots for all, shaped by all — 上海的具身智能公司，让机器人在示范、尝试和人的指导中边做边学。 — https://www.ccmtrx.com/
