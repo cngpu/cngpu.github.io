@@ -8,7 +8,7 @@
 - **Architecture / Stack**: DTK · 类 ROCm
 - **Community Status**: 待点亮 (Unlit (Open to Claim))
 - **Canonical Page**: https://cngpu.org/cards/dcu-bw1000/
-- **Last Updated**: 2026-12-09
+- **Last Updated**: 2026-12-15
 
 ## Verified / Community Infra Projects
 
@@ -19,6 +19,7 @@ No verified community infra projects yet. Claim this card at https://github.com/
 - [海光 DCU K100 (待点亮)](https://cngpu.org/cards/dcu-k100/index.md)
 - [海光 DCU Z100 (已点亮)](https://cngpu.org/cards/dcu-z100/index.md)
 - [海光 DCU Z100L (已点亮)](https://cngpu.org/cards/dcu-z100l/index.md)
+- [海光 DCU K500SM_AI (已点亮)](https://cngpu.org/cards/dcu-k500sm-ai/index.md)
 
 ## Related Machine-Readable Endpoints
 

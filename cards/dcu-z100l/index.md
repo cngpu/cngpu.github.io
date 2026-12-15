@@ -29,6 +29,7 @@
 - [海光 DCU BW1000 (待点亮)](https://cngpu.org/cards/dcu-bw1000/index.md)
 - [海光 DCU K100 (待点亮)](https://cngpu.org/cards/dcu-k100/index.md)
 - [海光 DCU Z100 (已点亮)](https://cngpu.org/cards/dcu-z100/index.md)
+- [海光 DCU K500SM_AI (已点亮)](https://cngpu.org/cards/dcu-k500sm-ai/index.md)
 
 ## Related Machine-Readable Endpoints
 

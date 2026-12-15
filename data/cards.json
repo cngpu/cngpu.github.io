@@ -1,5 +1,5 @@
 {
-  "$comment": "Generated from cngpu/cngpu-data@03d7869 — DO NOT EDIT DIRECTLY. Submit card/project PRs to https://github.com/cngpu/cngpu-data.",
+  "$comment": "Generated from cngpu/cngpu-data@259859b — DO NOT EDIT DIRECTLY. Submit card/project PRs to https://github.com/cngpu/cngpu-data.",
   "cards": [
     {
       "id": "mtt-s5000",
@@ -1534,6 +1534,60 @@
       "model": "含光 800",
       "arch": "NPU · 推理",
       "projects": []
+    },
+    {
+      "id": "dcu-k500sm-ai",
+      "vendor": "海光",
+      "vendorEn": "Hygon",
+      "model": "DCU K500SM_AI",
+      "arch": "DTK · 类 ROCm · gfx928 · 120 CU",
+      "projects": [
+        {
+          "name": "k100-omni-asr",
+          "repo": "https://github.com/tyui99/k100-omni-asr",
+          "maintainers": [
+            "tyui99"
+          ],
+          "status": "verified",
+          "verifiedAt": "2026-12-15",
+          "summary": "海光 K500SM_AI 单卡跑通 SGLang-Omni + Qwen3-ASR-0.6B 转录：锁定源码、分层补丁、设备预检与公开音频复现。",
+          "scope": [
+            "语音识别",
+            "模型适配",
+            "推理加速"
+          ],
+          "frameworks": [
+            "SGLang",
+            "SGLang-Omni",
+            "PyTorch",
+            "Triton"
+          ],
+          "highlights": [
+            "K500SM_AI（gfx928，120 CU）单卡，DTK 26.04、torch 2.9.0+das.opt1.dtk2604、SGLang v1.0.0、SGLang-Omni 35c366de",
+            "公开 4.62 s 英语音频，默认前缀缓存与关闭缓存各 10 次转录文本完全匹配，中位请求耗时 559.527 ms 与 551.195 ms",
+            "默认缓存每次只新增 1 token、命中 77 token；关闭缓存每轮重算 78 token，端到端中位反而高 8.332 ms，未观察到稳定加速",
+            "仅验证单卡、单请求、单段公开重复音频；图模式、多请求并发、投机解码和多样本性能未纳入公开验收"
+          ],
+          "links": [
+            {
+              "label": "项目地址",
+              "url": "https://github.com/tyui99/k100-omni-asr"
+            },
+            {
+              "label": "真机记录",
+              "url": "https://github.com/tyui99/k100-omni-asr/blob/main/results/README.md"
+            },
+            {
+              "label": "安装与复现",
+              "url": "https://github.com/tyui99/k100-omni-asr/blob/main/docs/reproduction.md"
+            },
+            {
+              "label": "故障与补丁",
+              "url": "https://github.com/tyui99/k100-omni-asr/blob/main/docs/patches.md"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

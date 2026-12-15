@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>海光 DCU K500SM_AI 开源 Infra（SGLang / SGLang-Omni / PyTorch） | CNGPU Infra</title>
+  <meta name="description" content="海光 DCU K500SM_AI（DTK · 类 ROCm · gfx928 · 120 CU）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（k100-omni-asr），覆盖 SGLang / SGLang-Omni / PyTorch / Triton。" />
+  <meta name="author" content="CNGPU" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cngpu.org/cards/dcu-k500sm-ai/" />
+  <link rel="icon" href="/favicon.svg?v=f68eaa215f" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <meta name="theme-color" content="#07080d" />
+  <link rel="alternate" type="text/markdown" title="海光 DCU K500SM_AI Markdown" href="https://cngpu.org/cards/dcu-k500sm-ai/index.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://cngpu.org/llms.txt" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CNGPU Infra" />
+  <meta property="og:title" content="海光 DCU K500SM_AI 开源 Infra | CNGPU Infra" />
+  <meta property="og:description" content="海光 DCU K500SM_AI（DTK · 类 ROCm · gfx928 · 120 CU）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（k100-omni-asr），覆盖 SGLang / SGLang-Omni / PyTorch / Triton。" />
+  <meta property="og:url" content="https://cngpu.org/cards/dcu-k500sm-ai/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://cngpu.org/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="海光 DCU K500SM_AI — CNGPU Infra" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="海光 DCU K500SM_AI 开源 Infra | CNGPU Infra" />
+  <meta name="twitter:description" content="海光 DCU K500SM_AI（DTK · 类 ROCm · gfx928 · 120 CU）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（k100-omni-asr），覆盖 SGLang / SGLang-Omni / PyTorch / Triton。" />
+  <meta name="twitter:image" content="https://cngpu.org/og-cover.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://cngpu.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "国产卡星图",
+          "item": "https://cngpu.org/#cards"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "海光 DCU K500SM_AI",
+          "item": "https://cngpu.org/cards/dcu-k500sm-ai/"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "海光 DCU K500SM_AI 开源 Infra",
+      "url": "https://cngpu.org/cards/dcu-k500sm-ai/",
+      "description": "海光 DCU K500SM_AI（DTK · 类 ROCm · gfx928 · 120 CU）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（k100-omni-asr），覆盖 SGLang / SGLang-Omni / PyTorch / Triton。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-15",
+      "isPartOf": {
+        "@id": "https://cngpu.org/#website"
+      },
+      "about": {
+        "@type": "Product",
+        "name": "海光 DCU K500SM_AI",
+        "brand": {
+          "@type": "Brand",
+          "name": "海光 (Hygon)"
+        },
+        "category": "GPU / AI Accelerator",
+        "description": "DTK · 类 ROCm · gfx928 · 120 CU"
+      },
+      "mainEntity": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "k100-omni-asr",
+          "codeRepository": "https://github.com/tyui99/k100-omni-asr",
+          "description": "海光 K500SM_AI 单卡跑通 SGLang-Omni + Qwen3-ASR-0.6B 转录：锁定源码、分层补丁、设备预检与公开音频复现。",
+          "keywords": "语音识别, 模型适配, 推理加速, SGLang, SGLang-Omni, PyTorch, Triton",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "tyui99",
+              "url": "https://github.com/tyui99"
+            }
+          ],
+          "dateModified": "2026-12-15"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="/style.css?v=1f6957f2ea" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="/" aria-label="琥珀核 · CNGPU 首页">
+      <img src="/brand/symbol.svg" alt="" width="24" height="26" />
+      <span class="brand-name">琥珀核</span><span class="brand-sub">CNGPU</span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="/#cards">国产卡星图</a>
+      <a href="/#vision">理念</a>
+      <a href="/#join">参与共建</a>
+      <a class="nav-keep" href="/contributors.html">贡献者</a>
+      <a class="nav-gh" href="https://github.com/cngpu/cngpu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="card-page">
+    <section class="card-hero">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#cards">国产卡星图</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">海光 DCU K500SM_AI</span>
+      </nav>
+      <p class="eyebrow">Hygon · DTK · 类 ROCm · gfx928 · 120 CU</p>
+      <h1>海光 DCU K500SM_AI <span class="m-st ready">已点亮</span></h1>
+      <p class="lead">海光 DCU K500SM_AI（DTK · 类 ROCm · gfx928 · 120 CU）开源 Infra 适配指南：已点亮 1 个真机验证社区项目（k100-omni-asr），覆盖 SGLang / SGLang-Omni / PyTorch / Triton。</p>
+      <div class="card-meta-bar">
+        <a class="btn ghost sm" href="/#dcu-k500sm-ai">在星图中查看</a>
+        <a class="btn ghost sm" href="https://github.com/cngpu/cngpu-data/blob/main/README.md" target="_blank" rel="noopener">为这张卡提交项目 ↗</a>
+        
+        <a class="btn ghost sm" href="/cards/dcu-k500sm-ai/index.md">Markdown (AI Agent)</a>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <h2>社区开源 Infra 项目</h2>
+      <p class="m-sub">共收录 1 个社区开源 Infra 项目，均支持按方向组合使用。</p><article class="proj"><div class="proj-head"><h3>k100-omni-asr</h3><span class="badge ok">✓ 已审核 · 2026-12-15</span></div><p class="proj-sum">海光 K500SM_AI 单卡跑通 SGLang-Omni + Qwen3-ASR-0.6B 转录：锁定源码、分层补丁、设备预检与公开音频复现。</p><div class="tags"><span class="tl">负责</span><span class="t scope">语音识别</span><span class="t scope">模型适配</span><span class="t scope">推理加速</span></div><div class="tags"><span class="tl">框架</span><span class="t">SGLang</span><span class="t">SGLang-Omni</span><span class="t">PyTorch</span><span class="t">Triton</span></div><ul class="hl-list"><li>K500SM_AI（gfx928，120 CU）单卡，DTK 26.04、torch 2.9.0+das.opt1.dtk2604、SGLang v1.0.0、SGLang-Omni 35c366de</li><li>公开 4.62 s 英语音频，默认前缀缓存与关闭缓存各 10 次转录文本完全匹配，中位请求耗时 559.527 ms 与 551.195 ms</li><li>默认缓存每次只新增 1 token、命中 77 token；关闭缓存每轮重算 78 token，端到端中位反而高 8.332 ms，未观察到稳定加速</li><li>仅验证单卡、单请求、单段公开重复音频；图模式、多请求并发、投机解码和多样本性能未纳入公开验收</li></ul><div class="proj-foot"><div class="maints"><a class="maint" href="https://github.com/tyui99" target="_blank" rel="noopener"><img src="https://github.com/tyui99.png?size=48" alt="" width="22" height="22" loading="lazy" />@tyui99</a></div><div class="plinks"><a class="btn ghost sm" href="https://github.com/tyui99/k100-omni-asr" target="_blank" rel="noopener">项目地址 ↗</a><a class="btn ghost sm" href="https://github.com/tyui99/k100-omni-asr/blob/main/results/README.md" target="_blank" rel="noopener">真机记录 ↗</a><a class="btn ghost sm" href="https://github.com/tyui99/k100-omni-asr/blob/main/docs/reproduction.md" target="_blank" rel="noopener">安装与复现 ↗</a><a class="btn ghost sm" href="https://github.com/tyui99/k100-omni-asr/blob/main/docs/patches.md" target="_blank" rel="noopener">故障与补丁 ↗</a><a class="btn primary sm" href="https://github.com/tyui99/k100-omni-asr" target="_blank" rel="noopener">打开仓库 ↗</a></div></div></article>
+    </section>
+
+    
+    <section class="card-sec"><h2>海光 其它国产卡型号</h2><div class="related-grid"><a class="related-card" href="/cards/dcu-bw1000/"><strong>海光 DCU BW1000</strong><span>待点亮 · DTK · 类 ROCm</span></a><a class="related-card" href="/cards/dcu-k100/"><strong>海光 DCU K100</strong><span>待点亮 · DTK · 类 ROCm</span></a><a class="related-card" href="/cards/dcu-z100/"><strong>海光 DCU Z100</strong><span>已点亮 · DTK · 类 ROCm</span></a><a class="related-card" href="/cards/dcu-z100l/"><strong>海光 DCU Z100L</strong><span>已点亮 · DTK · 类 ROCm</span></a></div></section>
+  </main>
+
+  <footer>
+    <p>CNGPU Infra · 国产卡开源 Infra 社区 · GitHub <a href="https://github.com/cngpu" target="_blank" rel="noopener">@cngpu</a> · <a href="/">国产卡星图</a> · <a href="/contributors.html">贡献者</a> · <a href="/llms.txt">llms.txt</a> · <a href="/cards/dcu-k500sm-ai/index.md">本页 Markdown</a></p>
+    <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
+  </footer>
+</body>
+</html>

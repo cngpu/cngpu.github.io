@@ -4,11 +4,11 @@
 
 Disambiguation: **CNGPU Infra** (`cngpu.org`, GitHub `@cngpu`) is an open-source domestic GPU / AI accelerator software infrastructure community in China. It is **unrelated** to the CryptoNight-GPU (`cngpu`) cryptocurrency mining algorithm.
 
-Snapshot (2026-12-09): **10 lit cards** out of **26 tracked cards** across **10 Chinese hardware vendors**, featuring **20 deduplicated verified open-source projects**.
+Snapshot (2026-12-15): **11 lit cards** out of **27 tracked cards** across **10 Chinese hardware vendors**, featuring **21 deduplicated verified open-source projects**.
 
 ## Machine-Readable Endpoints
 
-- [Full Markdown Knowledge Base](https://cngpu.org/llms-full.txt): Single-file export of all 26 cards, verified benchmarks, upstream repos, and contributors
+- [Full Markdown Knowledge Base](https://cngpu.org/llms-full.txt): Single-file export of all 27 cards, verified benchmarks, upstream repos, and contributors
 - [Cards JSON Mirror](https://cngpu.org/data/cards.json): Generated JSON mirror synced from canonical https://github.com/cngpu/cngpu-data
 - [Contributors JSON Dataset](https://cngpu.org/data/contributors.json): Organizers, ecosystem organizations, individual contributors, and co-building partners
 - [XML Sitemap](https://cngpu.org/sitemap.xml): Canonical HTML URLs for all pages and cards
@@ -25,6 +25,7 @@ Snapshot (2026-12-09): **10 lit cards** out of **26 tracked cards** across **10 
 - [海光 DCU Z100L (Hygon · DTK · 类 ROCm)](https://cngpu.org/cards/dcu-z100l/index.md): 1 verified project(s) (z100-vllm); frameworks: vLLM, PyTorch. HTML: https://cngpu.org/cards/dcu-z100l/
 - [平头哥 真武 810E (T-Head · SAIL · ppu_10 · 98 GB)](https://cngpu.org/cards/thead-zhenwu-810e/index.md): 2 verified project(s) (zw810e-infra, vllm-sail); frameworks: LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch. HTML: https://cngpu.org/cards/thead-zhenwu-810e/
 - [平头哥 真武 M890 (T-Head · SAIL · ppu_15)](https://cngpu.org/cards/thead-zhenwu-m890/index.md): 1 verified project(s) (vllm-sail); frameworks: vLLM. HTML: https://cngpu.org/cards/thead-zhenwu-m890/
+- [海光 DCU K500SM_AI (Hygon · DTK · 类 ROCm · gfx928 · 120 CU)](https://cngpu.org/cards/dcu-k500sm-ai/index.md): 1 verified project(s) (k100-omni-asr); frameworks: SGLang, SGLang-Omni, PyTorch, Triton. HTML: https://cngpu.org/cards/dcu-k500sm-ai/
 
 ## Work-in-Progress Cards
 

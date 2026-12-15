@@ -8,7 +8,7 @@
 - **Architecture / Stack**: CANN · Atlas A1
 - **Community Status**: 适配中 (Work in Progress)
 - **Canonical Page**: https://cngpu.org/cards/ascend-910a/
-- **Last Updated**: 2026-12-09
+- **Last Updated**: 2026-12-15
 
 ## Verified / Community Infra Projects
 
