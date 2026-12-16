@@ -8,7 +8,7 @@
 - **Architecture / Stack**: CoreX SDK · 推理卡
 - **Community Status**: 待点亮 (Unlit (Open to Claim))
 - **Canonical Page**: https://cngpu.org/cards/iluvatar-mr100/
-- **Last Updated**: 2026-12-15
+- **Last Updated**: 2026-12-16
 
 ## Verified / Community Infra Projects
 

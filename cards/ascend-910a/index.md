@@ -6,23 +6,23 @@
 - **Vendor**: 华为昇腾 (Huawei Ascend)
 - **Model**: Ascend 910A
 - **Architecture / Stack**: CANN · Atlas A1
-- **Community Status**: 适配中 (Work in Progress)
+- **Community Status**: 已点亮 (Lit (Verified))
 - **Canonical Page**: https://cngpu.org/cards/ascend-910a/
-- **Last Updated**: 2026-12-15
+- **Last Updated**: 2026-12-16
 
 ## Verified / Community Infra Projects
 
-### qwen-image-ascend [wip]
+### qwen-image-ascend [verified (2026-12-16)]
 
 - **Repository**: https://github.com/sentcat7/qwen-image-ascend
 - **Maintainers**: [@sentcat7](https://github.com/sentcat7)
 - **Scope**: 图片生成, 参考图编辑, 模型适配
 - **Frameworks**: PyTorch, torch_npu, Diffusers
-- **Summary**: Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及可选双卡编码器部署，包含依赖校验和实测记录。
+- **Summary**: Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及可选双卡编码器部署，包含依赖校验、干净环境验收和实测记录。
 - **Verified Benchmarks & Highlights**:
   - DiT 使用 NPU fp16，文本/视觉编码器可使用独立 NPU，VAE 使用 CPU fp32
-  - 已记录真实硬件运行结果；尚未完成干净环境重装验收，不声明全部配置开箱即用
-- **Further Reading**: [部署环境与依赖](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/ENVIRONMENT.md), [现网同步及实测边界](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/LIVE_SYNC.md), [历史性能测试](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/BENCHMARKS.md)
+  - 2026-12-16 在干净 Python 3.11 虚拟环境通过依赖校验及端到端文生图/参考图编辑验收（8×Ascend 910A、CANN 9.1.0、torch 2.7.1 + torch_npu 2.7.1.post8、diffusers 0.43.0）
+- **Further Reading**: [干净环境验收记录](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/CLEAN_ROOM_VERIFICATION.md), [部署环境与依赖](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/ENVIRONMENT.md), [现网同步及实测边界](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/LIVE_SYNC.md), [历史性能测试](https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/BENCHMARKS.md)
 
 ### minimax-h3-ascend [wip]
 

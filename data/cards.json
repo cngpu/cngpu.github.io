@@ -1,5 +1,5 @@
 {
-  "$comment": "Generated from cngpu/cngpu-data@779e5fc — DO NOT EDIT DIRECTLY. Submit card/project PRs to https://github.com/cngpu/cngpu-data.",
+  "$comment": "Generated from cngpu/cngpu-data@2b51c74 — DO NOT EDIT DIRECTLY. Submit card/project PRs to https://github.com/cngpu/cngpu-data.",
   "cards": [
     {
       "id": "mtt-s5000",
@@ -1012,8 +1012,9 @@
           "maintainers": [
             "sentcat7"
           ],
-          "status": "wip",
-          "summary": "Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及可选双卡编码器部署，包含依赖校验和实测记录。",
+          "status": "verified",
+          "verifiedAt": "2026-12-16",
+          "summary": "Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及可选双卡编码器部署，包含依赖校验、干净环境验收和实测记录。",
           "scope": [
             "图片生成",
             "参考图编辑",
@@ -1026,9 +1027,13 @@
           ],
           "highlights": [
             "DiT 使用 NPU fp16，文本/视觉编码器可使用独立 NPU，VAE 使用 CPU fp32",
-            "已记录真实硬件运行结果；尚未完成干净环境重装验收，不声明全部配置开箱即用"
+            "2026-12-16 在干净 Python 3.11 虚拟环境通过依赖校验及端到端文生图/参考图编辑验收（8×Ascend 910A、CANN 9.1.0、torch 2.7.1 + torch_npu 2.7.1.post8、diffusers 0.43.0）"
           ],
           "links": [
+            {
+              "label": "干净环境验收记录",
+              "url": "https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/CLEAN_ROOM_VERIFICATION.md"
+            },
             {
               "label": "部署环境与依赖",
               "url": "https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/ENVIRONMENT.md"

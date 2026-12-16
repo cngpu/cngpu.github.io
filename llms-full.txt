@@ -1,14 +1,14 @@
 # CNGPU Infra — Complete Domestic GPU Open-Source Infrastructure Knowledge Base
 
-> Canonical website: https://cngpu.org/ | Updated: 2026-12-15 | Canonical data repo: https://github.com/cngpu/cngpu-data | JSON mirror: https://cngpu.org/data/cards.json
+> Canonical website: https://cngpu.org/ | Updated: 2026-12-16 | Canonical data repo: https://github.com/cngpu/cngpu-data | JSON mirror: https://cngpu.org/data/cards.json
 
 CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrastructure community dedicated to Chinese / domestic GPUs and AI accelerators. It is unrelated to the CryptoNight-GPU mining algorithm.
 
 ## Summary Metrics
 
 - Tracked domestic GPU / AI accelerator models: **27**
-- Lit cards (with at least 1 verified real-hardware open-source project): **11**
-- Deduplicated verified community repositories: **22**
+- Lit cards (with at least 1 verified real-hardware open-source project): **12**
+- Deduplicated verified community repositories: **23**
 - Unlit cards open to claim: **15**
 - Hardware vendors represented: **10**
 
@@ -22,6 +22,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 | 华为昇腾 (Huawei Ascend) | Ascend 910C | CANN · Atlas A3 | [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [tilelang-ascend](https://github.com/tile-ai/tilelang-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | vLLM, Triton, TileLang, LMCache | https://cngpu.org/cards/ascend-910c/ |
 | 华为昇腾 (Huawei Ascend) | Ascend 950 | CANN · 950PR / 950DT | [DeepInfer](https://github.com/deepseek-ai/DeepInfer), [FlashMLA](https://github.com/deepseek-ai/FlashMLA), [DeepGEMM-Ascend](https://github.com/deepseek-ai/DeepGEMM-Ascend), [TileKernels](https://github.com/deepseek-ai/TileKernels), [DeepSelect](https://github.com/deepseek-ai/DeepSelect), [vllm-ascend](https://github.com/vllm-project/vllm-ascend), [triton-ascend](https://github.com/triton-lang/triton-ascend), [LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) | CANN 9.3, TileLang, vLLM, Triton, LMCache | https://cngpu.org/cards/ascend-950/ |
 | 华为昇腾 (Huawei Ascend) | Atlas 300I Duo | CANN · 推理卡 | [vllm-ascend](https://github.com/vllm-project/vllm-ascend) | vLLM | https://cngpu.org/cards/atlas-300i-duo/ |
+| 华为昇腾 (Huawei Ascend) | Ascend 910A | CANN · Atlas A1 | [qwen-image-ascend](https://github.com/sentcat7/qwen-image-ascend) | PyTorch, torch_npu, Diffusers | https://cngpu.org/cards/ascend-910a/ |
 | 海光 (Hygon) | DCU Z100 | DTK · 类 ROCm | [z100-vllm](https://github.com/sibadaaa/z100-vllm) | vLLM, PyTorch | https://cngpu.org/cards/dcu-z100/ |
 | 海光 (Hygon) | DCU Z100L | DTK · 类 ROCm | [z100-vllm](https://github.com/sibadaaa/z100-vllm) | vLLM, PyTorch | https://cngpu.org/cards/dcu-z100l/ |
 | 平头哥 (T-Head) | 真武 810E | SAIL · ppu_10 · 98 GB | [zw810e-infra](https://github.com/cngpu/zw810e-infra), [vllm-sail](https://github.com/vllm-project/vllm-sail) | LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch | https://cngpu.org/cards/thead-zhenwu-810e/ |
@@ -350,16 +351,17 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 
 - Vendor: 华为昇腾 (Huawei Ascend)
 - Architecture: CANN · Atlas A1
-- Status: 适配中 (Work in Progress)
+- Status: 已点亮 (Lit (Verified))
 - URL: https://cngpu.org/cards/ascend-910a/ (Markdown: https://cngpu.org/cards/ascend-910a/index.md)
 - Community Projects:
-  - **qwen-image-ascend** (wip) — https://github.com/sentcat7/qwen-image-ascend
-    - Summary: Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及可选双卡编码器部署，包含依赖校验和实测记录。
+  - **qwen-image-ascend** (verified, verified 2026-12-16) — https://github.com/sentcat7/qwen-image-ascend
+    - Summary: Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及可选双卡编码器部署，包含依赖校验、干净环境验收和实测记录。
     - Scope: 图片生成, 参考图编辑, 模型适配
     - Frameworks: PyTorch, torch_npu, Diffusers
     - Maintainers: @sentcat7
     - Benchmark / Highlight: DiT 使用 NPU fp16，文本/视觉编码器可使用独立 NPU，VAE 使用 CPU fp32
-    - Benchmark / Highlight: 已记录真实硬件运行结果；尚未完成干净环境重装验收，不声明全部配置开箱即用
+    - Benchmark / Highlight: 2026-12-16 在干净 Python 3.11 虚拟环境通过依赖校验及端到端文生图/参考图编辑验收（8×Ascend 910A、CANN 9.1.0、torch 2.7.1 + torch_npu 2.7.1.post8、diffusers 0.43.0）
+    - Link (干净环境验收记录): https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/CLEAN_ROOM_VERIFICATION.md
     - Link (部署环境与依赖): https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/ENVIRONMENT.md
     - Link (现网同步及实测边界): https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/LIVE_SYNC.md
     - Link (历史性能测试): https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/BENCHMARKS.md
@@ -637,6 +639,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - **sibadaaa** (海光 DCU Z100 / Z100L · z100-vllm) — https://github.com/sibadaaa
 - **tyui99** (海光 DCU K500SM_AI · k100-omni-asr) — https://github.com/tyui99
 - **Enoch2090** (MTT S4000 · project-maya) — https://github.com/Enoch2090
+- **sentcat7** (华为昇腾 Ascend 910A · qwen-image-ascend & minimax-h3-ascend) — https://github.com/sentcat7
 
 ### Co-building Partners (共建伙伴)
 - **COCO Matrix** (共建伙伴): Robots for all, shaped by all — 上海的具身智能公司，让机器人在示范、尝试和人的指导中边做边学。 — https://www.ccmtrx.com/

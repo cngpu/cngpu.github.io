@@ -4,7 +4,7 @@
 
 Disambiguation: **CNGPU Infra** (`cngpu.org`, GitHub `@cngpu`) is an open-source domestic GPU / AI accelerator software infrastructure community in China. It is **unrelated** to the CryptoNight-GPU (`cngpu`) cryptocurrency mining algorithm.
 
-Snapshot (2026-12-15): **11 lit cards** out of **27 tracked cards** across **10 Chinese hardware vendors**, featuring **22 deduplicated verified open-source projects**.
+Snapshot (2026-12-16): **12 lit cards** out of **27 tracked cards** across **10 Chinese hardware vendors**, featuring **23 deduplicated verified open-source projects**.
 
 ## Machine-Readable Endpoints
 
@@ -21,15 +21,12 @@ Snapshot (2026-12-15): **11 lit cards** out of **27 tracked cards** across **10 
 - [华为昇腾 Ascend 910C (Huawei Ascend · CANN · Atlas A3)](https://cngpu.org/cards/ascend-910c/index.md): 4 verified project(s) (vllm-ascend, triton-ascend, tilelang-ascend, LMCache-Ascend); frameworks: vLLM, Triton, TileLang, LMCache. HTML: https://cngpu.org/cards/ascend-910c/
 - [华为昇腾 Ascend 950 (Huawei Ascend · CANN · 950PR / 950DT)](https://cngpu.org/cards/ascend-950/index.md): 8 verified project(s) (DeepInfer, FlashMLA, DeepGEMM-Ascend, TileKernels, DeepSelect, vllm-ascend, triton-ascend, LMCache-Ascend); frameworks: CANN 9.3, TileLang, vLLM, Triton, LMCache. HTML: https://cngpu.org/cards/ascend-950/
 - [华为昇腾 Atlas 300I Duo (Huawei Ascend · CANN · 推理卡)](https://cngpu.org/cards/atlas-300i-duo/index.md): 1 verified project(s) (vllm-ascend); frameworks: vLLM. HTML: https://cngpu.org/cards/atlas-300i-duo/
+- [华为昇腾 Ascend 910A (Huawei Ascend · CANN · Atlas A1)](https://cngpu.org/cards/ascend-910a/index.md): 1 verified project(s) (qwen-image-ascend); frameworks: PyTorch, torch_npu, Diffusers. HTML: https://cngpu.org/cards/ascend-910a/
 - [海光 DCU Z100 (Hygon · DTK · 类 ROCm)](https://cngpu.org/cards/dcu-z100/index.md): 1 verified project(s) (z100-vllm); frameworks: vLLM, PyTorch. HTML: https://cngpu.org/cards/dcu-z100/
 - [海光 DCU Z100L (Hygon · DTK · 类 ROCm)](https://cngpu.org/cards/dcu-z100l/index.md): 1 verified project(s) (z100-vllm); frameworks: vLLM, PyTorch. HTML: https://cngpu.org/cards/dcu-z100l/
 - [平头哥 真武 810E (T-Head · SAIL · ppu_10 · 98 GB)](https://cngpu.org/cards/thead-zhenwu-810e/index.md): 2 verified project(s) (zw810e-infra, vllm-sail); frameworks: LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch. HTML: https://cngpu.org/cards/thead-zhenwu-810e/
 - [平头哥 真武 M890 (T-Head · SAIL · ppu_15)](https://cngpu.org/cards/thead-zhenwu-m890/index.md): 1 verified project(s) (vllm-sail); frameworks: vLLM. HTML: https://cngpu.org/cards/thead-zhenwu-m890/
 - [海光 DCU K500SM_AI (Hygon · DTK · 类 ROCm · gfx928 · 120 CU)](https://cngpu.org/cards/dcu-k500sm-ai/index.md): 1 verified project(s) (k100-omni-asr); frameworks: SGLang, SGLang-Omni, PyTorch, Triton. HTML: https://cngpu.org/cards/dcu-k500sm-ai/
-
-## Work-in-Progress Cards
-
-- [华为昇腾 Ascend 910A (CANN · Atlas A1)](https://cngpu.org/cards/ascend-910a/index.md)
 
 ## Unlit Cards (Open for Community Claims)
 
