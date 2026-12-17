@@ -609,7 +609,8 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
     - Benchmark / Highlight: K500SM_AI（gfx928，120 CU）单卡，DTK 26.04、torch 2.9.0+das.opt1.dtk2604、SGLang v1.0.0、SGLang-Omni 35c366de
     - Benchmark / Highlight: 公开 4.62 s 英语音频，默认前缀缓存与关闭缓存各 10 次转录文本完全匹配，中位请求耗时 559.527 ms 与 551.195 ms
     - Benchmark / Highlight: 默认缓存每次只新增 1 token、命中 77 token；关闭缓存每轮重算 78 token，端到端中位反而高 8.332 ms，未观察到稳定加速
-    - Benchmark / Highlight: 仅验证单卡、单请求、单段公开重复音频；图模式、多请求并发、投机解码和多样本性能未纳入公开验收
+    - Benchmark / Highlight: 另测 Qwen3-ASR-0.6B 内联编码：16 条公开中英音频，16/48 kHz 两轮，C2/C4 共 128 次与串行对照归一化一致，原文 7 次不同；不代表完整语料准确率
+    - Link (并发转写对照): https://github.com/tyui99/k100-omni-asr/blob/ca8a7dfb38d2c2a774baf1733be475b38f60c51a/results/encoder/README.md
     - Link (项目地址): https://github.com/tyui99/k100-omni-asr
     - Link (真机记录): https://github.com/tyui99/k100-omni-asr/blob/main/results/README.md
     - Link (安装与复现): https://github.com/tyui99/k100-omni-asr/blob/main/docs/reproduction.md
