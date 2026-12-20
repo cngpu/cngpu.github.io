@@ -12,19 +12,20 @@
 
 ## Verified / Community Infra Projects
 
-### k100-omni-asr [verified (2026-12-15)]
+### hygon-k500-infra [verified (2026-12-15)]
 
-- **Repository**: https://github.com/tyui99/k100-omni-asr
+- **Repository**: https://github.com/tyui99/hygon-k500-infra
 - **Maintainers**: [@tyui99](https://github.com/tyui99)
 - **Scope**: 语音识别, 模型适配, 推理加速
 - **Frameworks**: SGLang, SGLang-Omni, PyTorch, Triton
-- **Summary**: 海光 K500SM_AI 单卡跑通 SGLang-Omni + Qwen3-ASR-0.6B 转录：锁定源码、分层补丁、设备预检与公开音频复现。
+- **Summary**: 海光 K500SM_AI 训推基础设施：Qwen3-ASR-0.6B 部署复现、1.7B 中英文 SeedTTS 评测与逐样本转写对照。
 - **Verified Benchmarks & Highlights**:
   - K500SM_AI（gfx928，120 CU）单卡，DTK 26.04、torch 2.9.0+das.opt1.dtk2604、SGLang v1.0.0、SGLang-Omni 35c366de
   - 公开 4.62 s 英语音频，默认前缀缓存与关闭缓存各 10 次转录文本完全匹配，中位请求耗时 559.527 ms 与 551.195 ms
   - 默认缓存每次只新增 1 token、命中 77 token；关闭缓存每轮重算 78 token，端到端中位反而高 8.332 ms，未观察到稳定加速
   - 另测 Qwen3-ASR-0.6B 内联编码：16 条公开中英音频，16/48 kHz 两轮，C2/C4 共 128 次与串行对照归一化一致，原文 7 次不同；不代表完整语料准确率
-- **Further Reading**: [并发转写对照](https://github.com/tyui99/k100-omni-asr/blob/ca8a7dfb38d2c2a774baf1733be475b38f60c51a/results/encoder/README.md), [项目地址](https://github.com/tyui99/k100-omni-asr), [真机记录](https://github.com/tyui99/k100-omni-asr/blob/main/results/README.md), [安装与复现](https://github.com/tyui99/k100-omni-asr/blob/main/docs/reproduction.md), [故障与补丁](https://github.com/tyui99/k100-omni-asr/blob/main/docs/patches.md)
+  - Qwen3-ASR-1.7B，海光适配服务，SeedTTS warm、并发 32：英文 1088/1088 评分，WER 1.2107%；中文 2020/2020 评分，CER 0.6173%。同配置英文复测 1088 对中有 2 对归一化转写不同
+- **Further Reading**: [1.7B 评测与配对复现](https://github.com/tyui99/hygon-k500-infra/blob/a09d2e2750a43076a34d2b65b62e22c67946a86c/experiments/qkv/paired.md), [并发转写对照](https://github.com/tyui99/hygon-k500-infra/blob/ca8a7dfb38d2c2a774baf1733be475b38f60c51a/results/encoder/README.md), [项目地址](https://github.com/tyui99/hygon-k500-infra), [真机记录](https://github.com/tyui99/hygon-k500-infra/blob/main/results/README.md), [安装与复现](https://github.com/tyui99/hygon-k500-infra/blob/main/docs/reproduction.md), [故障与补丁](https://github.com/tyui99/hygon-k500-infra/blob/main/docs/patches.md)
 
 ## Other 海光 (Hygon) Cards
 

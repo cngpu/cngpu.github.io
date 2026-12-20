@@ -26,7 +26,7 @@ Snapshot (2026-12-16): **12 lit cards** out of **27 tracked cards** across **10 
 - [海光 DCU Z100L (Hygon · DTK · 类 ROCm)](https://cngpu.org/cards/dcu-z100l/index.md): 1 verified project(s) (z100-vllm); frameworks: vLLM, PyTorch. HTML: https://cngpu.org/cards/dcu-z100l/
 - [平头哥 真武 810E (T-Head · SAIL · ppu_10 · 98 GB)](https://cngpu.org/cards/thead-zhenwu-810e/index.md): 2 verified project(s) (zw810e-infra, vllm-sail); frameworks: LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch. HTML: https://cngpu.org/cards/thead-zhenwu-810e/
 - [平头哥 真武 M890 (T-Head · SAIL · ppu_15)](https://cngpu.org/cards/thead-zhenwu-m890/index.md): 1 verified project(s) (vllm-sail); frameworks: vLLM. HTML: https://cngpu.org/cards/thead-zhenwu-m890/
-- [海光 DCU K500SM_AI (Hygon · DTK · 类 ROCm · gfx928 · 120 CU)](https://cngpu.org/cards/dcu-k500sm-ai/index.md): 1 verified project(s) (k100-omni-asr); frameworks: SGLang, SGLang-Omni, PyTorch, Triton. HTML: https://cngpu.org/cards/dcu-k500sm-ai/
+- [海光 DCU K500SM_AI (Hygon · DTK · 类 ROCm · gfx928 · 120 CU)](https://cngpu.org/cards/dcu-k500sm-ai/index.md): 1 verified project(s) (hygon-k500-infra); frameworks: SGLang, SGLang-Omni, PyTorch, Triton. HTML: https://cngpu.org/cards/dcu-k500sm-ai/
 
 ## Unlit Cards (Open for Community Claims)
 

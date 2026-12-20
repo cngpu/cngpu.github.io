@@ -27,7 +27,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 | 海光 (Hygon) | DCU Z100L | DTK · 类 ROCm | [z100-vllm](https://github.com/sibadaaa/z100-vllm) | vLLM, PyTorch | https://cngpu.org/cards/dcu-z100l/ |
 | 平头哥 (T-Head) | 真武 810E | SAIL · ppu_10 · 98 GB | [zw810e-infra](https://github.com/cngpu/zw810e-infra), [vllm-sail](https://github.com/vllm-project/vllm-sail) | LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch | https://cngpu.org/cards/thead-zhenwu-810e/ |
 | 平头哥 (T-Head) | 真武 M890 | SAIL · ppu_15 | [vllm-sail](https://github.com/vllm-project/vllm-sail) | vLLM | https://cngpu.org/cards/thead-zhenwu-m890/ |
-| 海光 (Hygon) | DCU K500SM_AI | DTK · 类 ROCm · gfx928 · 120 CU | [k100-omni-asr](https://github.com/tyui99/k100-omni-asr) | SGLang, SGLang-Omni, PyTorch, Triton | https://cngpu.org/cards/dcu-k500sm-ai/ |
+| 海光 (Hygon) | DCU K500SM_AI | DTK · 类 ROCm · gfx928 · 120 CU | [hygon-k500-infra](https://github.com/tyui99/hygon-k500-infra) | SGLang, SGLang-Omni, PyTorch, Triton | https://cngpu.org/cards/dcu-k500sm-ai/ |
 
 ## Detailed Card Registry
 
@@ -601,8 +601,8 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - Status: 已点亮 (Lit (Verified))
 - URL: https://cngpu.org/cards/dcu-k500sm-ai/ (Markdown: https://cngpu.org/cards/dcu-k500sm-ai/index.md)
 - Community Projects:
-  - **k100-omni-asr** (verified, verified 2026-12-15) — https://github.com/tyui99/k100-omni-asr
-    - Summary: 海光 K500SM_AI 单卡跑通 SGLang-Omni + Qwen3-ASR-0.6B 转录：锁定源码、分层补丁、设备预检与公开音频复现。
+  - **hygon-k500-infra** (verified, verified 2026-12-15) — https://github.com/tyui99/hygon-k500-infra
+    - Summary: 海光 K500SM_AI 训推基础设施：Qwen3-ASR-0.6B 部署复现、1.7B 中英文 SeedTTS 评测与逐样本转写对照。
     - Scope: 语音识别, 模型适配, 推理加速
     - Frameworks: SGLang, SGLang-Omni, PyTorch, Triton
     - Maintainers: @tyui99
@@ -610,11 +610,13 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
     - Benchmark / Highlight: 公开 4.62 s 英语音频，默认前缀缓存与关闭缓存各 10 次转录文本完全匹配，中位请求耗时 559.527 ms 与 551.195 ms
     - Benchmark / Highlight: 默认缓存每次只新增 1 token、命中 77 token；关闭缓存每轮重算 78 token，端到端中位反而高 8.332 ms，未观察到稳定加速
     - Benchmark / Highlight: 另测 Qwen3-ASR-0.6B 内联编码：16 条公开中英音频，16/48 kHz 两轮，C2/C4 共 128 次与串行对照归一化一致，原文 7 次不同；不代表完整语料准确率
-    - Link (并发转写对照): https://github.com/tyui99/k100-omni-asr/blob/ca8a7dfb38d2c2a774baf1733be475b38f60c51a/results/encoder/README.md
-    - Link (项目地址): https://github.com/tyui99/k100-omni-asr
-    - Link (真机记录): https://github.com/tyui99/k100-omni-asr/blob/main/results/README.md
-    - Link (安装与复现): https://github.com/tyui99/k100-omni-asr/blob/main/docs/reproduction.md
-    - Link (故障与补丁): https://github.com/tyui99/k100-omni-asr/blob/main/docs/patches.md
+    - Benchmark / Highlight: Qwen3-ASR-1.7B，海光适配服务，SeedTTS warm、并发 32：英文 1088/1088 评分，WER 1.2107%；中文 2020/2020 评分，CER 0.6173%。同配置英文复测 1088 对中有 2 对归一化转写不同
+    - Link (1.7B 评测与配对复现): https://github.com/tyui99/hygon-k500-infra/blob/a09d2e2750a43076a34d2b65b62e22c67946a86c/experiments/qkv/paired.md
+    - Link (并发转写对照): https://github.com/tyui99/hygon-k500-infra/blob/ca8a7dfb38d2c2a774baf1733be475b38f60c51a/results/encoder/README.md
+    - Link (项目地址): https://github.com/tyui99/hygon-k500-infra
+    - Link (真机记录): https://github.com/tyui99/hygon-k500-infra/blob/main/results/README.md
+    - Link (安装与复现): https://github.com/tyui99/hygon-k500-infra/blob/main/docs/reproduction.md
+    - Link (故障与补丁): https://github.com/tyui99/hygon-k500-infra/blob/main/docs/patches.md
 
 ## Organizers, Contributors, Ecosystem & Partners
 
@@ -638,7 +640,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - **lx6800** (MTT S4000 · s4000-infra) — https://github.com/lx6800
 - **Hsch22** (MTT S5000 · cycles_musa / commx_musa / deepinfer_musa / specserve_musa) — https://github.com/Hsch22
 - **sibadaaa** (海光 DCU Z100 / Z100L · z100-vllm) — https://github.com/sibadaaa
-- **tyui99** (海光 DCU K500SM_AI · k100-omni-asr) — https://github.com/tyui99
+- **tyui99** (海光 DCU K500SM_AI · hygon-k500-infra) — https://github.com/tyui99
 - **Enoch2090** (MTT S4000 · project-maya) — https://github.com/Enoch2090
 - **sentcat7** (华为昇腾 Ascend 910A · qwen-image-ascend & minimax-h3-ascend) — https://github.com/sentcat7
 
