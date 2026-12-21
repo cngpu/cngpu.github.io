@@ -610,8 +610,9 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
     - Benchmark / Highlight: 公开 4.62 s 英语音频，默认前缀缓存与关闭缓存各 10 次转录文本完全匹配，中位请求耗时 559.527 ms 与 551.195 ms
     - Benchmark / Highlight: 默认缓存每次只新增 1 token、命中 77 token；关闭缓存每轮重算 78 token，端到端中位反而高 8.332 ms，未观察到稳定加速
     - Benchmark / Highlight: 另测 Qwen3-ASR-0.6B 内联编码：16 条公开中英音频，16/48 kHz 两轮，C2/C4 共 128 次与串行对照归一化一致，原文 7 次不同；不代表完整语料准确率
-    - Benchmark / Highlight: Qwen3-ASR-1.7B，海光适配服务，SeedTTS warm、并发 32：英文 1088/1088 评分，WER 1.2107%；中文 2020/2020 评分，CER 0.6173%。同配置英文复测 1088 对中有 2 对归一化转写不同
-    - Link (1.7B 评测与配对复现): https://github.com/tyui99/hygon-k500-infra/blob/a09d2e2750a43076a34d2b65b62e22c67946a86c/experiments/qkv/paired.md
+    - Benchmark / Highlight: Qwen3-ASR-1.7B，海光适配服务，SeedTTS warm、并发 32：英文 1088/1088 评分（666 个不同音频），语料 WER 1.2107%；中文 2020/2020 评分（1010 个不同音频），语料 CER 0.6173%。无失败或漏评，重复音频按请求计入。同配置英文复测 1088 对中 2 对归一化转写不同
+    - Benchmark / Highlight: WER/CER 采用固定 Omni 官方评分器，汇总归一化词/字符的替换、删除、插入数并除以参考词/字符总数；逐样本转写变化衡量复测一致性
+    - Link (1.7B 评测与配对复现): https://github.com/tyui99/hygon-k500-infra/blob/81a4f805ea60217a125cda48d6c0ad5d774e52e1/experiments/qkv/paired.md
     - Link (并发转写对照): https://github.com/tyui99/hygon-k500-infra/blob/ca8a7dfb38d2c2a774baf1733be475b38f60c51a/results/encoder/README.md
     - Link (项目地址): https://github.com/tyui99/hygon-k500-infra
     - Link (真机记录): https://github.com/tyui99/hygon-k500-infra/blob/main/results/README.md
