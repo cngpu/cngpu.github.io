@@ -16,9 +16,9 @@
 
 - **Repository**: https://github.com/tyui99/hygon-k500-infra
 - **Maintainers**: [@tyui99](https://github.com/tyui99)
-- **Scope**: 语音识别, 模型适配, 推理加速
+- **Scope**: 语音识别, 模型适配, 推理加速, 训练诊断
 - **Frameworks**: SGLang, SGLang-Omni, PyTorch, Triton
-- **Summary**: 海光 K500SM_AI 训推基础设施：Qwen3-ASR-0.6B 部署复现、1.7B 中英文 SeedTTS 评测与逐样本转写对照。
+- **Summary**: 海光 K500SM_AI 训推基础设施：Qwen3-ASR 部署、SeedTTS 配对评测、算子与通信诊断、真实模型全参数双卡训练。
 - **Verified Benchmarks & Highlights**:
   - K500SM_AI（gfx928，120 CU）单卡，DTK 26.04、torch 2.9.0+das.opt1.dtk2604、SGLang v1.0.0、SGLang-Omni 35c366de
   - 公开 4.62 s 英语音频，默认前缀缓存与关闭缓存各 10 次转录文本完全匹配，中位请求耗时 559.527 ms 与 551.195 ms
@@ -26,7 +26,8 @@
   - 另测 Qwen3-ASR-0.6B 内联编码：16 条公开中英音频，16/48 kHz 两轮，C2/C4 共 128 次与串行对照归一化一致，原文 7 次不同；不代表完整语料准确率
   - Qwen3-ASR-1.7B，海光适配服务，SeedTTS warm、并发 32：英文 1088/1088 评分（666 个不同音频），语料 WER 1.2107%；中文 2020/2020 评分（1010 个不同音频），语料 CER 0.6173%。无失败或漏评，重复音频按请求计入。同配置英文复测 1088 对中 2 对归一化转写不同
   - WER/CER 采用固定 Omni 官方评分器，汇总归一化词/字符的替换、删除、插入数并除以参考词/字符总数；逐样本转写变化衡量复测一致性
-- **Further Reading**: [1.7B 评测与配对复现](https://github.com/tyui99/hygon-k500-infra/blob/81a4f805ea60217a125cda48d6c0ad5d774e52e1/experiments/qkv/paired.md), [并发转写对照](https://github.com/tyui99/hygon-k500-infra/blob/ca8a7dfb38d2c2a774baf1733be475b38f60c51a/results/encoder/README.md), [项目地址](https://github.com/tyui99/hygon-k500-infra), [真机记录](https://github.com/tyui99/hygon-k500-infra/blob/main/results/README.md), [安装与复现](https://github.com/tyui99/hygon-k500-infra/blob/main/docs/reproduction.md), [故障与补丁](https://github.com/tyui99/hygon-k500-infra/blob/main/docs/patches.md)
+  - Qwen3-ASR-0.6B-hf 全参训练（7.82 亿参数），两张 K500、全局 batch8、固定 microbatch4：单卡/双卡 1396.65/970.89 ms，训练损失一致，跨拓扑最终更新相对 L2 差 ≤4.48e-5；两种子最终验证损失相对差 ≤0.169%。公开小样本系统诊断
+- **Further Reading**: [1.7B 评测与配对复现](https://github.com/tyui99/hygon-k500-infra/blob/81a4f805ea60217a125cda48d6c0ad5d774e52e1/experiments/qkv/paired.md), [并发转写对照](https://github.com/tyui99/hygon-k500-infra/blob/ca8a7dfb38d2c2a774baf1733be475b38f60c51a/results/encoder/README.md), [项目地址](https://github.com/tyui99/hygon-k500-infra), [真机记录](https://github.com/tyui99/hygon-k500-infra/blob/main/results/README.md), [安装与复现](https://github.com/tyui99/hygon-k500-infra/blob/main/docs/reproduction.md), [故障与补丁](https://github.com/tyui99/hygon-k500-infra/blob/main/docs/patches.md), [真实 ASR 全参数双卡训练](https://github.com/tyui99/hygon-k500-infra/blob/6927165ac4d2f66c03dd9c9466ebbaaba33e2ce2/experiments/asr_ddp/README.md)
 
 ## Other 海光 (Hygon) Cards
 

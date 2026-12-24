@@ -1,5 +1,5 @@
 {
-  "$comment": "Generated from cngpu/cngpu-data@e5675f8 — DO NOT EDIT DIRECTLY. Submit card/project PRs to https://github.com/cngpu/cngpu-data.",
+  "$comment": "Generated from cngpu/cngpu-data@0b1e475 — DO NOT EDIT DIRECTLY. Submit card/project PRs to https://github.com/cngpu/cngpu-data.",
   "cards": [
     {
       "id": "mtt-s5000",
@@ -1608,11 +1608,12 @@
           ],
           "status": "verified",
           "verifiedAt": "2026-12-15",
-          "summary": "海光 K500SM_AI 训推基础设施：Qwen3-ASR-0.6B 部署复现、1.7B 中英文 SeedTTS 评测与逐样本转写对照。",
+          "summary": "海光 K500SM_AI 训推基础设施：Qwen3-ASR 部署、SeedTTS 配对评测、算子与通信诊断、真实模型全参数双卡训练。",
           "scope": [
             "语音识别",
             "模型适配",
-            "推理加速"
+            "推理加速",
+            "训练诊断"
           ],
           "frameworks": [
             "SGLang",
@@ -1626,7 +1627,8 @@
             "默认缓存每次只新增 1 token、命中 77 token；关闭缓存每轮重算 78 token，端到端中位反而高 8.332 ms，未观察到稳定加速",
             "另测 Qwen3-ASR-0.6B 内联编码：16 条公开中英音频，16/48 kHz 两轮，C2/C4 共 128 次与串行对照归一化一致，原文 7 次不同；不代表完整语料准确率",
             "Qwen3-ASR-1.7B，海光适配服务，SeedTTS warm、并发 32：英文 1088/1088 评分（666 个不同音频），语料 WER 1.2107%；中文 2020/2020 评分（1010 个不同音频），语料 CER 0.6173%。无失败或漏评，重复音频按请求计入。同配置英文复测 1088 对中 2 对归一化转写不同",
-            "WER/CER 采用固定 Omni 官方评分器，汇总归一化词/字符的替换、删除、插入数并除以参考词/字符总数；逐样本转写变化衡量复测一致性"
+            "WER/CER 采用固定 Omni 官方评分器，汇总归一化词/字符的替换、删除、插入数并除以参考词/字符总数；逐样本转写变化衡量复测一致性",
+            "Qwen3-ASR-0.6B-hf 全参训练（7.82 亿参数），两张 K500、全局 batch8、固定 microbatch4：单卡/双卡 1396.65/970.89 ms，训练损失一致，跨拓扑最终更新相对 L2 差 ≤4.48e-5；两种子最终验证损失相对差 ≤0.169%。公开小样本系统诊断"
           ],
           "links": [
             {
@@ -1652,6 +1654,10 @@
             {
               "label": "故障与补丁",
               "url": "https://github.com/tyui99/hygon-k500-infra/blob/main/docs/patches.md"
+            },
+            {
+              "label": "真实 ASR 全参数双卡训练",
+              "url": "https://github.com/tyui99/hygon-k500-infra/blob/6927165ac4d2f66c03dd9c9466ebbaaba33e2ce2/experiments/asr_ddp/README.md"
             }
           ]
         }
