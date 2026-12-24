@@ -25,15 +25,6 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
 User-agent: PerplexityBot
 Allow: /
 
@@ -42,5 +33,21 @@ Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
+
+# Anthropic / Claude crawlers excluded (MITNC-1.0 policy)
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
 
 Sitemap: https://cngpu.org/sitemap.xml
