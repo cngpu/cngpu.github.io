@@ -1,5 +1,7 @@
 # CNGPU Infra · 国产卡开源 Infra 社区
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 > 让每一张国产卡，都有好用的开源 Infra。
 > Chinese GPUs have the compute. What's missing is software that just works — we fix that, one card at a time.
 
