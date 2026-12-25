@@ -8,7 +8,7 @@
 - **Architecture / Stack**: XPU-R
 - **Community Status**: 待点亮 (Unlit (Open to Claim))
 - **Canonical Page**: https://cngpu.org/cards/kunlunxin-r200/
-- **Last Updated**: 2026-12-16
+- **Last Updated**: 2026-12-21
 
 ## Verified / Community Infra Projects
 
@@ -16,7 +16,7 @@ No verified community infra projects yet. Claim this card at https://github.com/
 
 ## Other 昆仑芯 (Kunlunxin) Cards
 
-- [昆仑芯 P800 (待点亮)](https://cngpu.org/cards/kunlunxin-p800/index.md)
+- [昆仑芯 P800 (已点亮)](https://cngpu.org/cards/kunlunxin-p800/index.md)
 
 ## Related Machine-Readable Endpoints
 
