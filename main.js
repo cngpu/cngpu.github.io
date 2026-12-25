@@ -23,9 +23,11 @@
     return "dark";
   };
 
-  fetch("data/cards.json")
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) { init(data.cards || []); })
+  Promise.all([
+    fetch("data/cards.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch("data/ecosystem_links.json").then(function (r) { return r.ok ? r.json() : { links: [] }; }).catch(function () { return { links: [] }; })
+  ])
+    .then(function (pair) { init(pair[0].cards || [], (pair[1] && pair[1].links) || []); })
     .catch(function (e) {
       var field = document.getElementById("field");
       if (!field.children.length) {
@@ -34,7 +36,7 @@
       }
     });
 
-  function init(cards) {
+  function init(cards, ecoLinks) {
     cards.forEach(function (c) { c._status = cardStatus(c); });
     var byId = {};
     cards.forEach(function (c) { byId[c.id] = c; });
@@ -179,6 +181,31 @@
         }).join("") + "</div></div>";
     };
 
+    // 垂直生态图谱：按厂商关联的独立开源社区站点
+    var ecoHtml = function (c) {
+      var matched = (ecoLinks || []).filter(function (item) {
+        var vs = item.vendors || [];
+        var ids = item.cardIds || [];
+        return vs.indexOf(c.vendor) !== -1 || ids.indexOf(c.id) !== -1;
+      });
+      if (!matched.length) return "";
+      return '<div class="eco"><h5>垂直生态图谱 <span class="ups-note">独立开源社区 · 更细粒度模型配方与上游动态</span></h5><div class="eco-list">' +
+        matched.map(function (item) {
+          var extras = (item.links || []).map(function (l) {
+            return '<a class="btn ghost sm" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>";
+          }).join("");
+          return '<div class="eco-card">' +
+            '<div class="eco-top"><span class="eco-name">' + esc(item.name) + '</span>' +
+            (item.badge ? '<span class="eco-badge">' + esc(item.badge) + "</span>" : "") + "</div>" +
+            '<p class="eco-sum">' + esc(item.summary) + "</p>" +
+            '<div class="eco-actions">' +
+            '<a class="btn primary sm" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener">' + esc(item.ctaLabel || "打开站点") + " ↗</a>" +
+            extras +
+            (item.repo ? '<a class="btn ghost sm" href="' + esc(safeUrl(item.repo)) + '" target="_blank" rel="noopener">GitHub ↗</a>' : "") +
+            "</div></div>";
+        }).join("") + "</div></div>";
+    };
+
     var open = function (c) {
       var st = c._status;
       var ps = (c.projects || []).slice().sort(function (a, b) { return (a.status === "verified" ? 0 : 1) - (b.status === "verified" ? 0 : 1); });
@@ -191,6 +218,7 @@
           ? '<p class="m-sub">社区 infra 项目（' + ps.length + "）。每个项目解决的问题不同，可以组合着用。</p>" + ps.map(projectHtml).join("")
           : '<div class="m-empty"><p>○ 这张卡还没有被点亮。</p><p>手上有这张卡？认领它，做出第一个开源、在真卡上跑通的 infra 项目，审核通过后它就会在星图上亮起来。</p></div>') +
         upstreamHtml(c.upstream || []) +
+        ecoHtml(c) +
         '<div class="m-foot">' +
         '<a class="btn ghost sm" href="/cards/' + encodeURIComponent(c.id) + '/">独立详情页 →</a>' +
         '<a class="btn ghost sm" href="' + SUBMIT_URL + '" target="_blank" rel="noopener">为这张卡提交 infra 项目 ↗</a>' +

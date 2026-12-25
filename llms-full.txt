@@ -652,6 +652,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - **摩尔线程 Moore Threads** (硬件与 MUSA 底座): 开源 torch_musa、torchada、vllm-musa、mate、mutlass、MT-DeepEP 等 MUSA 生态基础组件。 — https://www.mthreads.com/
 - **华为昇腾 Ascend** (硬件与 CANN 底座): 提供 CANN 软件栈、PyTorch 昇腾后端与上游算子/框架支持。 — https://www.hiascend.com/
 - **平头哥 T-Head** (硬件与 SAIL 底座): 开源真武 PPU 的 SAIL 全栈软件生态，包括 pytorch-for-sail、sailify、actlize、pccl 等。 — https://www.t-head.cn/
+- **昇图 · Ascend Atlas** (垂直生态图谱 · 姊妹社区): 面向华为昇腾开发者的独立开源适配图谱，覆盖框架/模型配方、社区任务板、论文索引与 vLLM-Ascend / verl 上游 PR 每日追踪。 — https://vogtsw.github.io/ascend-atlas/#people
 
 ### Individual Contributors
 - **spyzss** (MTT S5000 · s5000-infra) — https://ravenembodied-blog.chengpy23.workers.dev/
