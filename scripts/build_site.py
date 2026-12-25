@@ -576,7 +576,48 @@ def card_meta_description(card: dict) -> str:
     return f"{card['vendor']} {card['model']}（{card['vendorEn']} · {card['arch']}）目前待点亮，欢迎开发者认领并开源 vLLM、SGLang、算子与通信适配项目。{up_part}"
 
 
-def render_card_page_html(card: dict, all_cards: list[dict], site_date: str) -> str:
+def match_ecosystem_links(card: dict, eco_links: list[dict]) -> list[dict]:
+    vendor = card.get("vendor")
+    cid = card.get("id")
+    return [
+        item for item in eco_links
+        if vendor in (item.get("vendors") or []) or cid in (item.get("cardIds") or [])
+    ]
+
+
+def render_ecosystem_section(eco_links: list[dict]) -> str:
+    if not eco_links:
+        return ""
+    cards = []
+    for item in eco_links:
+        badge = f'<span class="eco-badge">{esc(item["badge"])}</span>' if item.get("badge") else ""
+        extras = "".join(
+            f'<a class="btn ghost sm" href="{esc(safe_url(l.get("url")))}" target="_blank" rel="noopener">{esc(l.get("label"))} ↗</a>'
+            for l in (item.get("links") or [])
+        )
+        repo_btn = (
+            f'<a class="btn ghost sm" href="{esc(safe_url(item["repo"]))}" target="_blank" rel="noopener">GitHub ↗</a>'
+            if item.get("repo") else ""
+        )
+        cards.append(
+            '<div class="eco-card">'
+            f'<div class="eco-top"><span class="eco-name">{esc(item.get("name"))}</span>{badge}</div>'
+            f'<p class="eco-sum">{esc(item.get("summary"))}</p>'
+            '<div class="eco-actions">'
+            f'<a class="btn primary sm" href="{esc(safe_url(item.get("url")))}" target="_blank" rel="noopener">{esc(item.get("ctaLabel") or "打开站点")} ↗</a>'
+            f'{extras}{repo_btn}'
+            '</div></div>'
+        )
+    return (
+        '<section class="card-sec">'
+        '<div class="eco">'
+        '<h2>垂直生态图谱 <span class="ups-note">独立开源社区 · 更细粒度模型配方与上游动态</span></h2>'
+        f'<div class="eco-list">{"".join(cards)}</div>'
+        '</div></section>'
+    )
+
+
+def render_card_page_html(card: dict, all_cards: list[dict], site_date: str, eco_links: list[dict] | None = None) -> str:
     cid = card["id"]
     st = card_status(card)
     canonical = f"{SITE_URL}/cards/{cid}/"
@@ -757,6 +798,7 @@ def render_card_page_html(card: dict, all_cards: list[dict], site_date: str) -> 
     </section>
 
     {render_upstream_section(upstream)}
+    {render_ecosystem_section(match_ecosystem_links(card, eco_links or []))}
     {related_html}
   </main>
 
@@ -769,7 +811,7 @@ def render_card_page_html(card: dict, all_cards: list[dict], site_date: str) -> 
 """
 
 
-def render_card_markdown(card: dict, all_cards: list[dict], site_date: str) -> str:
+def render_card_markdown(card: dict, all_cards: list[dict], site_date: str, eco_links: list[dict] | None = None) -> str:
     cid = card["id"]
     st = card_status(card)
     projects = sorted(card.get("projects") or [], key=lambda p: 0 if p.get("status") == "verified" else 1)
@@ -825,6 +867,16 @@ def render_card_markdown(card: dict, all_cards: list[dict], site_date: str) -> s
         for u in upstream:
             scope = f" (`{', '.join(u['scope'])}`)" if u.get("scope") else ""
             lines.append(f"- **[{u['name']}]({u['repo']})**{scope}: {u['summary']}")
+        lines.append("")
+
+    matched_eco = match_ecosystem_links(card, eco_links or [])
+    if matched_eco:
+        lines.append("## Related Vertical Ecosystem Atlases (Independent Open-Source Communities)")
+        lines.append("")
+        for item in matched_eco:
+            extra = ", ".join(f"[{l['label']}]({l['url']})" for l in (item.get("links") or []))
+            extra_part = f" ({extra})" if extra else ""
+            lines.append(f"- **[{item['name']}]({item['url']})**: {item['summary']}{extra_part}")
         lines.append("")
 
     siblings = [c for c in all_cards if c["vendor"] == card["vendor"] and c["id"] != cid]
@@ -1041,6 +1093,8 @@ def render_sitemap_xml(cards: list[dict], site_date: str) -> str:
 def build_into(root: pathlib.Path, check_only: bool = False) -> list[str]:
     cards_data = json.loads((root / "data/cards.json").read_text(encoding="utf-8"))
     contrib_data = json.loads((root / "data/contributors.json").read_text(encoding="utf-8"))
+    eco_path = root / "data/ecosystem_links.json"
+    eco_links = json.loads(eco_path.read_text(encoding="utf-8")).get("links", []) if eco_path.exists() else []
     cards = cards_data["cards"]
     stats = compute_stats(cards)
     site_date = latest_site_date(cards)
@@ -1089,8 +1143,8 @@ def build_into(root: pathlib.Path, check_only: bool = False) -> list[str]:
     for c in cards:
         cid = c["id"]
         valid_card_ids.add(cid)
-        expected_files[root / "cards" / cid / "index.html"] = stamp_assets(render_card_page_html(c, cards, site_date), versions)
-        expected_files[root / "cards" / cid / "index.md"] = render_card_markdown(c, cards, site_date)
+        expected_files[root / "cards" / cid / "index.html"] = stamp_assets(render_card_page_html(c, cards, site_date, eco_links), versions)
+        expected_files[root / "cards" / cid / "index.md"] = render_card_markdown(c, cards, site_date, eco_links)
 
     # 4. sitemap.xml, llms.txt, llms-full.txt
     expected_files[root / "sitemap.xml"] = render_sitemap_xml(cards, site_date)

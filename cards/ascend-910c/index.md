@@ -58,6 +58,10 @@
 
 - **[torch_npu](https://github.com/Ascend/pytorch)** (`PyTorch 后端`): 昇腾官方的 PyTorch 适配插件（TorchNPU），让 PyTorch 直接调用昇腾 NPU，是昇腾上 PyTorch 生态的底座。
 
+## Related Vertical Ecosystem Atlases (Independent Open-Source Communities)
+
+- **[昇图 · Ascend Atlas](https://vogtsw.github.io/ascend-atlas/)**: 面向华为昇腾开发者的独立开源适配图谱，收录框架 / 模型适配矩阵、社区任务板、论文索引，并每日自动追踪 vLLM-Ascend / verl 等上游 PR 进展。 ([上游 PR 进展](https://vogtsw.github.io/ascend-atlas/#people), [模型配方](https://vogtsw.github.io/ascend-atlas/#models))
+
 ## Other 华为昇腾 (Huawei Ascend) Cards
 
 - [华为昇腾 Ascend 910B (已点亮)](https://cngpu.org/cards/ascend-910b/index.md)

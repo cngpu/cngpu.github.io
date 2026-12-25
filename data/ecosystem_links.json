@@ -1,0 +1,24 @@
+{
+  "links": [
+    {
+      "id": "ascend-atlas",
+      "vendors": ["华为昇腾"],
+      "name": "昇图 · Ascend Atlas",
+      "badge": "垂直生态图谱",
+      "summary": "面向华为昇腾开发者的独立开源适配图谱，收录框架 / 模型适配矩阵、社区任务板、论文索引，并每日自动追踪 vLLM-Ascend / verl 等上游 PR 进展。",
+      "url": "https://vogtsw.github.io/ascend-atlas/",
+      "ctaLabel": "打开昇图",
+      "links": [
+        {
+          "label": "上游 PR 进展",
+          "url": "https://vogtsw.github.io/ascend-atlas/#people"
+        },
+        {
+          "label": "模型配方",
+          "url": "https://vogtsw.github.io/ascend-atlas/#models"
+        }
+      ],
+      "repo": "https://github.com/vogtsw/ascend-atlas"
+    }
+  ]
+}

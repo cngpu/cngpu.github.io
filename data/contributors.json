@@ -117,6 +117,18 @@
         "SAIL",
         "真武 PPU"
       ]
+    },
+    {
+      "name": "昇图 · Ascend Atlas",
+      "kind": "垂直生态图谱 · 姊妹社区",
+      "summary": "面向华为昇腾开发者的独立开源适配图谱，覆盖框架/模型配方、社区任务板、论文索引与 vLLM-Ascend / verl 上游 PR 每日追踪。",
+      "url": "https://vogtsw.github.io/ascend-atlas/#people",
+      "avatar": "https://github.com/vogtsw.png?size=128",
+      "tags": [
+        "Ascend",
+        "昇腾图谱",
+        "上游 PR 追踪"
+      ]
     }
   ],
   "individuals": [

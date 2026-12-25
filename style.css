@@ -539,6 +539,25 @@ body.no-scroll { overflow: hidden; }
 .up-sum { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 .up-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 
+.eco { margin-top: 26px; }
+.eco h5 { font-family: var(--serif); font-size: 16px; margin: 0 0 12px; color: var(--moon); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.card-sec .eco h2 { font-size: clamp(20px, 2.4vw, 26px); margin: 0 0 14px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.eco-list { display: flex; flex-direction: column; gap: 12px; }
+.eco-card {
+  display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 2px;
+  border: 1px solid var(--line-2); border-left: 2px solid var(--gold-2);
+  background: linear-gradient(135deg, rgba(246, 199, 90, 0.055), rgba(246, 199, 90, 0.015));
+}
+.eco-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eco-name { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--moon); }
+.eco-badge {
+  font-size: 11px; padding: 2px 8px; border-radius: 2px;
+  border: 1px solid rgba(246, 199, 90, 0.35); color: var(--gold-2);
+  background: rgba(246, 199, 90, 0.08); letter-spacing: 0.04em;
+}
+.eco-sum { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+.eco-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
+
 /* ---------- contributors page ---------- */
 .subpage .page-hero { padding-top: clamp(56px, 8vw, 96px); padding-bottom: 24px; }
 .subpage .page-hero h1 { font-size: clamp(34px, 5.2vw, 58px); line-height: 1.2; margin: 0 0 18px; letter-spacing: 0.03em; }
