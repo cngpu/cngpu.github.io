@@ -8,7 +8,7 @@
 - **Architecture / Stack**: BIRENSUPA
 - **Community Status**: 待点亮 (Unlit (Open to Claim))
 - **Canonical Page**: https://cngpu.org/cards/biren-br100/
-- **Last Updated**: 2026-12-16
+- **Last Updated**: 2026-12-21
 
 ## Verified / Community Infra Projects
 

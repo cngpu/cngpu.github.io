@@ -1,15 +1,15 @@
 # CNGPU Infra — Complete Domestic GPU Open-Source Infrastructure Knowledge Base
 
-> Canonical website: https://cngpu.org/ | Updated: 2026-12-16 | Canonical data repo: https://github.com/cngpu/cngpu-data | JSON mirror: https://cngpu.org/data/cards.json
+> Canonical website: https://cngpu.org/ | Updated: 2026-12-21 | Canonical data repo: https://github.com/cngpu/cngpu-data | JSON mirror: https://cngpu.org/data/cards.json
 
 CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrastructure community dedicated to Chinese / domestic GPUs and AI accelerators. It is unrelated to the CryptoNight-GPU mining algorithm.
 
 ## Summary Metrics
 
 - Tracked domestic GPU / AI accelerator models: **27**
-- Lit cards (with at least 1 verified real-hardware open-source project): **12**
-- Deduplicated verified community repositories: **23**
-- Unlit cards open to claim: **15**
+- Lit cards (with at least 1 verified real-hardware open-source project): **13**
+- Deduplicated verified community repositories: **24**
+- Unlit cards open to claim: **14**
 - Hardware vendors represented: **10**
 
 ## Quick Support Matrix (Lit Cards)
@@ -25,6 +25,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 | 华为昇腾 (Huawei Ascend) | Ascend 910A | CANN · Atlas A1 | [qwen-image-ascend](https://github.com/sentcat7/qwen-image-ascend) | PyTorch, torch_npu, Diffusers | https://cngpu.org/cards/ascend-910a/ |
 | 海光 (Hygon) | DCU Z100 | DTK · 类 ROCm | [z100-vllm](https://github.com/sibadaaa/z100-vllm) | vLLM, PyTorch | https://cngpu.org/cards/dcu-z100/ |
 | 海光 (Hygon) | DCU Z100L | DTK · 类 ROCm | [z100-vllm](https://github.com/sibadaaa/z100-vllm) | vLLM, PyTorch | https://cngpu.org/cards/dcu-z100l/ |
+| 昆仑芯 (Kunlunxin) | P800 | XPU-P | [vllm-p800](https://github.com/Kingtous/vllm-p800) | vLLM, PyTorch | https://cngpu.org/cards/kunlunxin-p800/ |
 | 平头哥 (T-Head) | 真武 810E | SAIL · ppu_10 · 98 GB | [zw810e-infra](https://github.com/cngpu/zw810e-infra), [vllm-sail](https://github.com/vllm-project/vllm-sail) | LMCache, VeOmni, Wan2.2, vLLM, Mooncake, PyTorch | https://cngpu.org/cards/thead-zhenwu-810e/ |
 | 平头哥 (T-Head) | 真武 M890 | SAIL · ppu_15 | [vllm-sail](https://github.com/vllm-project/vllm-sail) | vLLM | https://cngpu.org/cards/thead-zhenwu-m890/ |
 | 海光 (Hygon) | DCU K500SM_AI | DTK · 类 ROCm · gfx928 · 120 CU | [hygon-k500-infra](https://github.com/tyui99/hygon-k500-infra) | SGLang, SGLang-Omni, PyTorch, Triton | https://cngpu.org/cards/dcu-k500sm-ai/ |
@@ -504,9 +505,24 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 
 - Vendor: 昆仑芯 (Kunlunxin)
 - Architecture: XPU-P
-- Status: 待点亮 (Unlit (Open to Claim))
+- Status: 已点亮 (Lit (Verified))
 - URL: https://cngpu.org/cards/kunlunxin-p800/ (Markdown: https://cngpu.org/cards/kunlunxin-p800/index.md)
-- Community Projects: None yet (open to claim: https://github.com/cngpu/cngpu-data/issues/new/choose)
+- Community Projects:
+  - **vllm-p800** (verified, verified 2026-12-21) — https://github.com/Kingtous/vllm-p800
+    - Summary: 昆仑芯 P800 的 vLLM 运行栈安装包：pip 安装后自动部署厂商闭源组件、vLLM 0.25.1 与 vLLM-Kunlun 插件。需 Python 3.10、root 权限与 XPU 驱动。
+    - Scope: 推理部署, 安装器, 运行环境配置, 依赖解析
+    - Frameworks: vLLM, PyTorch
+    - Maintainers: @Kingtous
+    - Benchmark / Highlight: Python 3.10 / torch 2.9.0 / vLLM 0.25.1 / vLLM-Kunlun v0.25.1-dev；xpytorch cp310-torch290、kunlun_ops 0.1.227、xspeedgate_ops 1.5.1
+    - Benchmark / Highlight: 运行前提：Linux x86_64、Python 3.10（厂商 wheel 仅 cp310）、root 权限（xpytorch 安装调用 dpkg 并链接系统库目录）、昆仑 XPU 设备与驱动、可访问 PyPI / GitHub / 厂商 BOS 站点
+    - Benchmark / Highlight: Qwen3-8B fp16 单卡 TP=1，输入 1024 / 输出 256：单流 92.4 tok/s、TTFT p50 0.072 s；16 并发 1214.7 tok/s；64 并发 3173.4 tok/s
+    - Benchmark / Highlight: Qwen3-8B fp16 输入 4096 / 输出 128：单流 77.1 tok/s、TTFT p50 0.208 s；16 并发 911.4 tok/s
+    - Benchmark / Highlight: 同一场景对照（输入 1024 / 输出 256、16 并发、每档 16 个请求、unique prompts）：fp16 相对 bf16 约 2.8×（955.1 vs 345.9 tok/s），block size 由 16 调至 128 约 1.26×（1203.8 vs 955.1 tok/s），关闭 CUDA Graph 约 0.48×（460.1 vs 955.1 tok/s）
+    - Benchmark / Highlight: 输入 4096 / 输出 128、48 请求：gpu-memory-utilization 由 0.4 调至 0.85 后，48 并发吞吐由 368.5 tok/s 升至 1534.9 tok/s（KV 由 132k 增至 447k tokens）
+    - Benchmark / Highlight: 缓存条件：bench 的 prompt 在并发循环之前一次性生成，各并发档复用同一批输入，跨档位存在 prefix cache 命中；上游「不享受 prefix cache 命中」的表述仅对单档内成立
+    - Benchmark / Highlight: 复现须显式统一端口：serve 未指定 --port 时 vLLM 默认监听 8000，bench 默认请求 8356，参考数据采集于 8360–8372
+    - Link (项目地址): https://github.com/Kingtous/vllm-p800
+    - Link (性能数据): https://github.com/Kingtous/vllm-p800/tree/main/benchmarks
 
 ### 昆仑芯 R200 (`kunlunxin-r200`)
 
@@ -646,6 +662,7 @@ CNGPU Infra (国产卡开源 Infra 社区) is an independent open-source infrast
 - **tyui99** (海光 DCU K500SM_AI · hygon-k500-infra) — https://github.com/tyui99
 - **Enoch2090** (MTT S4000 · project-maya) — https://github.com/Enoch2090
 - **sentcat7** (华为昇腾 Ascend 910A · qwen-image-ascend & minimax-h3-ascend) — https://github.com/sentcat7
+- **Kingtous** (昆仑芯 P800 · vllm-p800) — https://github.com/Kingtous
 
 ### Co-building Partners (共建伙伴)
 - **COCO Matrix** (共建伙伴): Robots for all, shaped by all — 上海的具身智能公司，让机器人在示范、尝试和人的指导中边做边学。 — https://www.ccmtrx.com/
