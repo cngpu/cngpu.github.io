@@ -8,7 +8,7 @@
 - **Architecture / Stack**: MUSA · mp_31 · 80 GB
 - **Community Status**: 已点亮 (Lit (Verified))
 - **Canonical Page**: https://cngpu.org/cards/mtt-s5000/
-- **Last Updated**: 2026-12-09
+- **Last Updated**: 2026-12-30
 
 ## Verified / Community Infra Projects
 
@@ -130,6 +130,22 @@
   - 全命令统一 --json 信封（含 main() 全局兜底杜绝裸 traceback）与语义退出码（0/1/2/3/4/124），SKILL.md 顶部提供 4 行意图路由表
   - cngpu run / bench-ab / inspect-elf / verify-media：advisory flock 互斥租卡与进程组回收、暖缓存交替 A/B 压测、纯标准库 MTGPU ELF + __CLANG_OFFLOAD_BUNDLE__ ABI/spill 审计与无头渲染验收
 - **Further Reading**: [Agent Skill (SKILL.md)](https://github.com/cngpu/cngpu-kit/blob/main/SKILL.md), [MUSA 5.2.0 基线矩阵](https://github.com/cngpu/cngpu-kit/blob/main/baselines/s5000-musa520-2026-12.json)
+
+### magi2-kit [verified (2026-12-30)]
+
+- **Repository**: https://github.com/cngpu/magi2-kit
+- **Maintainers**: [@spyzss](https://github.com/spyzss)
+- **Scope**: 视频生成, 音画同步, 模型量化, MoE 推理, 融合算子, 注意力加速, 流式卸载, WebUI 服务
+- **Frameworks**: LightX2V, PyTorch (torch_musa), MATE, Triton, Qwen3.5, TurboVAE, EarVAE
+- **Summary**: MTT S5000（mp_31，80 GiB，MUSA 5.2）原生 482B 音画大模型 MAGI-2 全栈瘦身与加速工具库：899→250 GiB、1/2/4/双4/8 卡全满贯、8 卡 33s 出片、4 卡直出 720p/10s 与零依赖中文 WebUI。
+- **Verified Benchmarks & Highlights**:
+  - 低内存流式量化（24 GiB 分片峰值 RSS <0.95 GiB）：精准保留 3.8% 敏感骨干，支持 FP8-b128（467 GiB）、非对称 W13-FP4/W2-FP8（335 GiB）、H128+MSE FP4（267 GiB）与 212 s 增量 FP8 骨干（~250 GiB）
+  - 8× MTT S5000（s5000-8x-quality）：540p/5.2s 热态 43.1 s（FA3）/ 41.0 s（Sage）/ ~33 s（Sage+TaylorCache，28.9 s DiT，~110 条/时），vs 原版 BF16 SSIM 0.876 / PSNR 23.0 dB / 音频 Log-Mel 余弦 0.995
+  - 720p/10s/25fps（250 帧、227,261 token）长视频全线提速：解除非 128 对齐 SageAttention 限制单算子快 1.66×，端到端 622.2 s → 490.8 s（Sage）→ 357.7 s（Sage+TaylorCache，1.74×，vs Sage SSIM 0.905 / 音频 0.991）→ 310.7 s（Sage+渐进，2.00×）
+  - 1 / 2 / 4 / 双 4 卡全满贯：4 卡 s5000-4x-720p 仅 47.08 GiB/卡直出 720p/10s/25fps（758.0 s）；单机双 4 卡并发零干扰（168.1 s / 168.1 s）；2 卡流式 386.0 s（较原版 8 卡 BF16 快 2.26× 且与 4/8 卡 FP4 逐像素一致 PSNR=∞）；仅 1 张 S5000 46.81 GiB 独立跑完 482B（694.9 s，快于原版 8 卡 BF16）
+  - 原生 mp_31 C++ 融合核（magi2_mp31_ops.mu）+ 非侵入式分块 per_token_quant_fp8（4.30→0.99 GiB 逐位一致）+ 原地 SageAttention（-3.03 GiB）+ 24 GiB rank-0 解码保护（规避 MUSA MCCL 并行解码挂死）
+  - 全原生多模态能力实机验收（文生、首帧 I2AV、声音克隆、人像+声音双参考、竖屏 9:16 720p/10s）与零依赖常驻中文 WebUI/HTTP 服务（magi2-kit serve，支持 SIGTERM 优雅排空队列与 293/293 CPU 单测）
+- **Further Reading**: [真机视频与实测展示页](https://cngpu.org/magi2-kit/)
 
 ## Official / Upstream Reference Repositories (Informational)
 
